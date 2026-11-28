@@ -1,1 +1,7 @@
 theme = "flexoki_dark"
+
+[keys.normal]
+";" = "command_mode"
+
+[keys.select]
+";" = "command_mode"
