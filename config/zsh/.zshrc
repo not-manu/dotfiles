@@ -188,6 +188,8 @@ alias 'n'='nvim'
 # nvim-lean — minimal scratch config (isolated config/data/state/cache)
 alias 'nl'='NVIM_APPNAME=nvim-lean nvim'
 
+alias 'h'='hx'
+
 # fastfetch
 alias 'nf'='fastfetch'
 
