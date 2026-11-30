@@ -234,7 +234,7 @@ _blank_precmd() { [[ -n $_cmd_ran ]] && { print ""; unset _cmd_ran } }
 precmd_functions=(_blank_precmd $precmd_functions)
 
 # claude
-CLAUDE_SYSTEM_PROMPT_FILE="$HOME/.dotfiles/config/agents/prompts/claude.md"
+CLAUDE_SYSTEM_PROMPT_FILE="$HOME/.dotfiles/config/agents/prompts/active.md"
 
 # default claude model
 CLAUDE_MODEL="claude-opus-5-5[1m]"
