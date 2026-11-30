@@ -1,1 +1,12 @@
 theme = "flexoki_dark"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[keys.normal]
+C-s = ":w"
+
+[keys.insert]
+C-s = ["normal_mode", ":w"]
