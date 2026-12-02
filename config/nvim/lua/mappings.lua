@@ -9,6 +9,7 @@ pcall(vim.keymap.del, { "n", "t" }, "<A-i>")
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
+map("", "<C-z>", "<Nop>", { desc = "Disable suspend" })
 map("n", "<C-d>", "<C-d>zz", { desc = "Center cursor after moving down half-page" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Center cursor after moving up half-page" })
 
