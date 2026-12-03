@@ -91,6 +91,29 @@
                         ]
                     },
                     {
+                        "description": "MCSR: Cmd+R toggles wide (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F5/F6)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "r", "modifiers": { "mandatory": ["command"] } },
+                                "to": [{ "key_code": "f16" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "a", "modifiers": { "mandatory": ["command"] } },
+                                "to": [{ "key_code": "f5" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "d", "modifiers": { "mandatory": ["command"] } },
+                                "to": [{ "key_code": "f6" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Lunar: Cmd+Q drops a stack, Cmd+Ctrl+Q quits",
                         "manipulators": [
                             {
