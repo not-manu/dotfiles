@@ -4,12 +4,7 @@
         {
             "name": "Default profile",
             "selected": true,
-            "simple_modifications": [
-                {
-                    "from": { "key_code": "caps_lock" },
-                    "to": [{ "key_code": "escape" }]
-                }
-            ],
+            "simple_modifications": [],
             "complex_modifications": {
                 "rules": [
                     {
@@ -74,24 +69,59 @@
                         ]
                     },
                     {
-                        "description": "Mouse side buttons send F13/F16 in Minecraft",
+                        "description": "MCSR: back side button is thin (F13)",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": { "pointing_button": "button4", "modifiers": { "optional": ["any"] } },
                                 "to": [{ "key_code": "f13" }],
-                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/bin/java$"] }]
-                            },
-                            {
-                                "type": "basic",
-                                "from": { "pointing_button": "button5", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f16" }],
-                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/bin/java$"] }]
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             }
                         ]
                     },
                     {
-                        "description": "MCSR: Cmd+R toggles wide (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F5/F6)",
+                        "description": "MCSR: F3 and front side button send Shift+F3, hold Caps Lock for plain F3; Caps Lock is Escape elsewhere",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "caps_lock", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "set_variable": { "name": "mcsr_plain_f3", "value": 1 } }],
+                                "to_after_key_up": [{ "set_variable": { "name": "mcsr_plain_f3", "value": 0 } }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "caps_lock", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "escape" }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "pointing_button": "button5", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f3" }],
+                                "conditions": [
+                                    { "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] },
+                                    { "type": "variable_if", "name": "mcsr_plain_f3", "value": 1 }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "pointing_button": "button5", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "f3", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "conditions": [
+                                    { "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] },
+                                    { "type": "variable_unless", "name": "mcsr_plain_f3", "value": 1 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "MCSR: Cmd+R toggles wide (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F6/F7)",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -102,13 +132,13 @@
                             {
                                 "type": "basic",
                                 "from": { "key_code": "a", "modifiers": { "mandatory": ["command"] } },
-                                "to": [{ "key_code": "f5" }],
+                                "to": [{ "key_code": "f6" }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             },
                             {
                                 "type": "basic",
                                 "from": { "key_code": "d", "modifiers": { "mandatory": ["command"] } },
-                                "to": [{ "key_code": "f6" }],
+                                "to": [{ "key_code": "f7" }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             }
                         ]
