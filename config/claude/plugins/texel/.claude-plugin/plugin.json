@@ -1,0 +1,7 @@
+{
+  "name": "texel",
+  "version": "0.1.0",
+  "description": "Renders LaTeX in Claude's replies as images in the terminal",
+  "author": { "name": "not-manu" },
+  "license": "MIT"
+}
