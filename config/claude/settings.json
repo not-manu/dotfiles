@@ -10,7 +10,8 @@
   "disableRemoteControl": true,
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": false,
-    "texel@texel": true
+    "texel@manu": true,
+    "effort-router@manu": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
@@ -19,10 +20,10 @@
         "repo": "anthropics/claude-code"
       }
     },
-    "texel": {
+    "manu": {
       "source": {
         "source": "directory",
-        "path": "/Users/manu/Documents/Projects/not-manu/texel"
+        "path": "/Users/manu/.dotfiles/config/claude/plugins"
       }
     }
   },

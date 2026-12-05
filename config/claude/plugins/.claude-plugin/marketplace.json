@@ -1,0 +1,8 @@
+{
+  "name": "manu",
+  "owner": { "name": "not-manu" },
+  "plugins": [
+    { "name": "texel", "source": "./texel" },
+    { "name": "effort-router", "source": "./effort-router" }
+  ]
+}
