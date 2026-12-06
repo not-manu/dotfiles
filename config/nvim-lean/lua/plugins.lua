@@ -28,7 +28,7 @@ vim.g.fff = {
   lazy_sync = true,
   prompt_vim_mode = true,
   keymaps = { cycle_grep_modes = "<Tab>", toggle_select = {}, preview_scroll_up = {}, preview_scroll_down = {} },
-  prompt = "  \u{f002}  ",
+  prompt = " > ",
   title = "",
   layout = {
     width = 0.87,
@@ -68,7 +68,6 @@ vim.g.fff = {
 require "picker"
 
 vim.pack.add({
-  "https://github.com/nvim-mini/mini.icons",
   "https://github.com/nvim-mini/mini.clue",
   "https://github.com/nvim-tree/nvim-tree.lua",
   "https://github.com/dmtrKovalenko/fff",
@@ -76,9 +75,6 @@ vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/stevearc/conform.nvim",
 }, { confirm = false })
-
-require("mini.icons").setup()
-MiniIcons.mock_nvim_web_devicons()
 
 local clue = require "mini.clue"
 clue.setup {

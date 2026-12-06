@@ -97,7 +97,7 @@ api.nvim_create_autocmd("User", {
       vim.wo[s.preview_win].foldcolumn = "2"
       map_mouse(s.preview_buf)
     end
-    vim.fn.matchadd("FffPromptIcon", "\\%1l[\u{f002}\u{f0451}]", 10, -1, { window = s.input_win })
+    vim.fn.matchadd("FffPromptIcon", "\\%1l\\%2c[>/]", 10, -1, { window = s.input_win })
     vim.wo[s.list_win].foldcolumn = "1"
     map_scroll(s)
     map_mouse(s.input_buf)

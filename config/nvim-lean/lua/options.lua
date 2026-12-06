@@ -49,12 +49,4 @@ vim.diagnostic.config {
   severity_sort = true,
   virtual_text = { spacing = 4, prefix = "" },
   float = { source = "if_many" },
-  signs = {
-    text = {
-      [vim.diagnostic.severity.ERROR] = "󰅙",
-      [vim.diagnostic.severity.WARN] = "",
-      [vim.diagnostic.severity.INFO] = "󰋼",
-      [vim.diagnostic.severity.HINT] = "󰌵",
-    },
-  },
 }
