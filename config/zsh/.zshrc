@@ -208,20 +208,25 @@ alias 'mini'='~/.config/tmux/mini.sh'
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 export EZA_CONFIG_DIR="$HOME/.config/eza"
-function eza() { LS_COLORS= command eza "$@" }
-unalias ls 2>/dev/null
-function ls() {
+function _eza() {
+  local dir=$'\e[38;2;67;133;190m' esc=$'\e'
+  LS_COLORS= command eza --color=always --classify=always "$@" |
+    sed -E -e "s#${dir//\[/\\[}([^d]|d[^${esc}]|d\$)#${dir}+ \1#g" -e "s#${esc}\[(0|39)m/#/${esc}[0m#g"
+}
+function eza() {
   if [[ -t 1 ]]; then
-    eza -1 --classify=always --color=always --group-directories-first "$@" | awk '{ print (/\/$/ ? "\033[38;2;87;86;83m+\033[0m " : "  ") $0 }'
+    _eza "$@"
   else
-    eza -1 -F --group-directories-first "$@"
+    LS_COLORS= command eza -F "$@"
   fi
 }
-alias ll='eza -l -F --git --color=auto --group-directories-first'
-alias la='eza -la -F --git --color=auto --group-directories-first'
-alias lt='eza --tree -F --color=auto --group-directories-first'
-alias llt='eza -l -F --git --color=auto --sort=modified --time-style=relative'
-function lr() { eza -l -F --color=always --sort=modified --time-style=relative "$@" | tail -n ${LR_COUNT:-20} }
+unalias ls 2>/dev/null
+alias ls='eza -1 --group-directories-first'
+alias ll='eza -l --git --group-directories-first'
+alias la='eza -la --git --group-directories-first'
+alias lt='eza --tree --group-directories-first'
+alias llt='eza -l --git --sort=modified --time-style=relative'
+function lr() { _eza -l --sort=modified --time-style=relative "$@" | tail -n ${LR_COUNT:-20} }
 
 function cd() {
   builtin cd "$@" && eza --icons=auto --color=auto
