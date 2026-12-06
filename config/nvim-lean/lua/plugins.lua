@@ -35,6 +35,8 @@ vim.g.fff = {
     height = 0.8,
     prompt_position = "top",
     preview_size = 0.55,
+    flex = { size = 130, wrap = "bottom" },
+    min_list_height = 6,
     border = { { " ", " ", " ", " ", " ", " ", " ", " " }, { " ", " ", " ", " ", " " } },
     show_path_first = true,
   },
@@ -115,7 +117,8 @@ end
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
-    if vim.bo[ev.buf].buftype ~= "" or vim.fn.getfsize(ev.file) > 1024 * 1024 then
+    local bt = vim.bo[ev.buf].buftype
+    if (bt ~= "" and bt ~= "nofile") or vim.fn.getfsize(ev.file) > 1024 * 1024 then
       return
     end
     local lang = vim.treesitter.language.get_lang(ev.match) or ev.match
