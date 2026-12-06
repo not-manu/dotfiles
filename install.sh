@@ -37,6 +37,7 @@ config_dirs=(
   bat
   bin
   btop
+  eza
   git
   opencode
   task

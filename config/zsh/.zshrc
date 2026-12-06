@@ -207,12 +207,13 @@ alias 'mini'='~/.config/tmux/mini.sh'
 # Source local overrides (tokens, machine-specific config)
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
-alias ls='eza --icons=auto --color=auto --group-directories-first'
-alias ll='eza -l --icons=auto --git --color=auto --group-directories-first'
-alias la='eza -la --icons=auto --git --color=auto --group-directories-first'
-alias lt='eza --tree --icons=auto --color=auto --group-directories-first'
-alias llt='eza -l --icons=auto --git --color=auto --sort=modified --time-style=relative'
-function lr() { eza -l --icons --color=always --sort=modified --time-style=relative "$@" | tail -n ${LR_COUNT:-20} }
+export EZA_CONFIG_DIR="$HOME/.config/eza"
+alias ls='eza -F --color=auto --group-directories-first'
+alias ll='eza -l -F --git --color=auto --group-directories-first'
+alias la='eza -la -F --git --color=auto --group-directories-first'
+alias lt='eza --tree -F --color=auto --group-directories-first'
+alias llt='eza -l -F --git --color=auto --sort=modified --time-style=relative'
+function lr() { eza -l -F --color=always --sort=modified --time-style=relative "$@" | tail -n ${LR_COUNT:-20} }
 
 function cd() {
   builtin cd "$@" && eza --icons=auto --color=auto

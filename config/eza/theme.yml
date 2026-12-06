@@ -1,0 +1,175 @@
+filekinds:
+  block_device: {foreground: "#878580", is_bold: false, is_underline: false}
+  char_device: {foreground: "#878580", is_bold: false, is_underline: false}
+  directory: {foreground: "#4385BE", is_bold: false, is_underline: false}
+  executable: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  mount_point: {foreground: "#4385BE", is_bold: false, is_underline: false}
+  normal: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  pipe: {foreground: "#878580", is_bold: false, is_underline: false}
+  socket: {foreground: "#878580", is_bold: false, is_underline: false}
+  special: {foreground: "#878580", is_bold: false, is_underline: false}
+  symlink: {foreground: "#3AA99F", is_bold: false, is_underline: false}
+perms:
+  attribute: {foreground: "#575653", is_bold: false, is_underline: false}
+  group_execute: {foreground: "#575653", is_bold: false, is_underline: false}
+  group_read: {foreground: "#575653", is_bold: false, is_underline: false}
+  group_write: {foreground: "#575653", is_bold: false, is_underline: false}
+  other_execute: {foreground: "#575653", is_bold: false, is_underline: false}
+  other_read: {foreground: "#575653", is_bold: false, is_underline: false}
+  other_write: {foreground: "#575653", is_bold: false, is_underline: false}
+  special_other: {foreground: "#575653", is_bold: false, is_underline: false}
+  special_user_file: {foreground: "#878580", is_bold: false, is_underline: false}
+  user_execute_file: {foreground: "#878580", is_bold: false, is_underline: false}
+  user_execute_other: {foreground: "#878580", is_bold: false, is_underline: false}
+  user_read: {foreground: "#878580", is_bold: false, is_underline: false}
+  user_write: {foreground: "#878580", is_bold: false, is_underline: false}
+size:
+  major: {foreground: "#878580", is_bold: false, is_underline: false}
+  minor: {foreground: "#878580", is_bold: false, is_underline: false}
+  number_byte: {foreground: "#878580", is_bold: false, is_underline: false}
+  number_giga: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  number_huge: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  number_kilo: {foreground: "#878580", is_bold: false, is_underline: false}
+  number_mega: {foreground: "#878580", is_bold: false, is_underline: false}
+  unit_byte: {foreground: "#575653", is_bold: false, is_underline: false}
+  unit_giga: {foreground: "#575653", is_bold: false, is_underline: false}
+  unit_huge: {foreground: "#575653", is_bold: false, is_underline: false}
+  unit_kilo: {foreground: "#575653", is_bold: false, is_underline: false}
+  unit_mega: {foreground: "#575653", is_bold: false, is_underline: false}
+users:
+  group_other: {foreground: "#878580", is_bold: false, is_underline: false}
+  group_root: {foreground: "#D14D41", is_bold: false, is_underline: false}
+  group_yours: {foreground: "#575653", is_bold: false, is_underline: false}
+  user_other: {foreground: "#878580", is_bold: false, is_underline: false}
+  user_root: {foreground: "#D14D41", is_bold: false, is_underline: false}
+  user_you: {foreground: "#575653", is_bold: false, is_underline: false}
+links:
+  multi_link_file: {foreground: "#878580", is_bold: false, is_underline: false}
+  normal: {foreground: "#575653", is_bold: false, is_underline: false}
+git:
+  conflicted: {foreground: "#D14D41", is_bold: false, is_underline: false}
+  deleted: {foreground: "#D14D41", is_bold: false, is_underline: false}
+  ignored: {foreground: "#575653", is_bold: false, is_underline: false}
+  modified: {foreground: "#D0A215", is_bold: false, is_underline: false}
+  new: {foreground: "#879A39", is_bold: false, is_underline: false}
+  renamed: {foreground: "#DA702C", is_bold: false, is_underline: false}
+git_repo:
+  branch_main: {foreground: "#878580", is_bold: false, is_underline: false}
+  branch_other: {foreground: "#878580", is_bold: false, is_underline: false}
+  git_clean: {foreground: "#575653", is_bold: false, is_underline: false}
+  git_dirty: {foreground: "#D0A215", is_bold: false, is_underline: false}
+file_type:
+  build: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  compiled: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  compressed: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  crypto: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  document: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  image: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  music: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  source: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+  temp: {foreground: "#575653", is_bold: false, is_underline: false}
+  video: {foreground: "#CECDC3", is_bold: false, is_underline: false}
+punctuation: {foreground: "#343331", is_bold: false, is_underline: false}
+date: {foreground: "#575653", is_bold: false, is_underline: false}
+inode: {foreground: "#575653", is_bold: false, is_underline: false}
+blocks: {foreground: "#575653", is_bold: false, is_underline: false}
+header: {foreground: "#575653", is_bold: false, is_underline: false}
+octal: {foreground: "#575653", is_bold: false, is_underline: false}
+broken_symlink: {foreground: "#D14D41", is_bold: false, is_underline: false}
+filenames:
+  "Dockerfile": {filename: {foreground: "#6172FF", is_bold: false, is_underline: false}}
+  "worker-configuration.d.ts": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
+  "wrangler.json": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
+  "wrangler.jsonc": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
+  "wrangler.toml": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
+extensions:
+  "7z": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "ase": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "aseprite": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "astro": {filename: {foreground: "#F041FF", is_bold: false, is_underline: false}}
+  "avif": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "bash": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
+  "blend": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "bmp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "cc": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
+  "cjs": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "cls": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
+  "cpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
+  "css": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
+  "csv": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "cts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
+  "dmg": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "docx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
+  "epub": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
+  "fig": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "flac": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "frag": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
+  "gif": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "glsl": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
+  "go": {filename: {foreground: "#00ACD7", is_bold: false, is_underline: false}}
+  "gz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "heic": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "hpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
+  "html": {filename: {foreground: "#E44D26", is_bold: false, is_underline: false}}
+  "ico": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "jpeg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "jpg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "js": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "json": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "jsonc": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "jsx": {filename: {foreground: "#58C4DC", is_bold: false, is_underline: false}}
+  "kt": {filename: {foreground: "#7F52FF", is_bold: false, is_underline: false}}
+  "kts": {filename: {foreground: "#7F52FF", is_bold: false, is_underline: false}}
+  "lock": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "lua": {filename: {foreground: "#6F6FE0", is_bold: false, is_underline: false}}
+  "m4a": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "md": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
+  "mdx": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
+  "mjs": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "mkv": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "mov": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "mp3": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "mp4": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "mts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
+  "nix": {filename: {foreground: "#7EBAE4", is_bold: false, is_underline: false}}
+  "ogg": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "otf": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
+  "pdf": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
+  "png": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "pptx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
+  "psd": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "py": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
+  "pyi": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
+  "rb": {filename: {foreground: "#CC342D", is_bold: false, is_underline: false}}
+  "rs": {filename: {foreground: "#D34516", is_bold: false, is_underline: false}}
+  "scss": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
+  "sh": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
+  "sql": {filename: {foreground: "#3AA99F", is_bold: false, is_underline: false}}
+  "sty": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
+  "svelte": {filename: {foreground: "#FF3E00", is_bold: false, is_underline: false}}
+  "svg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "swift": {filename: {foreground: "#F05138", is_bold: false, is_underline: false}}
+  "tar": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "tex": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
+  "tgz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "tiff": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "toml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "ts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
+  "tsv": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "tsx": {filename: {foreground: "#58C4DC", is_bold: false, is_underline: false}}
+  "ttf": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
+  "txt": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
+  "vert": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
+  "vue": {filename: {foreground: "#42B883", is_bold: false, is_underline: false}}
+  "wav": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "webm": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
+  "webp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
+  "woff": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
+  "woff2": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
+  "xlsx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
+  "xz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "yaml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "yml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
+  "zig": {filename: {foreground: "#F7A41D", is_bold: false, is_underline: false}}
+  "zip": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
+  "zsh": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
