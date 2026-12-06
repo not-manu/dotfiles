@@ -229,7 +229,7 @@ alias llt='eza -l --git --sort=modified --time-style=relative'
 function lr() { _eza -l --sort=modified --time-style=relative "$@" | tail -n ${LR_COUNT:-20} }
 
 function cd() {
-  builtin cd "$@" && eza --icons=auto --color=auto
+  builtin cd "$@" && eza -1 --group-directories-first
 }
 
 # syntax highlighting
