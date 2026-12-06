@@ -7,7 +7,7 @@ git:
       command: >-
         delta --dark --paging=never
         --file-modified-label="" --file-added-label="+" --file-removed-label="-" --file-renamed-label=">"
-        --hunk-label="" --hunk-header-style="#575653"
+        --hunk-label="" --hunk-header-style="#878580"
         --line-numbers-left-format="{nm:>4} " --line-numbers-right-format="{np:>4}  "
 gui:
   border: hidden
@@ -26,11 +26,11 @@ gui:
     activeBorderColor:
       - "#4385BE"
     inactiveBorderColor:
-      - "#343331"
+      - "#878580"
     searchingActiveBorderColor:
       - "#DA702C"
     optionsTextColor:
-      - "#575653"
+      - "#878580"
     selectedLineBgColor:
       - "#282726"
     inactiveViewSelectedLineBgColor:
@@ -47,6 +47,8 @@ gui:
       - "#D14D41"
     defaultFgColor:
       - "#CECDC3"
+    popupBgColor:
+      - "#100F0F"
     authorColors:
       "*": "#878580"
     branchColorPatterns:
