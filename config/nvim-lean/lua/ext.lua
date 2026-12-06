@@ -24,7 +24,6 @@ local colors = {
   latex = "#008080",
   glsl = "#5586A4",
   docker = "#6172FF",
-  git = "#F03C2E",
   data = "#D0A215",
   text = "#878580",
   dim = "#575653",
@@ -65,9 +64,6 @@ local by_name = {
   ["wrangler.toml"] = "cloudflare",
   ["worker-configuration.d.ts"] = "cloudflare",
   ["Dockerfile"] = "docker",
-  [".gitignore"] = "git",
-  [".gitattributes"] = "git",
-  [".gitmodules"] = "git",
 }
 
 local M = {}
@@ -75,7 +71,7 @@ local M = {}
 function M.span(name)
   local key = by_name[name]
   local ext = name:match "%.d%.ts$" or name:match "^.+(%.[^.]+)$"
-  key = key or (ext and by_ext[ext:match "[^.]+$"])
+  key = key or (ext and by_ext[ext:match "[^.]+$"]) or (name:sub(1, 1) == "." and "text")
   if not key or not colors[key] then
     return
   end
