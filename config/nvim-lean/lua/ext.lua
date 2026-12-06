@@ -1,0 +1,164 @@
+local api = vim.api
+
+local colors = {
+  rust = "#D34516",
+  cloudflare = "#FF5F08",
+  react = "#58C4DC",
+  typescript = "#3178C6",
+  javascript = "#F7DF1E",
+  python = "#5A9FD4",
+  go = "#00ACD7",
+  lua = "#6F6FE0",
+  css = "#9966CC",
+  html = "#E44D26",
+  astro = "#F041FF",
+  svelte = "#FF3E00",
+  vue = "#42B883",
+  bash = "#4DA825",
+  zig = "#F7A41D",
+  swift = "#F05138",
+  kotlin = "#7F52FF",
+  ruby = "#CC342D",
+  nix = "#7EBAE4",
+  cpp = "#659AD2",
+  latex = "#008080",
+  glsl = "#5586A4",
+  docker = "#6172FF",
+  git = "#F03C2E",
+  node = "#5FA04E",
+  bun = "#FBF0DF",
+  biome = "#60A5FA",
+  tailwind = "#38BDF8",
+  vite = "#863BFF",
+  data = "#D0A215",
+  text = "#878580",
+  dim = "#575653",
+}
+
+local by_ext = {
+  rs = "rust",
+  ts = "typescript", mts = "typescript", cts = "typescript",
+  tsx = "react", jsx = "react",
+  js = "javascript", mjs = "javascript", cjs = "javascript",
+  py = "python", pyi = "python",
+  go = "go",
+  lua = "lua",
+  css = "css", scss = "css",
+  html = "html",
+  astro = "astro",
+  svelte = "svelte",
+  vue = "vue",
+  sh = "bash", bash = "bash", zsh = "bash",
+  zig = "zig",
+  swift = "swift",
+  kt = "kotlin", kts = "kotlin",
+  rb = "ruby",
+  nix = "nix",
+  c = "c", h = "c",
+  cpp = "cpp", cc = "cpp", hpp = "cpp",
+  java = "java",
+  tex = "latex", sty = "latex", cls = "latex",
+  glsl = "glsl", vert = "glsl", frag = "glsl",
+  json = "data", jsonc = "data", toml = "data", yaml = "data", yml = "data",
+  md = "text", mdx = "text", txt = "text",
+  lock = "dim",
+}
+
+local by_name = {
+  ["wrangler.jsonc"] = "cloudflare",
+  ["wrangler.json"] = "cloudflare",
+  ["wrangler.toml"] = "cloudflare",
+  ["worker-configuration.d.ts"] = "cloudflare",
+  ["Cargo.toml"] = "rust",
+  ["Cargo.lock"] = "rust",
+  ["go.mod"] = "go",
+  ["go.sum"] = "go",
+  ["package.json"] = "node",
+  ["bun.lock"] = "bun",
+  ["bunfig.toml"] = "bun",
+  ["biome.json"] = "biome",
+  ["biome.jsonc"] = "biome",
+  ["Dockerfile"] = "docker",
+  [".gitignore"] = "git",
+  [".gitattributes"] = "git",
+  [".gitmodules"] = "git",
+}
+
+local by_config = {
+  tailwind = "tailwind",
+  vite = "vite",
+  astro = "astro",
+  svelte = "svelte",
+}
+
+local M = {}
+
+function M.span(name)
+  local key = by_name[name]
+  if not key then
+    local tool = name:match "^([%w-]+)%.config%."
+    key = tool and by_config[tool]
+  end
+  local ext = name:match "%.d%.ts$" or name:match "^.+(%.[^.]+)$"
+  key = key or (ext and by_ext[ext:match "[^.]+$"])
+  if not key or not colors[key] then
+    return
+  end
+  local start = ext and #name - #ext or 0
+  return start, "FileExt_" .. key
+end
+
+function M.statusline(name, hl)
+  local base = name:match "[^/]+$" or name
+  local start, ext_hl = M.span(base)
+  local escaped = function(s)
+    return (s:gsub("%%", "%%%%"))
+  end
+  if not start then
+    return escaped(name)
+  end
+  start = start + #name - #base
+  return escaped(name:sub(1, start)) .. "%#" .. ext_hl .. "#" .. escaped(name:sub(start + 1)) .. "%#" .. hl .. "#"
+end
+
+local function define()
+  for key, fg in pairs(colors) do
+    api.nvim_set_hl(0, "FileExt_" .. key, { fg = fg })
+  end
+end
+
+define()
+api.nvim_create_autocmd("ColorScheme", { callback = define })
+
+local skip = { ["+"] = true, ["-"] = true, ["│"] = true, ["┃"] = true }
+local ns = api.nvim_create_namespace "file_ext"
+
+api.nvim_set_decoration_provider(ns, {
+  on_win = function(_, _, buf)
+    local ft = vim.bo[buf].filetype
+    return ft == "NvimTree" or ft == "fff_list"
+  end,
+  on_line = function(_, _, buf, row)
+    local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
+    for s, token in line:gmatch "()(%S+)" do
+      if not skip[token] then
+        local name = token:match "[^/]+$"
+        if name then
+          local start, hl = M.span(name)
+          if start then
+            local col = s - 1 + #token - #name + start
+            api.nvim_buf_set_extmark(buf, ns, row, col, {
+              end_col = s - 1 + #token,
+              hl_group = hl,
+              priority = 300,
+              ephemeral = true,
+            })
+          end
+        end
+        return
+      end
+    end
+  end,
+})
+
+return M
