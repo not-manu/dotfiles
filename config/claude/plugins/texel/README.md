@@ -59,7 +59,7 @@ In a terminal that can't draw images, display math shows as its source and inlin
 
 1. A `ui.render` hook reads each of Claude's replies as markdown before it's drawn.
 2. `hooks/scan.ts` finds the math, skipping code, prices and shell variables like `$HOME`.
-3. `scripts/render.ts` turns each formula into an SVG with MathJax and a PNG with resvg, sized to whole terminal cells. Inline math is aligned to the text baseline.
+3. `scripts/draw.ts` turns each formula into an SVG with MathJax and a PNG with resvg, sized to whole terminal cells. Inline math is aligned to the text baseline. `scripts/render.ts` caches the results in `~/.cache/texel`, so resumed chats skip MathJax entirely.
 4. `hooks/register.tsx` draws the reply with Claude Code's `Markdown`, `Text` and `Image` elements.
 5. A `prompt.compose` hook adds a short note to the system prompt telling Claude to write math as LaTeX. This applies to every terminal session while texel is installed, including ones with no math.
 
