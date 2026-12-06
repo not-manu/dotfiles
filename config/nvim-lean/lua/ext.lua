@@ -29,6 +29,9 @@ local colors = {
   text = "#878580",
   markdown = "#A699D0",
   dim = "#575653",
+  image = "#DA702C",
+  document = "#8B7EC8",
+  media = "#5ABDAC",
 }
 
 local by_ext = {
@@ -59,6 +62,15 @@ local by_ext = {
   md = "markdown", mdx = "markdown", txt = "text",
   lock = "dim",
   sql = "sql",
+  png = "image", jpg = "image", jpeg = "image", gif = "image", webp = "image", avif = "image",
+  ico = "image", bmp = "image", tiff = "image", heic = "image", svg = "image",
+  aseprite = "image", ase = "image", psd = "image", fig = "image", blend = "image",
+  pdf = "document", docx = "document", pptx = "document", xlsx = "document", epub = "document",
+  csv = "data", tsv = "data",
+  mp4 = "media", mov = "media", mkv = "media", webm = "media",
+  mp3 = "media", wav = "media", flac = "media", ogg = "media", m4a = "media",
+  zip = "dim", tar = "dim", gz = "dim", tgz = "dim", xz = "dim", ["7z"] = "dim", dmg = "dim",
+  ttf = "text", otf = "text", woff = "text", woff2 = "text",
 }
 
 local by_name = {
@@ -69,7 +81,7 @@ local by_name = {
   ["Dockerfile"] = "docker",
 }
 
-local M = {}
+local M = { colors = colors, by_ext = by_ext, by_name = by_name }
 
 function M.span(name)
   local key = by_name[name]
