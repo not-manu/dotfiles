@@ -1,16 +1,16 @@
 local api = vim.api
 
 local modes = {
-  n = { "NORMAL", "StMode" },
-  i = { "INSERT", "StModeInsert" },
-  v = { "VISUAL", "StModeVisual" },
-  V = { "V-LINE", "StModeVisual" },
-  ["\22"] = { "V-BLOCK", "StModeVisual" },
-  s = { "SELECT", "StModeVisual" },
-  S = { "S-LINE", "StModeVisual" },
-  R = { "REPLACE", "StModeReplace" },
-  c = { "COMMAND", "StModeCommand" },
-  t = { "TERMINAL", "StModeInsert" },
+  n = { "nor", "StMode" },
+  i = { "ins", "StModeInsert" },
+  v = { "vis", "StModeVisual" },
+  V = { "vln", "StModeVisual" },
+  ["\22"] = { "vbl", "StModeVisual" },
+  s = { "sel", "StModeVisual" },
+  S = { "sln", "StModeVisual" },
+  R = { "rep", "StModeReplace" },
+  c = { "cmd", "StModeCommand" },
+  t = { "ter", "StModeInsert" },
 }
 
 api.nvim_create_autocmd({ "FocusGained", "DirChanged" }, {
@@ -46,18 +46,17 @@ end
 return function()
   local buf = api.nvim_get_current_buf()
   local mode = modes[api.nvim_get_mode().mode:sub(1, 1)] or modes.n
-  local name = api.nvim_buf_get_name(buf) == "" and "Untitled" or vim.fs.basename(api.nvim_buf_get_name(buf))
+  local path = api.nvim_buf_get_name(buf)
+  local name = path == "" and "untitled" or vim.fn.fnamemodify(path, ":~:.")
   local repo = git(buf)
   local clients = vim.tbl_map(function(c)
     return c.name
   end, vim.lsp.get_clients { bufnr = buf })
   return table.concat {
-    "%#", mode[2], "# \u{e7c5} ", mode[1], " %#", mode[2], "Sep#\u{e0bc}",
-    "%#StFile# ", MiniIcons.get("file", name), " ", name:gsub("%%", "%%%%"), " %m%r%#StFileSep#\u{e0bc}",
-    "%#StatusLine#%=%#StDim#", vim.ui.progress_status(), "%=",
-    vim.diagnostic.status(), "  %#StDim#", table.concat(clients, " "), "  ",
-    repo and table.concat {
-      "%#StGit#\u{e725} ", repo.branch, " %#StFileSep#\u{e0ba}%#StFile# \u{f024b} ", repo.repo, " ",
-    } or "",
+    "%#", mode[2], "# ", mode[1], " %#StFile# ", name:gsub("%%", "%%%%"),
+    vim.bo[buf].modified and "%#StMod# +" or "", vim.bo[buf].readonly and "%#StDim# ro" or "",
+    "%#StDim#%=", vim.ui.progress_status(), "%=",
+    vim.diagnostic.status(), "  %#StDim#", table.concat(clients, " "),
+    repo and ("  " .. repo.repo .. "@" .. repo.branch) or "", " ",
   }
 end
