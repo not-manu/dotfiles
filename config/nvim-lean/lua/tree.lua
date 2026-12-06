@@ -22,7 +22,6 @@ function M.api()
       renderer = {
         root_folder_label = false,
         add_trailing = true,
-        special_files = {},
         highlight_git = "name",
         indent_width = 2,
         indent_markers = { enable = true, icons = { corner = "│", edge = "│", item = "│", bottom = " ", none = " " } },
