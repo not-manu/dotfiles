@@ -10,7 +10,7 @@ git:
         --hunk-label="" --hunk-header-style="#575653"
         --line-numbers-left-format="{nm:>4} " --line-numbers-right-format="{np:>4}  "
 gui:
-  border: single
+  border: hidden
   nerdFontsVersion: ""
   asciiGlyphs: true
   showFileIcons: false
@@ -19,6 +19,9 @@ gui:
   showBottomLine: false
   showPanelJumps: false
   vimStyleEditing: true
+  spinner:
+    frames: ["|", "/", "-", "\\"]
+    rate: 80
   theme:
     activeBorderColor:
       - "#4385BE"
