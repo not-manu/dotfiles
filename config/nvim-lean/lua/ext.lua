@@ -25,11 +25,6 @@ local colors = {
   glsl = "#5586A4",
   docker = "#6172FF",
   git = "#F03C2E",
-  node = "#5FA04E",
-  bun = "#FBF0DF",
-  biome = "#60A5FA",
-  tailwind = "#38BDF8",
-  vite = "#863BFF",
   data = "#D0A215",
   text = "#878580",
   dim = "#575653",
@@ -69,42 +64,23 @@ local by_name = {
   ["wrangler.json"] = "cloudflare",
   ["wrangler.toml"] = "cloudflare",
   ["worker-configuration.d.ts"] = "cloudflare",
-  ["Cargo.toml"] = "rust",
-  ["Cargo.lock"] = "rust",
-  ["go.mod"] = "go",
-  ["go.sum"] = "go",
-  ["package.json"] = "node",
-  ["bun.lock"] = "bun",
-  ["bunfig.toml"] = "bun",
-  ["biome.json"] = "biome",
-  ["biome.jsonc"] = "biome",
   ["Dockerfile"] = "docker",
   [".gitignore"] = "git",
   [".gitattributes"] = "git",
   [".gitmodules"] = "git",
 }
 
-local by_config = {
-  tailwind = "tailwind",
-  vite = "vite",
-  astro = "astro",
-  svelte = "svelte",
-}
-
 local M = {}
 
 function M.span(name)
   local key = by_name[name]
-  if not key then
-    local tool = name:match "^([%w-]+)%.config%."
-    key = tool and by_config[tool]
-  end
   local ext = name:match "%.d%.ts$" or name:match "^.+(%.[^.]+)$"
   key = key or (ext and by_ext[ext:match "[^.]+$"])
   if not key or not colors[key] then
     return
   end
-  return 0, "FileExt_" .. key
+  local start = ext and #name - #ext or 0
+  return start, "FileExt_" .. key
 end
 
 function M.statusline(name, hl)
