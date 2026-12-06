@@ -24,7 +24,8 @@ local colors = {
   latex = "#008080",
   glsl = "#5586A4",
   docker = "#6172FF",
-  data = "#D0A215",
+  data = "#CE5D97",
+  sql = "#3AA99F",
   text = "#878580",
   dim = "#575653",
 }
@@ -56,6 +57,7 @@ local by_ext = {
   json = "data", jsonc = "data", toml = "data", yaml = "data", yml = "data",
   md = "text", mdx = "text", txt = "text",
   lock = "dim",
+  sql = "sql",
 }
 
 local by_name = {
@@ -68,20 +70,20 @@ local by_name = {
 
 local M = {}
 
-function M.span(name, whole)
+function M.span(name)
   local key = by_name[name]
   local ext = name:match "%.d%.ts$" or name:match "^.+(%.[^.]+)$"
   key = key or (ext and by_ext[ext:match "[^.]+$"]) or (name:sub(1, 1) == "." and "text")
   if not key or not colors[key] then
     return
   end
-  local start = ext and not whole and #name - #ext or 0
+  local start = ext and #name - #ext or 0
   return start, "FileExt_" .. key
 end
 
-function M.statusline(name, hl, whole)
+function M.statusline(name, hl)
   local base = name:match "[^/]+$" or name
-  local start, ext_hl = M.span(base, whole)
+  local start, ext_hl = M.span(base)
   local escaped = function(s)
     return (s:gsub("%%", "%%%%"))
   end
@@ -115,7 +117,7 @@ api.nvim_set_decoration_provider(ns, {
       if not skip[token] then
         local name = token:match "[^/]+$"
         if name then
-          local start, hl = M.span(name, true)
+          local start, hl = M.span(name)
           if start then
             local col = s - 1 + #token - #name + start
             api.nvim_buf_set_extmark(buf, ns, row, col, {
