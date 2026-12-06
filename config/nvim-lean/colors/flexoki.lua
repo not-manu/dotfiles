@@ -220,7 +220,7 @@ local groups = {
   NvimTreeFolderArrowOpen = { fg = p.tx3 },
   NvimTreeFolderArrowClosed = { fg = p.tx3 },
   NvimTreeRootFolder = { fg = p.tx, bold = true },
-  NvimTreeSpecialFile = { fg = p.yellow },
+  NvimTreeSpecialFile = { fg = p.tx },
   NvimTreeExecFile = { fg = p.green },
   NvimTreeImageFile = { fg = p.purple },
   NvimTreeSymlink = { fg = p.cyan },
