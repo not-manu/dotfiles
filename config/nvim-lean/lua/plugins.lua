@@ -98,7 +98,7 @@ clue.setup {
   },
   window = {
     delay = 300,
-    config = { anchor = "SW", row = "auto", col = "auto", width = "auto" },
+    config = { width = "auto" },
   },
 }
 
