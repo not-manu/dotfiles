@@ -2,6 +2,7 @@
 os:
   editPreset: nvim
 git:
+  pushInBackground: true
   diffRenderers:
     - colorArg: always
       command: delta --dark --paging=never
@@ -40,15 +41,3 @@ gui:
       ^master(/|$): "#D14D41"
 services:
   github_not-manu: github:github.com
-customCommands:
-  - key: "P"
-    context: "global"
-    command: "$HOME/.config/bin/gbp"
-    description: "Push in background"
-    loadingText: "Starting background push"
-    output: popup
-  - key: "<c-l>"
-    context: "global"
-    command: "$HOME/.config/bin/gbp --log"
-    description: "Show background push log"
-    output: terminal
