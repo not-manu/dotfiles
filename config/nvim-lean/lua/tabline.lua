@@ -9,7 +9,7 @@ end
 local function tree_width()
   for _, win in ipairs(api.nvim_tabpage_list_wins(0)) do
     if vim.bo[api.nvim_win_get_buf(win)].filetype == "NvimTree" and api.nvim_win_get_position(win)[2] == 0 then
-      return api.nvim_win_get_width(win) + 1
+      return math.min(api.nvim_win_get_width(win) + 1, vim.o.columns)
     end
   end
   return 0
@@ -50,7 +50,7 @@ return function()
       cur = i
     end
   end
-  local first, last, used = cur, cur, widths[cur] or 0
+  local first, last, used = cur, math.min(cur, #items), widths[cur] or 0
   local room = vim.o.columns - offset
   while true do
     if last < #items and used + widths[last + 1] <= room then
@@ -63,5 +63,5 @@ return function()
       break
     end
   end
-  return "%#TbOffset#" .. string.rep(" ", offset) .. table.concat(items, "", first, math.max(first, last)) .. "%#TbFill#"
+  return "%#TbOffset#" .. string.rep(" ", offset) .. table.concat(items, "", first, last) .. "%#TbFill#"
 end
