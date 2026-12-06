@@ -69,12 +69,17 @@ require "picker"
 
 vim.pack.add({
   "https://github.com/nvim-mini/mini.clue",
+  "https://github.com/nvim-mini/mini.diff",
   "https://github.com/nvim-tree/nvim-tree.lua",
   "https://github.com/dmtrKovalenko/fff",
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/stevearc/conform.nvim",
 }, { confirm = false })
+
+require("mini.diff").setup {
+  view = { style = "sign", signs = { add = "+", change = "~", delete = "-" } },
+}
 
 local clue = require "mini.clue"
 clue.setup {
