@@ -57,7 +57,7 @@ window)
   tmux select-window -t "=$sess:=$arg"
   ;;
 lazygit)
-  popup -d "$arg" -w 85% -h 80% -S "fg=#282726" -E lazygit
+  popup -B -d "$arg" -w 85% -h 80% -E lazygit
   ;;
 todo)
   # q / ctrl-c (normal mode only) saves & closes, like a transient pager.
