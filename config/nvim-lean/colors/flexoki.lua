@@ -4,6 +4,7 @@ vim.o.background = "dark"
 
 local p = {
   bg = "#100F0F",
+  bg1 = "#161514",
   bg2 = "#1C1B1A",
   ui = "#282726",
   ui2 = "#343331",
@@ -30,9 +31,9 @@ local p = {
 local groups = {
   Normal = { fg = p.tx, bg = p.bg },
   NormalNC = { link = "Normal" },
-  NormalFloat = { fg = p.tx, bg = p.bg },
-  FloatBorder = { fg = p.ui3, bg = p.bg },
-  FloatTitle = { fg = p.tx, bg = p.bg, bold = true },
+  NormalFloat = { fg = p.tx, bg = p.bg1 },
+  FloatBorder = { fg = p.ui3, bg = p.bg1 },
+  FloatTitle = { fg = p.tx, bg = p.bg1 },
   WinSeparator = { fg = p.ui },
   EndOfBuffer = { fg = p.bg },
   LineNr = { fg = p.tx3 },
@@ -237,8 +238,16 @@ local groups = {
   FffResults = { fg = p.tx, bg = p.bg },
   FffCursor = { bg = p.ui },
   FffHidden = { fg = p.bg },
-  FffPreview = { fg = p.tx, bg = "#161514" },
-  FffPreviewHidden = { fg = "#161514", bg = "#161514" },
+  FffPreview = { fg = p.tx, bg = p.bg1 },
+  FffPreviewHidden = { fg = p.bg1, bg = p.bg1 },
+
+  MiniClueBorder = { bg = p.bg1 },
+  MiniClueTitle = { fg = p.bg1, bg = p.bg1 },
+  MiniClueNextKey = { fg = p.cyan },
+  MiniClueNextKeyWithPostkeys = { fg = p.red },
+  MiniClueDescGroup = { fg = p.yellow },
+  MiniClueDescSingle = { fg = p.tx },
+  MiniClueSeparator = { fg = p.bg1 },
   FffHiddenSel = { fg = p.ui, bg = p.ui },
   FffMatch = { fg = p.orange, bg = "#2E1E13" },
 
