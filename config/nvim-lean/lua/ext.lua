@@ -68,20 +68,20 @@ local by_name = {
 
 local M = {}
 
-function M.span(name)
+function M.span(name, whole)
   local key = by_name[name]
   local ext = name:match "%.d%.ts$" or name:match "^.+(%.[^.]+)$"
   key = key or (ext and by_ext[ext:match "[^.]+$"]) or (name:sub(1, 1) == "." and "text")
   if not key or not colors[key] then
     return
   end
-  local start = ext and #name - #ext or 0
+  local start = ext and not whole and #name - #ext or 0
   return start, "FileExt_" .. key
 end
 
-function M.statusline(name, hl)
+function M.statusline(name, hl, whole)
   local base = name:match "[^/]+$" or name
-  local start, ext_hl = M.span(base)
+  local start, ext_hl = M.span(base, whole)
   local escaped = function(s)
     return (s:gsub("%%", "%%%%"))
   end
@@ -115,7 +115,7 @@ api.nvim_set_decoration_provider(ns, {
       if not skip[token] then
         local name = token:match "[^/]+$"
         if name then
-          local start, hl = M.span(name)
+          local start, hl = M.span(name, true)
           if start then
             local col = s - 1 + #token - #name + start
             api.nvim_buf_set_extmark(buf, ns, row, col, {
