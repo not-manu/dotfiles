@@ -104,8 +104,7 @@ function M.span(name)
   if not key or not colors[key] then
     return
   end
-  local start = ext and #name - #ext or 0
-  return start, "FileExt_" .. key
+  return 0, "FileExt_" .. key
 end
 
 function M.statusline(name, hl)
