@@ -8,11 +8,13 @@ import type { Token } from './scan'
 type Picture = { png: string; columns: number; rows: number }
 type Inline = { picture: Picture | null; unicode: string | null }
 type Style = { cell: { width: number; height: number }; color: string }
-type Batch = { display: Set<string>; inline: Set<string>; done?: Promise<void> }
+type Kind = 'display' | 'inline'
+type Batch = Record<Kind, Set<string>> & { done?: Promise<void> }
 
 const DEFAULT_CELL = { width: 16, height: 32 }
 const BATCH_MS = 10
-const FORMULAS_PER_RUN = 40
+const FORMULAS_PER_RUN = 200
+const MAX_RUNS = 3
 const DARK_INK = '#cecdc3'
 const LIGHT_INK = '#1a1a1a'
 const CODE_COLOR = 'permission'
@@ -31,6 +33,9 @@ const MATH_SECTION = {
 
 const pictures = new Map<string, Picture | null>()
 const inlines = new Map<string, Inline>()
+const pending = new Map<string, Promise<void>>()
+const waiting: (() => void)[] = []
+let running = 0
 let style: Style | undefined
 let openBatch: Batch | undefined
 
@@ -58,19 +63,29 @@ async function loadStyle($: EngineInterface) {
   return style
 }
 
-const missing = (
-  tokens: Token[],
-  kind: 'display' | 'inline',
-  seen: Map<string, unknown>,
-) => [
-  ...new Set(
-    tokens.flatMap(token =>
-      token.kind !== 'text' && token.kind === kind && !seen.has(token.tex)
-        ? [token.tex]
-        : [],
+const missing = (tokens: Token[], kind: Kind) => {
+  const seen = kind === 'display' ? pictures : inlines
+  return [
+    ...new Set(
+      tokens.flatMap(token =>
+        token.kind === kind && !seen.has(token.tex) ? [token.tex] : [],
+      ),
     ),
-  ),
-]
+  ]
+}
+
+const pendingKey = (kind: Kind, tex: string) => `${kind}:${tex}`
+
+async function throttled(run: () => Promise<void>) {
+  while (running >= MAX_RUNS) await new Promise<void>(resolve => waiting.push(resolve))
+  running++
+  try {
+    await run()
+  } finally {
+    running--
+    waiting.shift()?.()
+  }
+}
 
 async function renderRun($: EngineInterface, display: string[], inline: string[]) {
   const request = { ...(await loadStyle($)), display, inline }
@@ -93,33 +108,55 @@ const slices = (texs: Set<string>) => {
   )
 }
 
-async function renderBatch($: EngineInterface, batch: Batch, signal: AbortSignal) {
+async function renderBatch($: EngineInterface, batch: Batch) {
   try {
-    await $.clock.sleep(BATCH_MS, { signal })
+    await $.clock.sleep(BATCH_MS)
   } finally {
     if (openBatch === batch) openBatch = undefined
   }
 
-  await Promise.all([
-    ...slices(batch.display).map(display => renderRun($, display, [])),
-    ...slices(batch.inline).map(inline => renderRun($, [], inline)),
-  ])
+  try {
+    await Promise.all([
+      ...slices(batch.display).map(display => throttled(() => renderRun($, display, []))),
+      ...slices(batch.inline).map(inline => throttled(() => renderRun($, [], inline))),
+    ])
+  } finally {
+    for (const kind of ['display', 'inline'] as const) {
+      batch[kind].forEach(tex => pending.delete(pendingKey(kind, tex)))
+    }
+  }
+}
+
+function enqueue($: EngineInterface, kind: Kind, texs: string[]) {
+  const fresh = texs.filter(tex => !pending.has(pendingKey(kind, tex)))
+  if (fresh.length === 0) return
+
+  const batch = (openBatch ??= { display: new Set(), inline: new Set() })
+  const done = (batch.done ??= renderBatch($, batch))
+  fresh.forEach(tex => {
+    batch[kind].add(tex)
+    pending.set(pendingKey(kind, tex), done)
+  })
 }
 
 async function renderMissing($: EngineInterface, tokens: Token[], signal: AbortSignal) {
-  const display = missing(tokens, 'display', pictures)
-  const inline = missing(tokens, 'inline', inlines)
+  const display = missing(tokens, 'display')
+  const inline = missing(tokens, 'inline')
   if (display.length === 0 && inline.length === 0) return
 
-  const batch = (openBatch ??= { display: new Set(), inline: new Set() })
-  display.forEach(tex => batch.display.add(tex))
-  inline.forEach(tex => batch.inline.add(tex))
+  enqueue($, 'display', display)
+  enqueue($, 'inline', inline)
 
   try {
-    await (batch.done ??= renderBatch($, batch, signal))
+    await Promise.all([
+      ...display.map(tex => pending.get(pendingKey('display', tex))),
+      ...inline.map(tex => pending.get(pendingKey('inline', tex))),
+    ])
   } catch (error) {
     if (signal.aborted) throw error
-    await renderRun($, display, inline)
+    const display = missing(tokens, 'display')
+    const inline = missing(tokens, 'inline')
+    if (display.length > 0 || inline.length > 0) await renderRun($, display, inline)
   }
 }
 
