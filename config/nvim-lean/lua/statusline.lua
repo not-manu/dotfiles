@@ -53,7 +53,7 @@ return function()
     return c.name
   end, vim.lsp.get_clients { bufnr = buf })
   return table.concat {
-    "%#", mode[2], "# ", mode[1], " %#StFile# ", name:gsub("%%", "%%%%"),
+    "%#", mode[2], "# ", mode[1], " %#StFile# ", require("ext").statusline(name, "StFile"),
     vim.bo[buf].modified and "%#StMod# +" or "", vim.bo[buf].readonly and "%#StDim# ro" or "",
     "%#StDim#%=", vim.ui.progress_status(), "%=",
     vim.diagnostic.status(), "  %#StDim#", table.concat(clients, " "),
