@@ -63,6 +63,16 @@ local function map_scroll(s)
   vim.keymap.set("n", "<C-u>", up, { buffer = s.list_buf })
 end
 
+local warm
+warm = vim.on_key(function(key)
+  if key == " " and api.nvim_get_mode().mode == "n" then
+    vim.on_key(nil, warm)
+    vim.schedule(function()
+      require("fff.core").ensure_initialized()
+    end)
+  end
+end)
+
 api.nvim_create_autocmd("User", {
   pattern = "FFFOpen",
   callback = function()
