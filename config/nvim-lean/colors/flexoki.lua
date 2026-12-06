@@ -264,6 +264,8 @@ local groups = {
   StModeVisual = { fg = p.purple, bg = p.bg },
   StModeReplace = { fg = p.orange, bg = p.bg },
   StModeCommand = { fg = p.yellow, bg = p.bg },
+  StFile = { fg = p.tx2, bg = p.bg },
+  StMod = { fg = p.orange, bg = p.bg },
   StDim = { fg = p.tx3, bg = p.bg },
 }
 

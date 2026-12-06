@@ -46,12 +46,15 @@ end
 return function()
   local buf = api.nvim_get_current_buf()
   local mode = modes[api.nvim_get_mode().mode:sub(1, 1)] or modes.n
+  local path = api.nvim_buf_get_name(buf)
+  local name = path == "" and "untitled" or vim.fn.fnamemodify(path, ":~:.")
   local repo = git(buf)
   local clients = vim.tbl_map(function(c)
     return c.name
   end, vim.lsp.get_clients { bufnr = buf })
   return table.concat {
-    "%#", mode[2], "# ", mode[1], " ", vim.bo[buf].readonly and "%#StDim# ro" or "",
+    "%#", mode[2], "# ", mode[1], " %#StFile# ", name:gsub("%%", "%%%%"),
+    vim.bo[buf].modified and "%#StMod# +" or "", vim.bo[buf].readonly and "%#StDim# ro" or "",
     "%#StDim#%=", vim.ui.progress_status(), "%=",
     vim.diagnostic.status(), "  %#StDim#", table.concat(clients, " "),
     repo and ("  " .. repo.repo .. "@" .. repo.branch) or "", " ",
