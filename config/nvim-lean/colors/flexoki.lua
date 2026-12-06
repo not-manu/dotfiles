@@ -240,6 +240,8 @@ local groups = {
   FffHidden = { fg = p.bg },
   FffPreview = { fg = p.tx, bg = p.bg1 },
   FffPreviewHidden = { fg = p.bg1, bg = p.bg1 },
+  FffScrollTrack = { fg = p.ui, bg = p.bg },
+  FffScrollThumb = { fg = p.tx3, bg = p.bg },
 
   MiniClueBorder = { bg = p.bg1 },
   MiniClueTitle = { fg = p.bg1, bg = p.bg1 },

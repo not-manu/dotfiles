@@ -1,4 +1,5 @@
 local api = vim.api
+local thumb_ns = api.nvim_create_namespace "fff_thumb"
 
 local function always_show_scrollbar()
   local scrollbar = require "fff.scrollbar"
@@ -13,6 +14,19 @@ local function always_show_scrollbar()
       scrollbar.render = function(...)
         state.ever_shown = true
         render(...)
+        local buf = state.buf
+        if not (buf and api.nvim_buf_is_valid(buf)) then
+          return
+        end
+        vim.wo[state.win].winhighlight = "Normal:FffScrollTrack"
+        vim.bo[buf].modifiable = true
+        for row, line in ipairs(api.nvim_buf_get_lines(buf, 0, -1, false)) do
+          if line == "▊" then
+            api.nvim_buf_set_text(buf, row - 1, 0, row - 1, #line, { "┃" })
+            api.nvim_buf_set_extmark(buf, thumb_ns, row - 1, 0, { end_col = #"┃", hl_group = "FffScrollThumb" })
+          end
+        end
+        vim.bo[buf].modifiable = false
       end
     end
   end
