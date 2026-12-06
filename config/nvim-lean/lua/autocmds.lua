@@ -9,30 +9,6 @@ au("CmdlineChanged", {
   end,
 })
 
-au("CmdlineLeave", {
-  group = group,
-  pattern = ":",
-  callback = function()
-    if vim.v.event.abort or vim.fn.getcmdline() ~= "" then
-      return
-    end
-    local deadline = vim.uv.now() + 500
-    local ns
-    ns = vim.on_key(function(_, typed)
-      if typed == "" then
-        return
-      end
-      vim.on_key(nil, ns)
-      if typed == "q" and vim.uv.now() < deadline and vim.api.nvim_get_mode().mode == "n" then
-        vim.schedule(function()
-          vim.cmd "confirm quit"
-        end)
-        return ""
-      end
-    end)
-  end,
-})
-
 au({ "FocusGained", "BufEnter", "TermLeave" }, {
   group = group,
   callback = function()
