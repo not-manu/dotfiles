@@ -9,9 +9,9 @@ awk -v now="$(date +%s)" -v hide="$hide" '
     RESET = "\033[0m"; BOLD = "\033[1m";
     TX     = "\033[38;2;206;205;195m";
     DIM    = "\033[38;2;135;133;128m";
-    FAINT  = "\033[38;2;87;86;83m";
+    FAINT  = "\033[38;2;135;133;128m";
     ORANGE = "\033[38;2;218;112;44m";
-    SEP    = DIM " · " RESET;
+    SEP    = "  ";
   }
   function rel(t,   d) {
     d = now - t;
@@ -39,7 +39,7 @@ awk -v now="$(date +%s)" -v hide="$hide" '
   END {
     for (i = 1; i <= m; i++) {
       name = order[i];
-      mark = (AT[name] == "1") ? ORANGE "●" RESET : FAINT "○" RESET;
+      mark = (AT[name] == "1") ? ORANGE "*" RESET : FAINT "-" RESET;
       pad = ""; n = maxn - length(name);
       while (n-- > 0) pad = pad " ";
       printf "%s  %s%s%s%s   %s%3s%s   %s%2sw%s   %s\n",
