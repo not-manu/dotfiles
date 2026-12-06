@@ -257,8 +257,8 @@ local groups = {
   FffMatch = { fg = p.orange, bg = "#2E1E13" },
 
   TbFill = { bg = p.bg },
-  TbBuf = { fg = p.tx, bg = p.bg },
-  TbBufOn = { fg = p.orange, bg = p.bg },
+  TbBuf = { fg = p.tx3, bg = p.bg },
+  TbBufOn = { fg = p.tx, bg = p.bg },
   TbMod = { fg = p.green, bg = p.bg },
   TbOffset = { bg = p.bg },
 
