@@ -3,7 +3,7 @@ local ext = require "ext"
 
 local function listed()
   return vim.tbl_filter(function(buf)
-    return vim.bo[buf].buflisted
+    return vim.bo[buf].buflisted and (api.nvim_buf_get_name(buf) ~= "" or vim.bo[buf].modified)
   end, api.nvim_list_bufs())
 end
 
