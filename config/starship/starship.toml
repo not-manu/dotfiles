@@ -3,9 +3,12 @@
 palette = "flexoki"
 
 format = """
-[-\\[](faint)$directory[\\]](faint)\
-([-\\[](faint)$git_branch${custom.worktree}$git_status$git_state[\\]](faint))\
-([-\\[](faint)$cmd_duration[\\]](faint)) $character"""
+$directory\
+$git_branch\
+${custom.worktree}\
+$git_status\
+$git_state\
+$cmd_duration $character"""
 
 add_newline = false
 
@@ -34,7 +37,7 @@ format = "[$path]($style)[$read_only]($read_only_style)"
 
 [git_branch]
 style = "dim"
-format = "[$branch]($style)"
+format = "[@$branch]($style)"
 
 [custom.worktree]
 when = 'test "$(git rev-parse --path-format=absolute --git-dir 2>/dev/null)" != "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"'
@@ -62,11 +65,11 @@ format = "[ $state($progress_current/$progress_total)]($style)"
 [cmd_duration]
 min_time = 2000
 style = "faint"
-format = "[$duration]($style)"
+format = "[ $duration]($style)"
 
 [character]
-success_symbol = "[\\$](green)"
-error_symbol = "[\\$](red)"
+success_symbol = "[>](faint)"
+error_symbol = "[>](red)"
 vimcmd_symbol = "[<](yellow)"
 vimcmd_replace_one_symbol = "[<](purple)"
 vimcmd_replace_symbol = "[<](purple)"
