@@ -1,0 +1,33 @@
+{
+  "plugins": {
+    "conform.nvim": {
+      "rev": "3b3a6a296e1bb25ae31d7f41db53be7913a3ed82",
+      "src": "https://github.com/stevearc/conform.nvim"
+    },
+    "fff": {
+      "rev": "00999514be020a3b5236131849c85206681cbf72",
+      "src": "https://github.com/dmtrKovalenko/fff"
+    },
+    "mini.clue": {
+      "rev": "7e27c1661b3d562e780ab06c996a3934034f5859",
+      "src": "https://github.com/nvim-mini/mini.clue"
+    },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "nvim-lspconfig": {
+      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
+    "nvim-tree.lua": {
+      "rev": "63b7330372413763319678e97cd8fba525d64994",
+      "src": "https://github.com/nvim-tree/nvim-tree.lua"
+    },
+    "nvim-treesitter": {
+      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'main'"
+    }
+  }
+}
