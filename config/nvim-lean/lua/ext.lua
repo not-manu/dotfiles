@@ -27,7 +27,7 @@ local colors = {
   data = "#CE5D97",
   sql = "#3AA99F",
   text = "#878580",
-  markdown = "#D0A215",
+  markdown = "#A699D0",
   dim = "#575653",
 }
 
