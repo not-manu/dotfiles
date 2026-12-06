@@ -8,7 +8,9 @@ $git_branch\
 ${custom.worktree}\
 $git_status\
 $git_state\
-$cmd_duration $character"""
+$cmd_duration\
+$line_break\
+$character"""
 
 add_newline = false
 
