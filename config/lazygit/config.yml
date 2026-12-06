@@ -7,7 +7,7 @@ git:
       command: >-
         delta --dark --paging=never
         --file-modified-label="" --file-added-label="+" --file-removed-label="-" --file-renamed-label=">"
-        --hunk-label="" --hunk-header-style="#878580"
+        --hunk-label="" --hunk-header-style="#878580" --line-numbers-zero-style="#878580"
         --line-numbers-left-format="{nm:>4} " --line-numbers-right-format="{np:>4}  "
 gui:
   border: hidden
@@ -48,7 +48,7 @@ gui:
     defaultFgColor:
       - "#CECDC3"
     popupBgColor:
-      - "#100F0F"
+      - "#1C1B1A"
     authorColors:
       "*": "#878580"
     branchColorPatterns:
