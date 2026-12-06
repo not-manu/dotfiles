@@ -31,11 +31,10 @@ local function names(bufs)
 end
 
 local function item(buf, name, current)
-  local icon, icon_hl = MiniIcons.get("file", name)
   local hl = current and "%#TbBufOn#" or "%#TbBuf#"
-  local tail = vim.bo[buf].modified and "%#TbMod#●" or " "
-  local width = vim.fn.strdisplaywidth(icon .. name) + 7
-  return table.concat { hl, "  %#", icon_hl, "#", icon, hl, " ", name:gsub("%%", "%%%%"), "  ", tail, hl, "  " }, width
+  local tail = vim.bo[buf].modified and "%#TbMod#+" or " "
+  local width = vim.fn.strdisplaywidth(name) + 5
+  return table.concat { hl, "  ", name:gsub("%%", "%%%%"), " ", tail, hl, "  " }, width
 end
 
 return function()
