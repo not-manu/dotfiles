@@ -1,6 +1,5 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Flexoki Dark palette (https://stephango.com/flexoki)
 palette = "flexoki"
 
 format = """
@@ -27,69 +26,53 @@ magenta = "#CE5D97"
 fg = "#CECDC3"
 muted = "#878580"
 faint = "#575653"
-dim = "#6F6E69"   # base-600 — a touch brighter than faint
+dim = "#6F6E69"
 
 [directory]
-style = "blue bold"
+style = "blue"
 truncation_length = 3
 truncate_to_repo = true
 truncation_symbol = ""
-read_only = " "
+read_only = " ro"
 read_only_style = "red"
-# corner connector that drops into the │ prompt char on the line below;
-# faint grey to stay quiet (can't track the character's dynamic mode color)
-format = "[┌─ ](faint)[$path]($style)[$read_only]($read_only_style)"
+format = "[$path]($style)[$read_only]($read_only_style)"
 
 [git_branch]
-symbol = " "
-style = "cyan"
-# "on  branch" — connector in faint grey; no trailing space since the
-# branch symbol already carries a leading space, so the gap stays single
-format = "[ on](dim)[$symbol$branch]($style)"
+style = "dim"
+format = "[@$branch]($style)"
 
 [custom.worktree]
-# only in linked worktrees: git-dir diverges from the common dir there
 when = 'test "$(git rev-parse --path-format=absolute --git-dir 2>/dev/null)" != "$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)"'
 style = "purple"
-# lone fork glyph: the name is always the directory basename, so printing it
-# would just duplicate $directory. plain unicode — nerd glyphs missing in font
-format = "[ ⎇]($style)"
+format = "[ wt]($style)"
 
 [git_status]
 style = "yellow"
-# each part is its own conditional group: a leading space appears only when
-# that part is present, so flags read "!2 +2 ?3 ↑1" with single spaces.
-# yellow = worktree dirty · green = staged · blue = push/pull
-format = "([ $conflicted]($style))([ $stashed]($style))([ $modified]($style))([ $untracked]($style))([ $deleted]($style))([ $renamed]($style))([ $staged](green bold))([ $ahead_behind](blue bold))"
-conflicted = "=${count}"       # merge conflict
-stashed = "*${count}"          # stashed entries
-modified = "!${count}"         # unstaged edits
-untracked = "?${count}"        # new files
-deleted = "✘${count}"
-renamed = "»${count}"
-staged = "+${count}"           # staged for commit
-ahead = "↑${count}"            # commits to push
-behind = "↓${count}"           # commits to pull
-diverged = "↑${ahead_count}↓${behind_count}"
+format = "([ $conflicted]($style))([ $stashed]($style))([ $modified]($style))([ $untracked]($style))([ $deleted]($style))([ $renamed]($style))([ $staged](green))([ $ahead_behind](blue))"
+conflicted = "=${count}"
+stashed = "*${count}"
+modified = "!${count}"
+untracked = "?${count}"
+deleted = "-${count}"
+renamed = "~${count}"
+staged = "+${count}"
+ahead = "^${count}"
+behind = "v${count}"
+diverged = "^${ahead_count}v${behind_count}"
 
 [git_state]
 style = "magenta"
-format = "[ \\($state($progress_current/$progress_total)\\)]($style)"
+format = "[ $state($progress_current/$progress_total)]($style)"
 
 [cmd_duration]
 min_time = 2000
-style = "dim"
-# "took 3s" reads like prose
-format = "[ took $duration]($style)"
+style = "faint"
+format = "[ $duration]($style)"
 
 [character]
-# insert mode — vertical line continuing the ┌─ connector above,
-# faint grey to match the connector
-success_symbol = "[│](faint)"
-error_symbol = "[│](faint)"
-# vim modes reuse the vertical line.
-# normal = yellow · replace = purple · visual = cyan
-vimcmd_symbol = "[│](yellow bold)"
-vimcmd_replace_one_symbol = "[│](purple bold)"
-vimcmd_replace_symbol = "[│](purple bold)"
-vimcmd_visual_symbol = "[│](cyan bold)"
+success_symbol = "[>](faint)"
+error_symbol = "[>](red)"
+vimcmd_symbol = "[<](yellow)"
+vimcmd_replace_one_symbol = "[<](purple)"
+vimcmd_replace_symbol = "[<](purple)"
+vimcmd_visual_symbol = "[<](cyan)"
