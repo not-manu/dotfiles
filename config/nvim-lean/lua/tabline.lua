@@ -35,8 +35,8 @@ local function item(buf, name, current)
   local group = current and "TbBufOn" or "TbBuf"
   local hl = "%#" .. group .. "#"
   local tail = vim.bo[buf].modified and "%#TbMod#+" or " "
-  local width = vim.fn.strdisplaywidth(name) + 5
-  return table.concat { hl, "  ", current and ext.statusline(name, group) or name:gsub("%%", "%%%%"), " ", tail, hl, "  " }, width
+  local width = vim.fn.strdisplaywidth(name) + 6
+  return table.concat { hl, " ", current and ext.statusline(name, group) or name:gsub("%%", "%%%%"), " ", tail, hl, "   " }, width
 end
 
 return function()
