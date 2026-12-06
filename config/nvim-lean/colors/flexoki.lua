@@ -259,11 +259,18 @@ local groups = {
   TbOffset = { bg = p.bg },
 
   StMode = { fg = p.bg, bg = p.blue },
+  StModeSep = { fg = p.blue, bg = p.ui },
   StModeInsert = { fg = p.bg, bg = p.green },
+  StModeInsertSep = { fg = p.green, bg = p.ui },
   StModeVisual = { fg = p.bg, bg = p.purple },
+  StModeVisualSep = { fg = p.purple, bg = p.ui },
   StModeReplace = { fg = p.bg, bg = p.orange },
+  StModeReplaceSep = { fg = p.orange, bg = p.ui },
   StModeCommand = { fg = p.bg, bg = p.yellow },
+  StModeCommandSep = { fg = p.yellow, bg = p.ui },
   StFile = { fg = p.tx, bg = p.ui },
+  StFileSep = { fg = p.ui, bg = p.bg },
+  StGit = { fg = p.tx2, bg = p.bg },
   StDim = { fg = p.tx2, bg = p.bg },
 }
 
