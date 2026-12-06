@@ -211,7 +211,7 @@ export EZA_CONFIG_DIR="$HOME/.config/eza"
 function _eza() {
   local dir=$'\e[38;2;67;133;190m' esc=$'\e'
   LS_COLORS= command eza --color=always --classify=always "$@" |
-    sed -E -e "s#${dir//\[/\\[}([^d]|d[^${esc}]|d\$)#${dir}+ \1#g" -e "s#${esc}\[(0|39)m/#/${esc}[0m#g"
+    sed -E -e "s#${dir//\[/\\[}([^d]|d[^${esc}]|d\$)#${esc}[38;2;87;86;83m+ ${dir}\1#g" -e "s#${esc}\[(0|39)m/#/${esc}[0m#g"
 }
 function eza() {
   if [[ -t 1 ]]; then
