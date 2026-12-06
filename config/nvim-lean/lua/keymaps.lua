@@ -23,7 +23,16 @@ end
 local function close(buf)
   buf = buf or api.nvim_get_current_buf()
   if vim.bo[buf].modified then
-    return vim.notify("buffer has unsaved changes", vim.log.levels.WARN)
+    local name = vim.fs.basename(api.nvim_buf_get_name(buf))
+    local choice = vim.fn.confirm(("Save %s?"):format(name ~= "" and name or "Untitled"), "&Yes\n&No\n&Cancel", 3)
+    if choice == 1 then
+      local ok, err = pcall(api.nvim_buf_call, buf, vim.cmd.write)
+      if not ok then
+        return vim.notify(err, vim.log.levels.ERROR)
+      end
+    elseif choice ~= 2 then
+      return
+    end
   end
   local fallback = #listed_except(buf) > 0 and "bprevious" or "enew"
   for _, win in ipairs(vim.fn.win_findbuf(buf)) do
@@ -32,7 +41,7 @@ local function close(buf)
     end)
   end
   if api.nvim_buf_is_valid(buf) then
-    api.nvim_buf_delete(buf, {})
+    api.nvim_buf_delete(buf, { force = true })
   end
 end
 
@@ -56,10 +65,10 @@ map("n", "<Tab>", "<Cmd>bnext<CR>")
 map("n", "<S-Tab>", "<Cmd>bprevious<CR>")
 map("n", "<leader>x", function() close() end, { desc = "close buffer" })
 map("n", "<leader>X", function()
-  for _, buf in ipairs(listed_except(api.nvim_get_current_buf())) do
+  for _, buf in ipairs(listed_except()) do
     close(buf)
   end
-end, { desc = "close other buffers" })
+end, { desc = "close all buffers" })
 
 map("n", "<C-n>", function() require("tree").toggle() end, { desc = "toggle tree" })
 map("n", "<leader>e", function() require("tree").focus() end, { desc = "focus tree" })
