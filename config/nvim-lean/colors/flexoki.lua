@@ -255,7 +255,7 @@ local groups = {
 
   TbFill = { bg = p.bg },
   TbBuf = { fg = p.tx4, bg = p.bg },
-  TbBufOn = { fg = p.tx, bg = p.bg },
+  TbBufOn = { fg = p.orange, bg = p.bg },
   TbMod = { fg = p.green, bg = p.bg },
   TbOffset = { bg = p.bg },
 
