@@ -208,7 +208,15 @@ alias 'mini'='~/.config/tmux/mini.sh'
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 export EZA_CONFIG_DIR="$HOME/.config/eza"
-alias ls='eza -F --color=auto --group-directories-first'
+function eza() { LS_COLORS= command eza "$@" }
+unalias ls 2>/dev/null
+function ls() {
+  if [[ -t 1 ]]; then
+    eza -1 --classify=always --color=always --group-directories-first "$@" | awk '{ print (/\/$/ ? "\033[38;2;87;86;83m+\033[0m " : "  ") $0 }'
+  else
+    eza -1 -F --group-directories-first "$@"
+  fi
+}
 alias ll='eza -l -F --git --color=auto --group-directories-first'
 alias la='eza -la -F --git --color=auto --group-directories-first'
 alias lt='eza --tree -F --color=auto --group-directories-first'
