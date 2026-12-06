@@ -27,6 +27,7 @@ local colors = {
   data = "#CE5D97",
   sql = "#3AA99F",
   text = "#878580",
+  markdown = "#D0A215",
   dim = "#575653",
 }
 
@@ -55,7 +56,7 @@ local by_ext = {
   tex = "latex", sty = "latex", cls = "latex",
   glsl = "glsl", vert = "glsl", frag = "glsl",
   json = "data", jsonc = "data", toml = "data", yaml = "data", yml = "data",
-  md = "text", mdx = "text", txt = "text",
+  md = "markdown", mdx = "markdown", txt = "text",
   lock = "dim",
   sql = "sql",
 }
