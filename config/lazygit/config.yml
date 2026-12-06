@@ -1,43 +1,52 @@
-# Flexoki Dark theme (https://stephango.com/flexoki)
 os:
   editPreset: nvim
 git:
   pushInBackground: true
   diffRenderers:
     - colorArg: always
-      command: delta --dark --paging=never
+      command: >-
+        delta --dark --paging=never
+        --file-modified-label="" --file-added-label="+" --file-removed-label="-" --file-renamed-label=">"
+        --hunk-label="" --hunk-header-style="#575653"
+        --line-numbers-left-format="{nm:>4} " --line-numbers-right-format="{np:>4}  "
 gui:
-  border: sharp
+  border: single
+  nerdFontsVersion: ""
+  showFileIcons: false
+  showRandomTip: false
+  showCommandLog: false
+  showBottomLine: false
+  showPanelJumps: false
   vimStyleEditing: true
   theme:
     activeBorderColor:
-      - "#3AA99F" # cyan
-      - bold
+      - "#4385BE"
     inactiveBorderColor:
-      - "#403E3C" # base-800
+      - "#343331"
     searchingActiveBorderColor:
-      - "#D0A215" # yellow
-      - bold
+      - "#DA702C"
     optionsTextColor:
-      - "#3AA99F" # cyan
+      - "#575653"
     selectedLineBgColor:
-      - "#282726" # base-900
+      - "#282726"
+    inactiveViewSelectedLineBgColor:
+      - "#1C1B1A"
     cherryPickedCommitFgColor:
-      - "#3AA99F" # cyan
+      - "#3AA99F"
     cherryPickedCommitBgColor:
-      - "#343331" # base-850
+      - "#343331"
     markedBaseCommitFgColor:
-      - "#D0A215" # yellow
+      - "#DA702C"
     markedBaseCommitBgColor:
-      - "#343331" # base-850
+      - "#343331"
     unstagedChangesColor:
-      - "#D14D41" # red
+      - "#D14D41"
     defaultFgColor:
-      - "#CECDC3" # base-200
+      - "#CECDC3"
     authorColors:
-      "*": "#8B7EC8" # purple
+      "*": "#878580"
     branchColorPatterns:
-      ^main(/|$): "#D14D41" # red
-      ^master(/|$): "#D14D41"
+      ^main(/|$): "#4385BE"
+      ^master(/|$): "#4385BE"
 services:
   github_not-manu: github:github.com
