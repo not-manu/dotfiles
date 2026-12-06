@@ -4,6 +4,7 @@ o.number = true
 o.cursorline = true
 o.cursorlineopt = "number"
 o.signcolumn = "yes"
+o.statuscolumn = "%s%l  "
 o.mouse = "a"
 o.clipboard = "unnamedplus"
 o.ignorecase = true
