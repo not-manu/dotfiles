@@ -1,0 +1,8 @@
+keybinding:
+  universal:
+    quit: <disabled>
+customCommands:
+  - key: q
+    context: global
+    command: (sleep 0.05; tmux detach-client) >/dev/null 2>&1 &
+    output: none

@@ -17,6 +17,11 @@ action="$1" sess="$2" client="$3" arg="${4:-}"
 
 target_client="$client"
 
+if [[ "$sess" == _lg_* ]]; then
+  [[ "$action" == lazygit ]] && tmux detach-client -t "$client"
+  exit 0
+fi
+
 if [[ "$sess" == _scratch_* ]]; then
   # Resolve the parent session from the scratch name: _scratch_<parent>_w<id>.
   # ${var%_w[0-9]*} strips the SHORTEST such suffix, so parents whose own name
@@ -57,7 +62,23 @@ window)
   tmux select-window -t "=$sess:=$arg"
   ;;
 lazygit)
-  popup -B -s "bg=#161514" -d "$arg" -w 85% -h 80% -e "PATH=$(xcode-select -p)/usr/bin:$PATH" -E lazygit
+  path="$(xcode-select -p)/usr/bin:$PATH"
+  root=$(PATH="$path" git -C "$arg" rev-parse --show-toplevel 2>/dev/null)
+  if [[ -z "$root" ]]; then
+    popup -B -s "bg=#161514" -d "$arg" -w 85% -h 80% -e "PATH=$path" -E lazygit
+    exit 0
+  fi
+  base="${root##*/}"
+  name="_lg_${base//[^A-Za-z0-9_-]/_}_$(printf %s "$root" | cksum | cut -d' ' -f1)"
+  if ! tmux has-session -t "=$name" 2>/dev/null; then
+    read -r width height < <(tmux display -p -c "$target_client" '#{client_width} #{client_height}')
+    id=$(tmux new-session -dPF '#{session_id}' -s "$name" -c "$root" \
+      -x $((width * 85 / 100)) -y $((height * 80 / 100)) \
+      -e "PATH=$path" -e "LG_CONFIG_FILE=$HOME/.config/lazygit/config.yml,$HOME/.config/lazygit/popup.yml" \
+      lazygit)
+    tmux set -t "$id" status off
+  fi
+  popup -B -s "bg=#161514" -w 85% -h 80% -E "exec env -u TMUX tmux -S '${TMUX%%,*}' attach -t '=$name'"
   ;;
 todo)
   # q / ctrl-c (normal mode only) saves & closes, like a transient pager.
