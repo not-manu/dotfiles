@@ -48,7 +48,7 @@ function M.api()
     pad.get_indent_markers = function(depth, idx, count, node, ...)
       if not node.nodes then
         local out = markers(depth + 1, 1, 1, node, ...)
-        out.str = out.str:gsub("└ $", "  ")
+        out.str = out.str:gsub("└ $", "")
         return out
       end
       if node.parent then
