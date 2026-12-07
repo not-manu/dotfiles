@@ -213,7 +213,7 @@ local groups = {
   NvimTreeWinSeparator = { fg = p.bg, bg = p.bg },
   NvimTreeCursorLine = { bg = p.bg2 },
   NvimTreeIndentMarker = { fg = p.ui2 },
-  NvimTreeFolderIcon = { fg = p.blue },
+  NvimTreeFolderIcon = { fg = p.ui2 },
   NvimTreeFolderName = { fg = p.blue },
   NvimTreeOpenedFolderName = { fg = p.blue },
   NvimTreeEmptyFolderName = { fg = p.tx2 },
