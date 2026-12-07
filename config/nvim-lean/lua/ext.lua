@@ -126,6 +126,9 @@ api.nvim_set_decoration_provider(ns, {
   end,
   on_line = function(_, _, buf, row)
     local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
+    if vim.bo[buf].filetype == "NvimTree" and line:match "%s[MSURD?!][MSURD?! ]*$" then
+      return
+    end
     for s, token in line:gmatch "()(%S+)" do
       if not skip[token] then
         local name = token:match "[^/]+$"
