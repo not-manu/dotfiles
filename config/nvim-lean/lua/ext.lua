@@ -116,7 +116,7 @@ end
 define()
 api.nvim_create_autocmd("ColorScheme", { callback = define })
 
-local skip = { ["+"] = true, ["-"] = true, ["│"] = true, ["┃"] = true }
+local skip = { ["+"] = true, ["-"] = true, ["│"] = true, ["┃"] = true, ["├"] = true, ["└"] = true }
 local ns = api.nvim_create_namespace "file_ext"
 
 api.nvim_set_decoration_provider(ns, {
@@ -126,7 +126,7 @@ api.nvim_set_decoration_provider(ns, {
   end,
   on_line = function(_, _, buf, row)
     local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
-    if vim.bo[buf].filetype == "NvimTree" and line:match "%s[%-+/>U!][%-+/>U! ]*$" then
+    if vim.bo[buf].filetype == "NvimTree" and line:match "%s[%-+~>U!][%-+~>U! ]*$" then
       return
     end
     for s, token in line:gmatch "()(%S+)" do
