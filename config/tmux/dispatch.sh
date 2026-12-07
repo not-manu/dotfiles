@@ -57,7 +57,7 @@ window)
   tmux select-window -t "=$sess:=$arg"
   ;;
 lazygit)
-  popup -B -s "bg=#161514" -d "$arg" -w 85% -h 80% -E lazygit
+  popup -B -s "bg=#161514" -d "$arg" -w 85% -h 80% -e "PATH=$(xcode-select -p)/usr/bin:$PATH" -E lazygit
   ;;
 todo)
   # q / ctrl-c (normal mode only) saves & closes, like a transient pager.
