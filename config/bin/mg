@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+target="$HOME/Documents/Projects/not-manu/mg/target"
+bin="$target/release/mg"
+[[ "$target/debug/mg" -nt "$bin" ]] && bin="$target/debug/mg"
+exec "$bin" "$@"
