@@ -16,7 +16,7 @@ result=$("$DIR/sessions.sh" | fzf \
   --no-separator \
   --border=none \
   --input-border=horizontal \
-  --list-border=horizontal \
+  --gutter=' ' \
   --highlight-line \
   --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
   --color=fg:#878580,bg:-1,hl:#DA702C \
@@ -24,7 +24,6 @@ result=$("$DIR/sessions.sh" | fzf \
   --color=gutter:-1,ghost:#878580 \
   --color=input-bg:#1C1B1A,query:#CECDC3 \
   --color=input-border:#1C1B1A \
-  --color=list-border:-1 \
   --color=pointer:#DA702C,prompt:#878580,marker:#DA702C
 ) || exit 0
 
