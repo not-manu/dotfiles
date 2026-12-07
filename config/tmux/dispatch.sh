@@ -8,8 +8,8 @@
 # For those, close the scratchpad and run against the parent session/client.
 # Outside a scratchpad this is just the plain command on the current client.
 #
-# Usage: dispatch.sh <window|lazygit|todo> <session> <client> [arg]
-#   arg = window index (window) | pane path (lazygit)
+# Usage: dispatch.sh <window|lazygit|mg|todo> <session> <client> [arg]
+#   arg = window index (window) | pane path (lazygit, mg)
 
 set -uo pipefail
 
@@ -79,6 +79,9 @@ lazygit)
     tmux set -t "$id" status off
   fi
   popup -B -s "bg=#161514" -w 85% -h 80% -E "exec env -u TMUX tmux -S '${TMUX%%,*}' attach -t '=$name'"
+  ;;
+mg)
+  popup -B -s "bg=#161514" -d "$arg" -w 85% -h 80% -E "exec $HOME/.config/bin/mg"
   ;;
 todo)
   # q / ctrl-c (normal mode only) saves & closes, like a transient pager.
