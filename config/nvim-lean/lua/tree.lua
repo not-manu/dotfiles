@@ -32,12 +32,12 @@ function M.api()
           glyphs = {
             folder = { arrow_closed = "+", arrow_open = "-" },
             git = {
-              unstaged = "M",
-              staged = "S",
+              unstaged = "+/-",
+              staged = "+",
               unmerged = "U",
-              renamed = "R",
-              untracked = "?",
-              deleted = "D",
+              renamed = ">",
+              untracked = "+",
+              deleted = "-",
               ignored = "!",
             },
           },
