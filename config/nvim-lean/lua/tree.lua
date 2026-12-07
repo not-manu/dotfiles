@@ -46,11 +46,23 @@ function M.api()
     local pad = require "nvim-tree.renderer.components.padding"
     local markers = pad.get_indent_markers
     pad.get_indent_markers = function(depth, idx, count, node, ...)
-      local out = markers(depth + 1, idx, count, node, ...)
       if not node.nodes then
-        out.str = out.str:gsub("├ $", "  "):gsub("└ $", "  ")
+        local out = markers(depth + 1, 1, 1, node, ...)
+        out.str = out.str:gsub("└ $", "  ")
+        return out
       end
-      return out
+      if node.parent then
+        idx, count = 0, 0
+        for _, n in ipairs(node.parent.nodes) do
+          if n.nodes and not n.hidden then
+            count = count + 1
+            if n == node then
+              idx = count
+            end
+          end
+        end
+      end
+      return markers(depth + 1, idx, count, node, ...)
     end
   end
   return require "nvim-tree.api"
