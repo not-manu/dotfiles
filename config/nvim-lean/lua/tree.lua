@@ -28,9 +28,9 @@ function M.api()
         icons = {
           git_placement = "after",
           padding = " ",
-          show = { file = false, folder = true, folder_arrow = false, git = true },
+          show = { file = false, folder = false, folder_arrow = false, git = true },
           glyphs = {
-            folder = { default = "─", open = "┬", empty = "─", empty_open = "─" },
+            folder = { arrow_closed = "+", arrow_open = "-" },
             git = {
               unstaged = "~",
               staged = "+",
