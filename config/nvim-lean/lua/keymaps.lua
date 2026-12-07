@@ -8,6 +8,11 @@ for _, lhs in ipairs { "grn", "gra", "grr", "gri", "grt", "grx" } do
   end
 end
 
+for _, lhs in ipairs { "q:", "q/", "q?" } do
+  map("n", lhs, "<Nop>")
+end
+vim.o.cedit = ""
+
 local function fff(fn, arg)
   return function()
     require("fff")[fn](type(arg) == "function" and arg() or arg)
