@@ -12,7 +12,7 @@ Files are identified by color, not icons. `lua/ext.lua` is the single source of 
 
 Only the extension part of a name is colored (`main.`**`rs`**), so the name itself stays readable. Dotfiles (`.gitignore`, `.env`) are plain `text` gray. Nothing is highlighted just for being special (no README/package.json emphasis): `json` is `json` everywhere.
 
-The same table colors the tabline, statusline, nvim-tree, the fff picker list, and eza in the shell (`config/eza/generate.lua` reads `ext.lua` and writes `config/eza/theme.yml` — rerun it with `nvim -l config/eza/generate.lua` after editing).
+The same table colors the tabline, statusline, nvim-tree, the fff picker list, and eza in the shell (`config/eza/generate.lua` reads `ext.lua` and writes `config/eza/theme.yml` — rerun it with `nvim -l config/eza/generate.lua` after editing). mg (`~/Documents/Projects/not-manu/mg`) keeps its own copy, and its `theme::tests::matches_dotfiles_ext_lua` test fails when the two drift, so update mg alongside any change here.
 
 ### Choosing a color
 
@@ -25,8 +25,7 @@ The same table colors the tabline, statusline, nvim-tree, the fff picker list, a
 nvim-tree (`highlight_git = "name"`), mini.diff signs, lazygit, and starship use red, yellow and green for git state (deleted/conflict, modified, added). A file colored in one of those hues looks like it has git changes, so no extension may use them.
 
 - Off-limits: anything that reads as red, yellow or green, including Flexoki red `#D14D41`, yellow `#D0A215`, green `#879A39` and nearby brand hues.
-- If a brand color is red, yellow or green, shift it to the closest allowed hue (orange, magenta, cyan, blue, purple) or fall back to Flexoki.
-- TODO: `rust`, `javascript`, `html`, `svelte`, `swift`, `ruby`, `vue`, `bash` and `zig` still use their red/yellow/green brand colors and need moving.
+- If a brand color is red, yellow or green, shift it to the closest allowed hue (orange, magenta, cyan, blue, purple) or fall back to Flexoki. That's why rust, html, javascript and zig use Flexoki oranges, swift, svelte and ruby magentas, and vue and bash cyans.
 
 ## Style rules
 

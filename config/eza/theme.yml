@@ -88,11 +88,11 @@ extensions:
   "aseprite": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "astro": {filename: {foreground: "#F041FF", is_bold: false, is_underline: false}}
   "avif": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "bash": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
+  "bash": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
   "blend": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "bmp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "cc": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
-  "cjs": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "cjs": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
   "cls": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
   "cpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
   "css": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
@@ -110,11 +110,11 @@ extensions:
   "gz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
   "heic": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "hpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
-  "html": {filename: {foreground: "#E44D26", is_bold: false, is_underline: false}}
+  "html": {filename: {foreground: "#CB6120", is_bold: false, is_underline: false}}
   "ico": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "jpeg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "jpg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "js": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "js": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
   "json": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
   "jsonc": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
   "jsx": {filename: {foreground: "#58C4DC", is_bold: false, is_underline: false}}
@@ -125,7 +125,7 @@ extensions:
   "m4a": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "md": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
   "mdx": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
-  "mjs": {filename: {foreground: "#F7DF1E", is_bold: false, is_underline: false}}
+  "mjs": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
   "mkv": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "mov": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "mp3": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
@@ -140,15 +140,15 @@ extensions:
   "psd": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
   "py": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
   "pyi": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
-  "rb": {filename: {foreground: "#CC342D", is_bold: false, is_underline: false}}
-  "rs": {filename: {foreground: "#D34516", is_bold: false, is_underline: false}}
+  "rb": {filename: {foreground: "#A02F6F", is_bold: false, is_underline: false}}
+  "rs": {filename: {foreground: "#BC5215", is_bold: false, is_underline: false}}
   "scss": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
-  "sh": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
+  "sh": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
   "sql": {filename: {foreground: "#3AA99F", is_bold: false, is_underline: false}}
   "sty": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
-  "svelte": {filename: {foreground: "#FF3E00", is_bold: false, is_underline: false}}
+  "svelte": {filename: {foreground: "#B74583", is_bold: false, is_underline: false}}
   "svg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "swift": {filename: {foreground: "#F05138", is_bold: false, is_underline: false}}
+  "swift": {filename: {foreground: "#E47DA8", is_bold: false, is_underline: false}}
   "tar": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
   "tex": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
   "tgz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
@@ -160,7 +160,7 @@ extensions:
   "ttf": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
   "txt": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
   "vert": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
-  "vue": {filename: {foreground: "#42B883", is_bold: false, is_underline: false}}
+  "vue": {filename: {foreground: "#24837B", is_bold: false, is_underline: false}}
   "wav": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "webm": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "webp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
@@ -170,6 +170,6 @@ extensions:
   "xz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
   "yaml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
   "yml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "zig": {filename: {foreground: "#F7A41D", is_bold: false, is_underline: false}}
+  "zig": {filename: {foreground: "#F9AE77", is_bold: false, is_underline: false}}
   "zip": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "zsh": {filename: {foreground: "#4DA825", is_bold: false, is_underline: false}}
+  "zsh": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
