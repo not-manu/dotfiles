@@ -24,7 +24,7 @@ function M.api()
         add_trailing = true,
         highlight_git = "name",
         indent_width = 2,
-        indent_markers = { enable = true, icons = { corner = "│", edge = "│", item = "│", bottom = " ", none = " " } },
+        indent_markers = { enable = true, icons = { corner = "└", edge = "│", item = "├", bottom = " ", none = " " } },
         icons = {
           git_placement = "after",
           padding = " ",
@@ -32,7 +32,7 @@ function M.api()
           glyphs = {
             folder = { arrow_closed = "+", arrow_open = "-" },
             git = {
-              unstaged = "+/-",
+              unstaged = "~",
               staged = "+",
               unmerged = "U",
               renamed = ">",
