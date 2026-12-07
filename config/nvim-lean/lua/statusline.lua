@@ -1,16 +1,16 @@
 local api = vim.api
 
 local modes = {
-  n = { "nor", "StMode" },
-  i = { "ins", "StModeInsert" },
-  v = { "vis", "StModeVisual" },
-  V = { "vln", "StModeVisual" },
-  ["\22"] = { "vbl", "StModeVisual" },
-  s = { "sel", "StModeVisual" },
-  S = { "sln", "StModeVisual" },
-  R = { "rep", "StModeReplace" },
-  c = { "cmd", "StModeCommand" },
-  t = { "ter", "StModeInsert" },
+  n = { "NOR", "StMode" },
+  i = { "INS", "StModeInsert" },
+  v = { "VIS", "StModeVisual" },
+  V = { "VLN", "StModeVisual" },
+  ["\22"] = { "VBL", "StModeVisual" },
+  s = { "SEL", "StModeVisual" },
+  S = { "SLN", "StModeVisual" },
+  R = { "REP", "StModeReplace" },
+  c = { "CMD", "StModeCommand" },
+  t = { "TER", "StModeInsert" },
 }
 
 api.nvim_create_autocmd({ "FocusGained", "DirChanged" }, {
