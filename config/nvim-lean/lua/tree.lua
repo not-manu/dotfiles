@@ -45,8 +45,12 @@ function M.api()
     }
     local pad = require "nvim-tree.renderer.components.padding"
     local markers = pad.get_indent_markers
-    pad.get_indent_markers = function(depth, ...)
-      return markers(depth + 1, ...)
+    pad.get_indent_markers = function(depth, idx, count, node, ...)
+      local out = markers(depth + 1, idx, count, node, ...)
+      if not node.nodes then
+        out.str = out.str:gsub("├ $", "  "):gsub("└ $", "  ")
+      end
+      return out
     end
   end
   return require "nvim-tree.api"
