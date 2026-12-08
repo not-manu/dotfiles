@@ -1,4 +1,4 @@
-local mason = vim.fn.expand "~/.local/share/nvim/mason/bin"
+local mason = vim.fn.stdpath "data" .. "/mason/bin"
 if vim.uv.fs_stat(mason) then
   vim.env.PATH = vim.env.PATH .. ":" .. mason
 end
