@@ -17,9 +17,15 @@ async function apiKey($: EngineInterface) {
   return env.match(/^OPENROUTER_API_KEY=["']?([^"'\s]+)/m)?.[1]
 }
 
-async function classify($: EngineInterface, text: string): Promise<Level> {
+async function state($: EngineInterface, prompt: string) {
+  const last = (await $.session.messages()).findLast(m => m.role === 'assistant' && m.text)
+  return last ? `Assistant's last message:\n${last.text.slice(-2000)}\n\nUser's prompt:\n${prompt}` : prompt
+}
+
+async function classify($: EngineInterface, prompt: string): Promise<Level> {
   const key = await apiKey($)
   if (!key) return 'xhigh'
+  const text = await state($, prompt)
   const res = await $.http.fetch('https://openrouter.ai/api/alpha/decisions', {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
@@ -30,7 +36,7 @@ async function classify($: EngineInterface, text: string): Promise<Level> {
       questions: {
         effort: {
           type: 'choice',
-          instructions: 'Is this coding-assistant request really simple? Pick low only if it clearly is.',
+          instructions: "Given the assistant's last message for context, is the user's new prompt to a coding assistant really simple? Pick low only if it clearly is.",
           criteria,
         },
       },
