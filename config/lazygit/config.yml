@@ -12,7 +12,7 @@ git:
 gui:
   border: hidden
   nerdFontsVersion: ""
-  asciiGlyphs: false
+  asciiGlyphs: true
   showFileIcons: false
   showRandomTip: false
   showCommandLog: false
