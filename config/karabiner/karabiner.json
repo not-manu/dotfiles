@@ -121,7 +121,7 @@
                         ]
                     },
                     {
-                        "description": "MCSR: Cmd+R toggles wide (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F6/F7)",
+                        "description": "MCSR: Cmd+R toggles tall (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F6/F7)",
                         "manipulators": [
                             {
                                 "type": "basic",
