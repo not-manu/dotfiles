@@ -10,8 +10,7 @@
   "disableRemoteControl": true,
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": false,
-    "texel@manu": true,
-    "effort-router@manu": true
+    "texel@manu": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
@@ -28,17 +27,6 @@
     }
   },
   "effortLevel": "xhigh",
-  "modelSettings": {
-    "claude-fable-5": {
-      "effortLevel": "high"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "xhigh"
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "xhigh"
-    }
-  },
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,

@@ -1,7 +1,0 @@
-{
-  "name": "effort-router",
-  "version": "0.1.0",
-  "description": "Lets Jev pick the reasoning effort for each prompt",
-  "author": { "name": "not-manu" },
-  "license": "MIT"
-}
