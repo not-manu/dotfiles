@@ -183,10 +183,7 @@ alias 'lgup'='go -C ~/Documents/Projects/not-manu/Forks/lazygit install'
 # neovim
 (( $+commands[nap] )) || nap() { command "$@" }
 nvim() { nap nvim "$@" }
-alias 'n'='NVIM_APPNAME=nvim-lean nvim'
-
-# nvim-lean — minimal scratch config (isolated config/data/state/cache)
-alias 'nl'='NVIM_APPNAME=nvim-lean nvim'
+alias 'n'='nvim'
 
 alias 'h'='hx'
 

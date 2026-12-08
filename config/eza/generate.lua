@@ -1,5 +1,5 @@
 local dir = debug.getinfo(1, "S").source:sub(2):match "(.*/)"
-package.path = dir .. "../nvim-lean/lua/?.lua;" .. package.path
+package.path = dir .. "../nvim/lua/?.lua;" .. package.path
 local ext = require "ext"
 
 local tx, tx2, tx3, ui2 = "#CECDC3", "#878580", "#575653", "#343331"

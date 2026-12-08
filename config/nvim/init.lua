@@ -1,37 +1,19 @@
-vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
-vim.g.mapleader = " "
+vim.loader.enable()
 
--- bootstrap lazy and all plugins
-local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
-
-if not vim.uv.fs_stat(lazypath) then
-  local repo = "https://github.com/folke/lazy.nvim.git"
-  vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
+for _, provider in ipairs { "python3", "ruby", "perl", "node" } do
+  vim.g["loaded_" .. provider .. "_provider"] = 0
 end
 
-vim.opt.rtp:prepend(lazypath)
+for _, plugin in ipairs { "netrw", "netrwPlugin", "gzip", "tarPlugin", "zipPlugin", "tutor_mode_plugin", "2html_plugin", "spellfile_plugin" } do
+  vim.g["loaded_" .. plugin] = 1
+end
 
-local lazy_config = require "configs.lazy"
-
--- load plugins
-require("lazy").setup({
-  {
-    "NvChad/NvChad",
-    lazy = false,
-    branch = "v2.5",
-    import = "nvchad.plugins",
-  },
-
-  { import = "plugins" },
-}, lazy_config)
-
--- load theme
-dofile(vim.g.base46_cache .. "defaults")
-dofile(vim.g.base46_cache .. "statusline")
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
 require "options"
+vim.cmd.colorscheme "flexoki"
+require "plugins"
+require "keymaps"
+require "lsp"
 require "autocmds"
-
-vim.schedule(function()
-  require "mappings"
-end)

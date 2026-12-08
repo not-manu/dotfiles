@@ -19,7 +19,6 @@ config/opencode/bun.lock
 config/opencode/package.json
 config/opencode/.gitignore
 config/agents/prompts/
-config/nvim/lazy-lock.json
 
 # Editor state and caches
 config/btop/themes/

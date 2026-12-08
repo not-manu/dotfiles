@@ -1,4 +1,4 @@
-# nvim-lean
+# nvim
 
 Minimal, hacker-style Neovim 0.12 config. No icons, plain ASCII glyphs, Flexoki palette.
 
