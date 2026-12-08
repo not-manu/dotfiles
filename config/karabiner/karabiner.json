@@ -121,12 +121,18 @@
                         ]
                     },
                     {
-                        "description": "MCSR: Cmd+R toggles tall (F16), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F6/F7)",
+                        "description": "MCSR: Cmd+R toggles tall (F16), Cmd+F toggles thin (F13), Cmd+A/Cmd+D nudge Ninjabrain -/+ (F6/F7)",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": { "key_code": "r", "modifiers": { "mandatory": ["command"] } },
                                 "to": [{ "key_code": "f16" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "f", "modifiers": { "mandatory": ["command"] } },
+                                "to": [{ "key_code": "f13" }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             },
                             {
