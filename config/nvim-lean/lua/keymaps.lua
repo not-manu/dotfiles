@@ -70,10 +70,10 @@ map("n", "<Tab>", "<Cmd>bnext<CR>")
 map("n", "<S-Tab>", "<Cmd>bprevious<CR>")
 map("n", "<leader>x", function() close() end, { desc = "close buffer" })
 map("n", "<leader>X", function()
-  for _, buf in ipairs(listed_except()) do
+  for _, buf in ipairs(listed_except(api.nvim_get_current_buf())) do
     close(buf)
   end
-end, { desc = "close all buffers" })
+end, { desc = "close other buffers" })
 
 map("n", "<C-n>", function() require("tree").toggle() end, { desc = "toggle tree" })
 map("n", "<leader>e", function() require("tree").focus() end, { desc = "focus tree" })
