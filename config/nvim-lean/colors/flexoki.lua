@@ -256,12 +256,11 @@ local groups = {
   FffHiddenSel = { fg = p.ui, bg = p.ui },
   FffMatch = { fg = p.orange, bg = "#2E1E13" },
 
-  TbFill = { bg = p.ui },
-  TbBuf = { fg = p.tx2, bg = p.ui },
+  TbFill = { bg = p.bg },
+  TbBuf = { fg = p.tx3, bg = p.bg },
   TbBufOn = { fg = p.tx, bg = p.bg },
   TbMod = { fg = p.green, bg = p.bg },
-  TbModOff = { fg = p.green, bg = p.ui },
-  TbOffset = { bg = p.ui },
+  TbOffset = { bg = p.bg },
 
   StMode = { fg = p.bg, bg = p.blue },
   StModeInsert = { fg = p.bg, bg = p.green },
