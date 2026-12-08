@@ -78,7 +78,7 @@ vim.pack.add({
 }, { confirm = false })
 
 require("mini.diff").setup {
-  view = { style = "sign", signs = { add = "+", change = "~", delete = "-" } },
+  view = { style = "sign", signs = { add = "▎", change = "▎", delete = "▁" } },
 }
 
 local clue = require "mini.clue"
