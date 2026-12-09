@@ -3,14 +3,14 @@
 palette = "flexoki"
 
 format = """
-$directory\
+[┌─ ](faint)$directory\
 $git_branch\
 ${custom.worktree}\
 $git_status\
 $git_state\
 $cmd_duration\
 $line_break\
-$character"""
+[└─](faint)$character"""
 
 add_newline = false
 
@@ -49,16 +49,16 @@ format = "[ wt]($style)"
 [git_status]
 style = "yellow"
 format = "([ $conflicted]($style))([ $stashed]($style))([ $modified]($style))([ $untracked]($style))([ $deleted]($style))([ $renamed]($style))([ $staged](green))([ $ahead_behind](blue))"
-conflicted = "=${count}"
-stashed = "*${count}"
-modified = "!${count}"
-untracked = "?${count}"
-deleted = "-${count}"
-renamed = "~${count}"
-staged = "+${count}"
-ahead = "^${count}"
-behind = "v${count}"
-diverged = "^${ahead_count}v${behind_count}"
+conflicted = "✕${count}"
+stashed = "≡${count}"
+modified = "●${count}"
+untracked = "◌${count}"
+deleted = "−${count}"
+renamed = "»${count}"
+staged = "●${count}"
+ahead = "↑${count}"
+behind = "↓${count}"
+diverged = "↑${ahead_count}↓${behind_count}"
 
 [git_state]
 style = "magenta"
@@ -67,12 +67,12 @@ format = "[ $state($progress_current/$progress_total)]($style)"
 [cmd_duration]
 min_time = 2000
 style = "faint"
-format = "[ $duration]($style)"
+format = "[ · $duration]($style)"
 
 [character]
-success_symbol = "[>](faint)"
-error_symbol = "[>](red)"
-vimcmd_symbol = "[<](yellow)"
-vimcmd_replace_one_symbol = "[<](purple)"
-vimcmd_replace_symbol = "[<](purple)"
-vimcmd_visual_symbol = "[<](cyan)"
+success_symbol = "[❯](faint)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](yellow)"
+vimcmd_replace_one_symbol = "[❮](purple)"
+vimcmd_replace_symbol = "[❮](purple)"
+vimcmd_visual_symbol = "[❮](cyan)"
