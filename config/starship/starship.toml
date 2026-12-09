@@ -57,7 +57,7 @@ format = "[ ⎇]($style)"
 
 [git_status]
 style = "yellow"
-format = "([ $conflicted]($style))([ $stashed]($style))([ $modified]($style))([ $untracked]($style))([ $deleted]($style))([ $renamed]($style))([ $staged](green bold))([ $ahead_behind](blue bold))"
+format = "([ $conflicted]($style))([ $stashed]($style))([ $modified]($style))([ $untracked](green))([ $deleted](red))([ $renamed]($style))([ $staged](green bold))([ $ahead_behind](blue bold))"
 conflicted = "✕${count}"
 stashed = "≡${count}"
 modified = "~${count}"
