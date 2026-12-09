@@ -117,19 +117,26 @@ define()
 api.nvim_create_autocmd("ColorScheme", { callback = define })
 
 local skip = { ["+"] = true, ["-"] = true, ["│"] = true, ["┃"] = true, ["├"] = true, ["└"] = true }
-local git = { ["~"] = true, ["+"] = true, ["-"] = true, ["»"] = true, ["✕"] = true, ["!"] = true }
 local ns = api.nvim_create_namespace "file_ext"
+local tree_nodes
 
 api.nvim_set_decoration_provider(ns, {
   on_win = function(_, _, buf)
     local ft = vim.bo[buf].filetype
+    tree_nodes = nil
+    if ft == "NvimTree" then
+      local core = require "nvim-tree.core"
+      local explorer = core.get_explorer()
+      tree_nodes = explorer and explorer:get_nodes_by_line(core.get_nodes_starting_line())
+    end
     return ft == "NvimTree" or ft == "fff_list"
   end,
   on_line = function(_, _, buf, row)
-    local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
-    if vim.bo[buf].filetype == "NvimTree" and git[line:match "%s(%S+)%s*$"] then
+    local node = tree_nodes and tree_nodes[row + 1]
+    if node and node.git_status and node.git_status.file then
       return
     end
+    local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
     for s, token in line:gmatch "()(%S+)" do
       if not skip[token] then
         local name = token:match "[^/]+$"
