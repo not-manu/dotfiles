@@ -3,14 +3,14 @@
 palette = "flexoki"
 
 format = """
-[╭─ ](faint)$directory\
+[┌─ ](faint)$directory\
 $git_branch\
 ${custom.worktree}\
 $git_status\
 $git_state\
 $cmd_duration\
 $line_break\
-[╰─](faint)$character"""
+[└─](faint)$character"""
 
 add_newline = false
 
