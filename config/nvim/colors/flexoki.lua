@@ -234,6 +234,7 @@ local groups = {
   NvimTreeGitMergeIcon = { fg = p.orange },
   NvimTreeGitDeletedIcon = { fg = p.red },
   NvimTreeGitIgnoredIcon = { fg = p.tx4 },
+  NvimTreeGitFolderIgnoredHL = { fg = "#294A66" },
   NvimTreeWindowPicker = { fg = p.bg, bg = p.blue, bold = true },
 
   FffPrompt = { fg = p.tx, bg = p.bg2 },

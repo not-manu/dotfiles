@@ -107,9 +107,20 @@ function M.statusline(name, hl)
   return escaped(name:sub(1, start)) .. "%#" .. ext_hl .. "#" .. escaped(name:sub(start + 1)) .. "%#" .. hl .. "#"
 end
 
+local function dim(hex)
+  local bg = { 0x10, 0x0F, 0x0F }
+  local out = "#"
+  for i = 1, 3 do
+    local c = tonumber(hex:sub(i * 2, i * 2 + 1), 16)
+    out = out .. ("%02X"):format(math.floor((c + bg[i]) / 2))
+  end
+  return out
+end
+
 local function define()
   for key, fg in pairs(colors) do
     api.nvim_set_hl(0, "FileExt_" .. key, { fg = fg })
+    api.nvim_set_hl(0, "FileExtDim_" .. key, { fg = dim(fg) })
   end
 end
 
@@ -133,7 +144,8 @@ api.nvim_set_decoration_provider(ns, {
   end,
   on_line = function(_, _, buf, row)
     local node = tree_nodes and tree_nodes[row + 1]
-    if node and node.git_status and node.git_status.file then
+    local ignored = node and node:is_git_ignored()
+    if node and node.git_status and node.git_status.file and not ignored then
       return
     end
     local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
@@ -146,7 +158,7 @@ api.nvim_set_decoration_provider(ns, {
             local col = s - 1 + #token - #name + start
             api.nvim_buf_set_extmark(buf, ns, row, col, {
               end_col = s - 1 + #token,
-              hl_group = hl,
+              hl_group = ignored and hl:gsub("^FileExt_", "FileExtDim_") or hl,
               priority = 300,
               ephemeral = true,
             })

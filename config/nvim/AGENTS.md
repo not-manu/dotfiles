@@ -25,7 +25,7 @@ The same table colors the tabline, statusline, nvim-tree, the fff picker list, a
 nvim-tree (`highlight_git = "name"`), mini.diff signs, lazygit, and starship use red, yellow and green for git state (deleted/conflict, modified, added). A file colored in one of those hues looks like it has git changes, so no extension may use them.
 
 - Off-limits: anything that reads as red, yellow or green, including Flexoki red `#D14D41`, yellow `#D0A215`, green `#879A39` and nearby brand hues.
-- In nvim-tree, a file with a git status shows its whole name in the git color, with no extension color. `ext.lua` skips any tree line whose nvim-tree node has a git status, ignored files included, so those stay fully dimmed.
+- In nvim-tree, a file with a git status shows its whole name in the git color, with no extension color. `ext.lua` skips any tree line whose nvim-tree node has a git status. Ignored files are the exception: they keep their extension color, blended halfway to the background (`FileExtDim_*`), and ignored folders use the same blend of blue.
 - If a brand color is red, yellow or green, shift it to the closest allowed hue (orange, magenta, cyan, blue, purple) or fall back to Flexoki. That's why rust, html, javascript and zig use Flexoki oranges, swift, svelte and ruby magentas, and vue and bash cyans.
 
 ## Style rules
