@@ -37,7 +37,7 @@ function M.api()
               renamed = "»",
               untracked = "+",
               deleted = "-",
-              ignored = "!",
+              ignored = "",
             },
           },
         },
