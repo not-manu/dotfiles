@@ -47,8 +47,8 @@ function M.api()
     local markers = pad.get_indent_markers
     pad.get_indent_markers = function(depth, idx, count, node, ...)
       if not node.nodes then
-        local out = markers(depth + 1, 1, 1, node, ...)
-        out.str = out.str:gsub("└ $", depth == 0 and "" or "  ")
+        local out = markers(depth, 1, 1, node, ...)
+        out.str = out.str:gsub("└ $", "  ")
         return out
       end
       if node.parent then
@@ -62,7 +62,7 @@ function M.api()
           end
         end
       end
-      return markers(depth + 1, idx, count, node, ...)
+      return markers(depth, idx, count, node, ...)
     end
   end
   return require "nvim-tree.api"
