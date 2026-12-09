@@ -233,8 +233,8 @@ local groups = {
   MiniDiffSignDelete = { fg = p.red },
   NvimTreeGitMergeIcon = { fg = p.orange },
   NvimTreeGitDeletedIcon = { fg = p.red },
-  NvimTreeGitIgnoredIcon = { fg = p.tx4 },
-  NvimTreeGitFolderIgnoredHL = { fg = "#294A66" },
+  NvimTreeGitIgnoredIcon = { fg = "#82817B" },
+  NvimTreeGitFolderIgnoredHL = { fg = "#2E5578" },
   NvimTreeWindowPicker = { fg = p.bg, bg = p.blue, bold = true },
 
   FffPrompt = { fg = p.tx, bg = p.bg2 },

@@ -112,7 +112,7 @@ local function dim(hex)
   local out = "#"
   for i = 1, 3 do
     local c = tonumber(hex:sub(i * 2, i * 2 + 1), 16)
-    out = out .. ("%02X"):format(math.floor((c + bg[i]) / 2))
+    out = out .. ("%02X"):format(math.floor(c * 0.6 + bg[i] * 0.4))
   end
   return out
 end
