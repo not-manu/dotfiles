@@ -69,17 +69,6 @@
                         ]
                     },
                     {
-                        "description": "MCSR: back side button is thin (F13)",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": { "pointing_button": "button4", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f13" }],
-                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
-                            }
-                        ]
-                    },
-                    {
                         "description": "MCSR: F3 and front side button send Shift+F3, hold Caps Lock for plain F3; Caps Lock is Escape elsewhere",
                         "manipulators": [
                             {
@@ -145,6 +134,17 @@
                                 "type": "basic",
                                 "from": { "key_code": "d", "modifiers": { "mandatory": ["command"] } },
                                 "to": [{ "key_code": "f7" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "MCSR: ` toggles thin (F13)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "grave_accent_and_tilde", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f13" }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             }
                         ]
