@@ -206,9 +206,30 @@ alias 'mini'='~/.config/tmux/mini.sh'
 
 export EZA_CONFIG_DIR="$HOME/.config/eza"
 function _eza() {
-  local esc=$'\e'
+  local esc=$'\e' dir=. arg ignored= dirs=0
+  for arg in "$@"; do
+    [[ $arg != -* && -d $arg ]] && dir=$arg && (( dirs++ ))
+  done
+  (( dirs <= 1 )) && ignored=$(git -C "$dir" ls-files --others --ignored --exclude-standard --directory --no-empty-directory 2>/dev/null | rg -v '/.')
   LS_COLORS= command eza --color=always --classify=always "$@" |
-    sed -E "s#${esc}\[(0|39)m/#/${esc}[0m#g"
+    sed -E "s#${esc}\[(0|39)m/#/${esc}[0m#g" |
+    EZA_IGNORED=$ignored awk '
+      BEGIN { n = split(ENVIRON["EZA_IGNORED"], a, "\n"); for (i = 1; i <= n; i++) if (a[i] != "") ign[a[i]] = 1 }
+      {
+        raw = $0; plain = raw; gsub(/\033\[[0-9;]*m/, "", plain); hit = ""
+        for (name in ign) {
+          pre = substr(plain, 1, length(plain) - length(name))
+          if (length(plain) >= length(name) && substr(plain, length(pre) + 1) == name && (pre == "" || pre ~ / $/)) { hit = name; break }
+        }
+        if (hit == "") { print raw; next }
+        keep = length(plain) - length(hit); out = ""; seen = 0; i = 1
+        while (seen < keep) {
+          c = substr(raw, i, 1)
+          if (c == "\033") { match(substr(raw, i), /^\033\[[0-9;]*m/); out = out substr(raw, i, RLENGTH); i += RLENGTH }
+          else { out = out c; i++; seen++ }
+        }
+        print out (hit ~ /\/$/ ? "\033[38;2;46;85;120m" : "\033[38;2;130;129;123m") hit "\033[0m"
+      }'
 }
 function eza() {
   if [[ -t 1 ]]; then
