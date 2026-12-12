@@ -276,9 +276,9 @@ claude() {
   mkdir -p "$PWD/.tmp"
   CLAUDE_CODE_TMPDIR="$PWD/.tmp" nap claude "$@"
 }
-alias 'cc'='IS_DEMO=1 claude --chrome --model "$CLAUDE_MODEL" --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
-alias 'ccd'='claude-trust; IS_DEMO=1 claude --chrome --model "$CLAUDE_MODEL" --dangerously-skip-permissions --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
-alias 'ccc'='IS_DEMO=1 CLAUDE_CODE_SIMPLE=1 claude --model "$CLAUDE_MODEL" --dangerously-skip-permissions'
+alias 'cc'='IS_DEMO=1 CLAUDE_LAUNCHER=cc claude --chrome --model "$CLAUDE_MODEL" --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
+alias 'ccd'='claude-trust; IS_DEMO=1 CLAUDE_LAUNCHER=ccd claude --chrome --model "$CLAUDE_MODEL" --dangerously-skip-permissions --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
+alias 'ccc'='IS_DEMO=1 CLAUDE_CODE_SIMPLE=1 CLAUDE_LAUNCHER=ccc claude --model "$CLAUDE_MODEL" --dangerously-skip-permissions'
 
 # bun
 alias 'bn'='bun'
