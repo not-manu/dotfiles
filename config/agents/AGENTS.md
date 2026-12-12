@@ -26,10 +26,13 @@
 - Other `~/Documents` folders (`Journal`, `Photos`, `YouTube`, …) are non-code.
 
 ## Shell Hygiene
-- One simple command per call. No `cd`, no env prefixes, no `&&`/`;` chains —
-  use absolute paths and the tool's own directory flag (`-C`, `--cwd`).
-- Never feed stdin. No heredocs — write the file, then run it. Redirect
-  `</dev/null` and pass the non-interactive flag (`-y`, `--batch`, `--yes`).
+- Speed matters: use as few tool calls as possible. Chain dependent commands
+  with `&&`, and send independent tool calls in parallel in one message.
+- No `cd`, no env prefixes — they trigger permission prompts. Use absolute
+  paths and the tool's own directory flag (`-C`, `--cwd`).
+- Never feed stdin. No heredocs — write the file and run it, or inline a short
+  script with `-c`/`-e`. Redirect `</dev/null` and pass the non-interactive
+  flag (`-y`, `--batch`, `--yes`).
 - Set a short `timeout` on anything unproven, and run long work in the
   background instead of sleeping in the foreground.
 - Assume a hang is a hidden prompt or a permission dialog before anything
