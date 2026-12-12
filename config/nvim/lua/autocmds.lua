@@ -52,11 +52,14 @@ au("QuitPre", {
     local wins = vim.tbl_filter(function(win)
       return vim.api.nvim_win_get_config(win).relative == ""
     end, vim.api.nvim_tabpage_list_wins(0))
-    if #wins ~= 2 then
+    local tree = vim.tbl_filter(function(win)
+      return vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "NvimTree"
+    end, wins)
+    if #wins ~= 2 or #tree ~= 1 then
       return
     end
     for _, win in ipairs(wins) do
-      if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "NvimTree" then
+      if win ~= vim.api.nvim_get_current_win() then
         vim.api.nvim_win_close(win, true)
       end
     end
