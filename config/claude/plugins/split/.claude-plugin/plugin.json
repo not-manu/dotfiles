@@ -1,0 +1,7 @@
+{
+  "name": "split",
+  "version": "0.1.0",
+  "description": "/split forks this session into a new tmux pane",
+  "author": { "name": "not-manu" },
+  "license": "MIT"
+}

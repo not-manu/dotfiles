@@ -2,6 +2,7 @@
   "name": "manu",
   "owner": { "name": "not-manu" },
   "plugins": [
-    { "name": "texel", "source": "./texel" }
+    { "name": "texel", "source": "./texel" },
+    { "name": "split", "source": "./split" }
   ]
 }

@@ -10,7 +10,8 @@
   "disableRemoteControl": true,
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": false,
-    "texel@manu": true
+    "texel@manu": true,
+    "split@manu": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
