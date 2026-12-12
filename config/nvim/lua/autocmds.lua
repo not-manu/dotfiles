@@ -5,7 +5,7 @@ au("VimEnter", {
   group = group,
   callback = function()
     local ft = vim.bo.filetype
-    if vim.o.columns < 100 or vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.g.read_stdin then
+    if vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.g.read_stdin then
       return
     end
     local dir = vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1
@@ -15,11 +15,25 @@ au("VimEnter", {
       vim.cmd.enew()
       vim.api.nvim_buf_delete(buf, { force = true })
     end
+    vim.g.session = dir or vim.fn.argc() == 0
+    local restored = vim.g.session and require("session").restore()
+    if vim.o.columns < 100 then
+      return
+    end
     local api = require("tree").api()
-    if dir or vim.fn.argc() == 0 then
+    if vim.g.session and not restored then
       api.tree.open()
     else
       api.tree.toggle { focus = false }
+    end
+  end,
+})
+
+au("VimLeavePre", {
+  group = group,
+  callback = function()
+    if vim.g.session then
+      require("session").save()
     end
   end,
 })
