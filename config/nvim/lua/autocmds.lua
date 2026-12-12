@@ -3,6 +3,7 @@ local group = vim.api.nvim_create_augroup("lean", {})
 
 au("VimEnter", {
   group = group,
+  nested = true,
   callback = function()
     local ft = vim.bo.filetype
     if vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.g.read_stdin then
