@@ -34,6 +34,7 @@ o.pumheight = 12
 o.fillchars = "eob: "
 o.shortmess = o.shortmess .. "IcC"
 o.shada = "!,'100,<50,s10,h"
+o.guifont = "Berkeley Mono:h14"
 
 o.autocomplete = true
 o.complete = ".^8,w^5,b^5"
