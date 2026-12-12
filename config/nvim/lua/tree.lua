@@ -7,6 +7,9 @@ local function on_attach(bufnr)
   for _, key in ipairs { "f", "<C-e>" } do
     vim.keymap.del("n", key, { buffer = bufnr })
   end
+  vim.keymap.set("n", "A", function()
+    vim.system { "open", "-a", "Aseprite", api.tree.get_node_under_cursor().absolute_path }
+  end, { buffer = bufnr, nowait = true })
 end
 
 function M.api()
