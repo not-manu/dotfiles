@@ -140,7 +140,3 @@ vim.api.nvim_create_autocmd("FileType", {
     end
   end,
 })
-
-if vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
-  require("tree").api()
-end

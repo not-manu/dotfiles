@@ -1,6 +1,53 @@
 local au = vim.api.nvim_create_autocmd
 local group = vim.api.nvim_create_augroup("lean", {})
 
+au("VimEnter", {
+  group = group,
+  callback = function()
+    local ft = vim.bo.filetype
+    if vim.o.columns < 100 or vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.g.read_stdin then
+      return
+    end
+    local dir = vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1
+    if dir then
+      local buf = vim.api.nvim_get_current_buf()
+      vim.cmd.cd(vim.fn.argv(0))
+      vim.cmd.enew()
+      vim.api.nvim_buf_delete(buf, { force = true })
+    end
+    local api = require("tree").api()
+    if dir or vim.fn.argc() == 0 then
+      api.tree.open()
+    else
+      api.tree.toggle { focus = false }
+    end
+  end,
+})
+
+au("StdinReadPre", {
+  group = group,
+  callback = function()
+    vim.g.read_stdin = true
+  end,
+})
+
+au("QuitPre", {
+  group = group,
+  callback = function()
+    local wins = vim.tbl_filter(function(win)
+      return vim.api.nvim_win_get_config(win).relative == ""
+    end, vim.api.nvim_tabpage_list_wins(0))
+    if #wins ~= 2 then
+      return
+    end
+    for _, win in ipairs(wins) do
+      if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "NvimTree" then
+        vim.api.nvim_win_close(win, true)
+      end
+    end
+  end,
+})
+
 au("CmdlineChanged", {
   group = group,
   pattern = ":",
