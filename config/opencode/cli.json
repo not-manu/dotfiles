@@ -6,10 +6,14 @@
   "diffs": {
     "wrap": "word"
   },
+  "keybinds": {
+    "session.verbosity.cycle": "<leader>v"
+  },
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "hide"
+    "thinking": "hide",
+    "verbosity": "low"
   },
   "animations": true,
   "tabs": {
