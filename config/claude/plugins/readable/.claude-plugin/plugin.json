@@ -1,0 +1,7 @@
+{
+  "name": "readable",
+  "version": "0.1.0",
+  "description": "alt+r rewrites a fast-typed prompt draft as readable text",
+  "author": { "name": "not-manu" },
+  "license": "MIT"
+}

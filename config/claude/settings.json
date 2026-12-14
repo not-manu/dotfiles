@@ -11,7 +11,8 @@
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": false,
     "texel@manu": true,
-    "split@manu": true
+    "split@manu": true,
+    "readable@manu": true
   },
   "extraKnownMarketplaces": {
     "claude-code-plugins": {
