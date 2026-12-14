@@ -21,7 +21,10 @@
     "enabled": false
   },
   "plugins": [
-    "opencode-vim@latest"
+    {
+      "package": "/Users/manu/Documents/Projects/not-manu/Forks/opencode-vim",
+      "options": { "modeIndicator": "compact" }
+    }
   ],
   "prompt": {
     "image_preview": true
