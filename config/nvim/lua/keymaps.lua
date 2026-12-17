@@ -11,6 +11,9 @@ end
 for _, lhs in ipairs { "q:", "q/", "q?" } do
   map("n", lhs, "<Nop>")
 end
+for _, key in ipairs { "s", "S", "v", "n", "<C-s>", "<C-v>", "<C-n>" } do
+  map("n", "<C-w>" .. key, "<Nop>")
+end
 vim.o.cedit = ""
 
 local function fff(fn, arg)

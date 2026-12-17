@@ -4,7 +4,7 @@ local ready = false
 local function on_attach(bufnr)
   local api = require "nvim-tree.api"
   api.config.mappings.default_on_attach(bufnr)
-  for _, key in ipairs { "f", "<C-e>" } do
+  for _, key in ipairs { "f", "<C-e>", "<C-v>", "<C-x>" } do
     vim.keymap.del("n", key, { buffer = bufnr })
   end
   vim.keymap.set("n", "<leader>x", api.tree.close, { buffer = bufnr, desc = "close tree" })
