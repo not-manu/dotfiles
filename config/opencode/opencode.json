@@ -10,6 +10,12 @@
         { "action": "question", "resource": "*", "effect": "allow" },
       ],
     },
+    "claude": {
+      "description": "Claude Opus with the Astra prompt",
+      "mode": "primary",
+      "model": "claude-agent/opus",
+      "system": "{file:~/.dotfiles/config/agents/prompts/opencode-claude.md}",
+    },
   },
   "permissions": [
     { "action": "external_directory", "resource": "*", "effect": "allow" }
