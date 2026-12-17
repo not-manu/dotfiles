@@ -28,7 +28,7 @@ vim.g.fff = {
   lazy_sync = true,
   prompt_vim_mode = true,
   keymaps = { cycle_grep_modes = "<Tab>", toggle_select = {}, preview_scroll_up = {}, preview_scroll_down = {} },
-  prompt = " > ",
+  prompt = "  \u{f002}  ",
   title = "",
   layout = {
     width = 0.87,

@@ -81,7 +81,7 @@ map("n", "<leader>e", function() require("tree").focus() end, { desc = "focus tr
 map("n", "<leader>f", fff "find_files", { desc = "files" })
 map("n", "<leader>F", fff("find_files_in_dir", function() return vim.fn.expand "%:p:h" end), { desc = "files in buffer dir" })
 map("n", "<leader>g", fff("find_files", { query = "!git:clean " }), { desc = "changed files" })
-local grep = { title = "", prompt = " / " }
+local grep = { title = "", prompt = "  \u{f0451}  " }
 map("n", "<leader>/", fff("live_grep", grep), { desc = "grep" })
 map({ "n", "x" }, "<leader>*", fff("live_grep_under_cursor", grep), { desc = "grep word/selection" })
 map("n", "<leader>'", fff "resume", { desc = "resume picker" })
