@@ -9,24 +9,23 @@ au("VimEnter", {
     if vim.o.diff or ft == "gitcommit" or ft == "gitrebase" or vim.g.read_stdin then
       return
     end
+    local resumed = vim.v.this_session ~= ""
     local dir = vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1
-    if dir then
-      local buf = vim.api.nvim_get_current_buf()
-      vim.cmd.cd(vim.fn.argv(0))
-      vim.cmd.enew()
-      vim.api.nvim_buf_delete(buf, { force = true })
-    end
     vim.g.session = dir or vim.fn.argc() == 0
+    if dir then
+      local buf = vim.fn.bufnr(vim.fn.argv(0))
+      if not resumed then
+        vim.cmd.cd(vim.fn.argv(0))
+        vim.cmd.enew()
+      end
+      vim.cmd "%argdelete"
+      vim.api.nvim_buf_delete(buf, {})
+    end
+    if resumed then
+      return require("tree").restore()
+    end
     local restored = vim.g.session and require("session").restore()
-    if vim.o.columns < 100 then
-      return
-    end
-    local api = require("tree").api()
-    if vim.g.session and not restored then
-      api.tree.open()
-    else
-      api.tree.toggle { focus = false }
-    end
+    require("tree").start(vim.g.session and not restored)
   end,
 })
 

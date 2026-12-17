@@ -7,6 +7,7 @@ local function on_attach(bufnr)
   for _, key in ipairs { "f", "<C-e>" } do
     vim.keymap.del("n", key, { buffer = bufnr })
   end
+  vim.keymap.set("n", "<leader>x", api.tree.close, { buffer = bufnr, desc = "close tree" })
   vim.keymap.set("n", "A", function()
     vim.system { "open", "-a", "Aseprite", api.tree.get_node_under_cursor().absolute_path }
   end, { buffer = bufnr, nowait = true })
@@ -70,6 +71,34 @@ function M.api()
     end
   end
   return require "nvim-tree.api"
+end
+
+function M.start(focus)
+  if vim.o.columns >= 100 then
+    M.api().tree.toggle { focus = focus }
+  end
+end
+
+function M.restore()
+  local api = vim.api
+  local tree = M.api().tree
+  local tabs = {}
+  for _, win in ipairs(api.nvim_list_wins()) do
+    local buf = api.nvim_win_get_buf(win)
+    if tree.is_tree_buf(buf) then
+      local tab = api.nvim_win_get_tabpage(win)
+      tabs[tab] = win == api.nvim_tabpage_get_win(tab)
+      api.nvim_buf_delete(buf, {})
+    end
+  end
+  local current = api.nvim_get_current_tabpage()
+  for tab, focus in pairs(tabs) do
+    if api.nvim_tabpage_is_valid(tab) then
+      api.nvim_set_current_tabpage(tab)
+      M.start(focus)
+    end
+  end
+  api.nvim_set_current_tabpage(current)
 end
 
 function M.toggle()
