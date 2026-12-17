@@ -1,6 +1,35 @@
 local au = vim.api.nvim_create_autocmd
 local group = vim.api.nvim_create_augroup("lean", {})
 
+local function single_editor(tab)
+  local api = vim.api
+  if not api.nvim_tabpage_is_valid(tab) then
+    return
+  end
+  local editors = vim.tbl_filter(function(win)
+    local buf = vim.bo[api.nvim_win_get_buf(win)]
+    return vim.fn.win_gettype(win) == "" and not vim.wo[win].diff
+      and buf.buftype == "" and buf.buflisted and (buf.bufhidden == "" or buf.bufhidden == "hide")
+  end, api.nvim_tabpage_list_wins(tab))
+  local current = api.nvim_tabpage_get_win(tab)
+  local keep = vim.list_contains(editors, current) and current or editors[1]
+  for _, win in ipairs(editors) do
+    if win ~= keep then
+      api.nvim_win_hide(win)
+    end
+  end
+end
+
+au("WinNew", {
+  group = group,
+  callback = function()
+    if vim.v.vim_did_enter == 1 and vim.fn.win_gettype() == "" then
+      local tab = vim.api.nvim_get_current_tabpage()
+      vim.schedule(function() single_editor(tab) end)
+    end
+  end,
+})
+
 au("VimEnter", {
   group = group,
   nested = true,
@@ -22,10 +51,14 @@ au("VimEnter", {
       vim.api.nvim_buf_delete(buf, {})
     end
     if resumed then
-      return require("tree").restore()
+      require("tree").restore()
+    else
+      local restored = vim.g.session and require("session").restore()
+      require("tree").start(vim.g.session and not restored)
     end
-    local restored = vim.g.session and require("session").restore()
-    require("tree").start(vim.g.session and not restored)
+    for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+      single_editor(tab)
+    end
   end,
 })
 

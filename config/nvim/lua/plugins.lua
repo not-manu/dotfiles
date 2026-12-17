@@ -27,7 +27,14 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.g.fff = {
   lazy_sync = true,
   prompt_vim_mode = true,
-  keymaps = { cycle_grep_modes = "<Tab>", toggle_select = {}, preview_scroll_up = {}, preview_scroll_down = {} },
+  keymaps = {
+    cycle_grep_modes = "<Tab>",
+    toggle_select = {},
+    select_split = {},
+    select_vsplit = {},
+    preview_scroll_up = {},
+    preview_scroll_down = {},
+  },
   prompt = "  \u{f002}  ",
   title = "",
   layout = {
@@ -91,13 +98,11 @@ clue.setup {
     { mode = "n", keys = "z" },
     { mode = "n", keys = "[" },
     { mode = "n", keys = "]" },
-    { mode = "n", keys = "<C-w>" },
   },
   clues = {
     clue.gen_clues.g(),
     clue.gen_clues.z(),
     clue.gen_clues.square_brackets(),
-    clue.gen_clues.windows(),
   },
   window = {
     delay = 300,
