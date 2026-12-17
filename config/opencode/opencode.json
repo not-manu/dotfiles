@@ -15,6 +15,13 @@
     { "action": "external_directory", "resource": "*", "effect": "allow" }
   ],
   "providers": {
+    "openai": {
+      "models": {
+        "gpt-6.3-astra": {
+          "limit": { "input": 294117 }
+        }
+      }
+    },
     "openrouter": {
       "models": {
         "~deepseek/deepseek-flash-latest": {
