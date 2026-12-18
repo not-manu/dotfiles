@@ -14,6 +14,7 @@
       "description": "Claude Opus with the Astra prompt",
       "mode": "primary",
       "model": "claude-agent/opus",
+      "color": "#D97757",
       "system": "{file:~/.dotfiles/config/agents/prompts/opencode-claude.md}",
     },
   },
