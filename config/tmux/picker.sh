@@ -5,26 +5,25 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-result=$("$DIR/sessions.sh" | fzf \
-  --prompt=' > ' \
+result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
+  --prompt=$' \xef\x80\x82  ' \
   --ghost='sessions (: for commands)' \
-  --pointer='>' \
+  --pointer=' ' \
   --layout=reverse \
   --ansi \
-  --no-info \
-  --no-scrollbar \
+  --info=inline-right \
+  --scrollbar='┃' \
   --no-separator \
   --border=none \
-  --input-border=horizontal \
+  --input-border=block \
   --gutter=' ' \
   --highlight-line \
   --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
-  --color=fg:#878580,bg:#161514,hl:#DA702C \
+  --color=fg:#878580,bg:#100F0F,hl:#DA702C \
   --color=fg+:#CECDC3,bg+:#282726,hl+:#DA702C \
-  --color=gutter:#161514,ghost:#878580 \
-  --color=input-bg:#1C1B1A,query:#CECDC3 \
-  --color=input-border:#1C1B1A \
-  --color=pointer:#DA702C,prompt:#878580,marker:#DA702C
+  --color=gutter:#100F0F,ghost:#575653 \
+  --color=input-bg:#1C1B1A,input-border:#1C1B1A,query:#CECDC3:regular \
+  --color=prompt:#D14D41:regular,info:#575653,scrollbar:#575653
 ) || exit 0
 
 # Pull out the first ':'-prefixed token, if any → command mode.
