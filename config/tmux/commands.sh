@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
-cat <<'EOF'
->  :new           create new session
->  :rename        rename current session
->  :kill          kill current session
->  :detach        detach client
->  :reload        reload tmux config
->  :new-window    create new window
->  :close-window  kill current window
-EOF
+row() { printf ' \t\033[38;2;206;205;195m%s\033[0m\t%*s%s\n' "$1" $((14 - ${#1})) '' "$2"; }
+
+row :new "create new session"
+row :rename "rename current session"
+row :kill "kill current session"
+row :detach "detach client"
+row :reload "reload tmux config"
+row :new-window "create new window"
+row :close-window "kill current window"

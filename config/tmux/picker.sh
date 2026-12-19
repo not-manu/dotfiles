@@ -11,6 +11,10 @@ result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --pointer=' ' \
   --layout=reverse \
   --ansi \
+  --delimiter='\t' \
+  --nth=2 \
+  --accept-nth=2 \
+  --tabstop=1 \
   --info=inline-right \
   --scrollbar='┃' \
   --no-separator \
@@ -18,6 +22,7 @@ result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --input-border=block \
   --gutter=' ' \
   --highlight-line \
+  --bind "load:reload-sync($DIR/sessions.sh --refresh)+unbind(load)" \
   --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
   --color=fg:#878580,bg:#100F0F,hl:#DA702C \
   --color=fg+:#CECDC3,bg+:#282726,hl+:#DA702C \
@@ -26,10 +31,7 @@ result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --color=prompt:#D14D41:regular,info:#575653,scrollbar:#575653
 ) || exit 0
 
-# Pull out the first ':'-prefixed token, if any → command mode.
-cmd=$(awk '{for(i=1;i<=NF;i++) if($i ~ /^:/){print $i; exit}}' <<<"$result")
-
-case "$cmd" in
+case "$result" in
   :new)          tmux command-prompt -p "new session:" "new-session -d -s '%%' ; switch-client -t '%%'" ;;
   :rename)       tmux command-prompt -I "#S" -p "rename to:" "rename-session '%%'" ;;
   :kill)         tmux confirm-before -p "kill session '#S'? (y/n)" kill-session ;;
@@ -37,9 +39,5 @@ case "$cmd" in
   :reload)       tmux source-file "$HOME/.config/tmux/tmux.conf" \; display "Config reloaded" ;;
   :new-window)   tmux new-window -c "#{pane_current_path}" ;;
   :close-window) tmux confirm-before -p "kill window '#W'? (y/n)" kill-window ;;
-  "")
-    # No command token → treat row as a session.
-    name=$(awk '{print $2}' <<<"$result")
-    [[ -n "$name" ]] && tmux switch-client -t "$name"
-    ;;
+  *)             tmux switch-client -t "=$result" ;;
 esac
