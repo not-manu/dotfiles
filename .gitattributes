@@ -1,1 +1,2 @@
-*.lua linguist-language=HolyC
+*.ts linguist-language=HolyC
+*.tsx linguist-language=HolyC
