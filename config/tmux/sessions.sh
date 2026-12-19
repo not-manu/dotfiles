@@ -1,18 +1,49 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=en_US.UTF-8
 
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/tmux/picker-git"
 hide=1
-[[ "${1:-}" == "--all" ]] && hide=0
 
-awk -v now="$(date +%s)" -v hide="$hide" '
+case "${1:-}" in
+  --all) hide=0 ;;
+  --refresh)
+    mkdir -p "${cache%/*}"
+    tmp=$(mktemp "$cache.XXXXXX")
+    tmux list-sessions -f '#{!=:#{=1:session_name},_}' -F '#{session_path}' | sort -u | {
+      while IFS= read -r p; do
+        (
+          b=$(git -C "$p" branch --show-current 2>/dev/null) || exit 0
+          printf '%s\t%s\t%s\n' "$p" "$b" "$(starship module git_status --path "$p" 2>/dev/null)"
+        ) &
+      done
+      wait
+    } >"$tmp"
+    mv "$tmp" "$cache"
+    ;;
+esac
+
+tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#{session_windows}' |
+  sort -rn -t $'\t' -k1,1 |
+  awk -F'\t' -v now="$(date +%s)" -v hide="$hide" -v cur="$(tmux display -p '#S')" -v cache="$cache" '
   BEGIN {
     RESET = "\033[0m"; BOLD = "\033[1m";
     TX     = "\033[38;2;206;205;195m";
-    DIM    = "\033[38;2;135;133;128m";
-    FAINT  = "\033[38;2;135;133;128m";
+    CYAN   = "\033[38;2;58;169;159m";
+    FAINT  = "\033[38;2;87;86;83m";
     ORANGE = "\033[38;2;218;112;44m";
-    SEP    = "  ";
+    while ((getline line < cache) > 0) {
+      split(line, f, "\t");
+      br[f[1]] = f[2];
+      g = f[3]; sub(/ /, "", g); gs[f[1]] = g;
+    }
   }
+  function width(s,   t, c) {
+    t = s; gsub(/\033\[[0-9;]*m/, "", t);
+    c = gsub(/[^\001-\177]/, "", t);
+    return length(t) + c;
+  }
+  function pad(n,   s) { s = ""; while (n-- > 0) s = s " "; return s; }
   function rel(t,   d) {
     d = now - t;
     if (d < 60)      return d "s";
@@ -22,33 +53,20 @@ awk -v now="$(date +%s)" -v hide="$hide" '
     if (d < 2592000) return int(d / 86400 / 7) "w";
     return int(d / 86400 / 30) "mo";
   }
-  FNR == NR {
-    p = index($0, "|"); s = substr($0, 1, p - 1); w = substr($0, p + 1);
-    cnt[s]++;
-    if (substr(w, 1, 1) == "*") { col = ORANGE; w = substr(w, 2); } else col = FAINT;
-    wl[s] = wl[s] (wl[s] == "" ? "" : SEP) col w RESET;
-    next;
-  }
   {
-    p = index($0, "|"); act = substr($0, 1, p - 1); rest = substr($0, p + 1);
-    q = index(rest, "|"); att = substr(rest, 1, q - 1); name = substr(rest, q + 1);
-    if (hide && substr(name, 1, 1) == "_") next;
-    order[++m] = name; A[name] = act; AT[name] = att;
-    if (length(name) > maxn) maxn = length(name);
+    if (hide && substr($2, 1, 1) == "_") next;
+    m++; act[m] = $1; name[m] = $2; path[m] = $3; win[m] = $4;
+    if (width($2) > maxn) maxn = width($2);
+    if (width(br[$3]) > maxb) maxb = width(br[$3]);
+    if (width(gs[$3]) > maxg) maxg = width(gs[$3]);
   }
   END {
     for (i = 1; i <= m; i++) {
-      name = order[i];
-      mark = (AT[name] == "1") ? ORANGE "*" RESET : FAINT "-" RESET;
-      pad = ""; n = maxn - length(name);
-      while (n-- > 0) pad = pad " ";
-      printf "%s  %s%s%s%s   %s%3s%s   %s%2sw%s   %s\n",
-        mark, TX BOLD, name, pad, RESET,
-        DIM, rel(A[name]), RESET,
-        ORANGE, cnt[name], RESET,
-        wl[name];
+      p = path[i];
+      row = (name[i] == cur ? ORANGE "•" RESET : " ") "\t" TX BOLD name[i] RESET "\t" pad(maxn - width(name[i]));
+      if (maxb) row = row "  " CYAN br[p] RESET pad(maxb - width(br[p]));
+      if (maxg) row = row "  " gs[p] RESET pad(maxg - width(gs[p]));
+      printf "%s  %s%2d   %3s%s\n", row, FAINT, win[i], rel(act[i]), RESET;
     }
   }
-' \
-  <(tmux list-windows -a -F '#{session_name}|#{?window_active,*,}#{window_name}') \
-  <(tmux list-sessions -F '#{session_activity}|#{session_attached}|#{session_name}' | sort -rn -t'|' -k1,1)
+'
