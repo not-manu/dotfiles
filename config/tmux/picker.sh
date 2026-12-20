@@ -20,6 +20,7 @@ result=$(ESCDELAY=0 fzf \
   --accept-nth=2 \
   --tabstop=1 \
   --info=inline-right \
+  --info-command=true \
   --scrollbar='┃' \
   --no-separator \
   --border=none \
