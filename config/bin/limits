@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+import json
+import sqlite3
+import subprocess
+import sys
+import threading
+import time
+from datetime import datetime
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from tui import GREEN, ORANGE, RED, TX, TX2, TX3, YELLOW, big, hbar, header, paint, panel
+
+DB = Path.home() / ".local/share/opencode/opencode.db"
+WINDOWS = {"5h": 5 * 3600, "week": 7 * 86400}
+LABELS = {"session": "5h", "weekly_all": "week"}
+WIDTH = 56
+
+
+def get(url, headers):
+    out = subprocess.run(["curl", "-sS", "--max-time", "10", "-H", "@-", "-w", "\n%{http_code}", url],
+                         input="".join(f"{k}: {v}\n" for k, v in headers.items()),
+                         capture_output=True, text=True)
+    if out.returncode:
+        raise RuntimeError(f"network error (curl {out.returncode})")
+    body, status = out.stdout.rsplit("\n", 1)
+    if status == "429":
+        raise RuntimeError("rate limited, try again in a minute")
+    if status == "401":
+        raise RuntimeError("signed out")
+    if not status.startswith("2"):
+        raise RuntimeError(f"HTTP {status}")
+    return json.loads(body)
+
+
+def claude():
+    raw = subprocess.run(["security", "find-generic-password", "-s", "Claude Code-credentials", "-w"],
+                         capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
+    if not raw:
+        raise RuntimeError("signed out, run claude once")
+    data = get("https://api.anthropic.com/api/oauth/usage", {
+        "Authorization": f"Bearer {json.loads(raw)['claudeAiOauth']['accessToken']}",
+        "anthropic-beta": "oauth-2025-04-20"})
+    rows = []
+    for lim in data.get("limits") or []:
+        pct = lim.get("percent_precise", lim.get("percent"))
+        if pct is None:
+            continue
+        kind = lim.get("kind", "")
+        model = ((lim.get("scope") or {}).get("model") or {}).get("display_name")
+        weekly = lim.get("group") == "weekly" or kind.startswith("weekly")
+        rows.append({"label": (model or LABELS.get(kind) or kind.replace("_", " ")).lower(),
+                     "pct": float(pct), "window": WINDOWS["week" if weekly else "5h"],
+                     "reset": datetime.fromisoformat(lim["resets_at"]).timestamp()
+                     if lim.get("resets_at") else None})
+    split = [f"{r['display_name'].lower()} {r['percent']}%"
+             for r in (data.get("seven_day_breakdown") or {}).get("rows") or [] if r.get("percent")]
+    return rows, " · ".join(split)
+
+
+def codex():
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=5)
+    try:
+        creds = [json.loads(v) for (v,) in con.execute(
+            "select value from credential where integration_id = 'openai'")]
+    finally:
+        con.close()
+    auth = max((c for c in creds if c.get("type") == "oauth"),
+               key=lambda c: c.get("expires", 0), default=None)
+    if not auth or auth.get("expires", 0) / 1000 < time.time():
+        raise RuntimeError("signed out of chatgpt in opencode")
+    data = get("https://chatgpt.com/backend-api/wham/usage", {
+        "Authorization": f"Bearer {auth['access']}",
+        "chatgpt-account-id": (auth.get("metadata") or {}).get("accountID", ""),
+        "User-Agent": "codex_cli_rs"})
+    rows = []
+    for key, label in (("primary_window", "5h"), ("secondary_window", "week")):
+        w = (data.get("rate_limit") or {}).get(key)
+        if isinstance(w, dict) and w.get("used_percent") is not None:
+            left = w.get("reset_after_seconds")
+            rows.append({"label": label, "pct": float(w["used_percent"]),
+                         "window": w.get("limit_window_seconds") or WINDOWS[label],
+                         "reset": time.time() + left if left is not None else None})
+    return rows, ""
+
+
+def pace(r, now):
+    if not r["reset"]:
+        return None
+    return max(0.0, min(100.0, 100 * (1 - (r["reset"] - now) / r["window"])))
+
+
+def tone(pct, steady):
+    if pct >= 90:
+        return RED
+    if pct >= 75:
+        return ORANGE
+    return YELLOW if steady is not None and pct > steady + 5 else GREEN
+
+
+def left(r, now):
+    if not r["reset"]:
+        return ""
+    s = max(0, int(r["reset"] - now))
+    d, h, m = s // 86400, s % 86400 // 3600, s % 3600 // 60
+    return f"{d}d {h}h" if d else f"{h}h {m}m" if h else f"{m}m"
+
+
+def when(r):
+    if not r["reset"]:
+        return ""
+    t = datetime.fromtimestamp(r["reset"])
+    clock = f"{t:%-I}{t:%p}" if t.minute == 0 else f"{t:%-I:%M%p}"
+    day = "" if t.date() == datetime.now().date() else f"{t:%a} "
+    return (day + clock).lower()
+
+
+def main():
+    providers = [("claude", claude), ("codex", codex)]
+    found = {}
+
+    def load(name, fn):
+        try:
+            found[name] = (*fn(), "")
+        except Exception as e:
+            found[name] = ([], "", str(e) or type(e).__name__)
+
+    threads = [threading.Thread(target=load, args=p) for p in providers]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+
+    now = time.time()
+    stamp = datetime.now()
+    stamp = f"{stamp:%a %b %-d, %-I:%M}{stamp:%p}".replace("AM", "am").replace("PM", "pm")
+    ranked = [(r["pct"], name, r) for name, _ in providers for r in found[name][0]]
+    out = []
+    if ranked:
+        pct, name, top = max(ranked, key=lambda x: x[0])
+        steady = pace(top, now)
+        whole, dec = f"{pct:.1f}".split(".")
+        out += header("ai limits", f"{name} {top['label']}", stamp,
+                      WIDTH)
+        lines, bigw = big(whole, "", f" .{dec}%", tone(pct, steady), TX2)
+        stats = [("pace", f"{steady:.0f}%" if steady is not None else "–"),
+                 ("left", left(top, now) or "–"), ("resets", when(top) or "–")]
+        out += panel(lines, WIDTH, stats, bigw) + [""]
+    else:
+        out += header("ai limits", "unavailable", stamp, WIDTH)
+
+    bar_w = WIDTH - 24
+    for name, _ in providers:
+        rows, note, error = found[name]
+        if not rows:
+            out += [f"  {paint(name.ljust(9), TX, True)}{paint(error or 'no limits', TX3)}", ""]
+            continue
+        out.append("  " + paint(name, TX, True))
+        for r in rows:
+            steady = pace(r, now)
+            color = tone(r["pct"], steady)
+            mark = None if steady is None else steady / 100
+            used = f"{r['pct']:.0f}%".rjust(6)
+            out.append(f"  {paint(r['label'].ljust(9), TX2)}{hbar(r['pct'] / 100, bar_w, color, mark)}"
+                       f"{paint(used, color, True)}  {paint(left(r, now).rjust(7), TX2)}")
+            if note and r["label"] == "week":
+                out.append(" " * 11 + paint(note, TX3))
+        if error:
+            out.append(f"  {paint('!', YELLOW, True)} {paint(error, TX3)}")
+        out.append("")
+
+    out.append("  " + paint("┃", TX) + paint(" steady pace", TX3))
+    print("\n".join(out + [""]))
+
+
+if __name__ == "__main__":
+    main()
