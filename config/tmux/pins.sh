@@ -2,8 +2,7 @@
 set -euo pipefail
 
 file="${XDG_STATE_HOME:-$HOME/.local/state}/tmux/pins"
-mkdir -p "${file%/*}"
-touch "$file"
+[[ -f "$file" ]] || { mkdir -p "${file%/*}"; : >"$file"; }
 
 clean() { printf '%s' "$1" | sed $'s/\033\\[[0-9;]*m//g; s/[[:space:]]*$//'; }
 
