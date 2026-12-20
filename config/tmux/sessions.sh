@@ -2,6 +2,7 @@
 set -euo pipefail
 export LC_ALL=en_US.UTF-8
 
+DIR="$(cd "$(dirname "$0")" && pwd)"
 cache="${XDG_CACHE_HOME:-$HOME/.cache}/tmux/picker-git"
 hide=1
 
@@ -10,7 +11,10 @@ case "${1:-}" in
   --refresh)
     mkdir -p "${cache%/*}"
     tmp=$(mktemp "$cache.XXXXXX")
-    tmux list-sessions -f '#{!=:#{=1:session_name},_}' -F '#{session_path}' | sort -u | {
+    {
+      tmux list-sessions -f '#{!=:#{=1:session_name},_}' -F '#{session_path}'
+      "$DIR/pins.sh" list | cut -f3
+    } | sort -u | {
       while IFS= read -r p; do
         (
           b=$(git -C "$p" branch --show-current 2>/dev/null) || exit 0
@@ -24,11 +28,12 @@ case "${1:-}" in
 esac
 
 tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#{session_windows}' |
-  sort -rn -t $'\t' -k1,1 |
-  awk -F'\t' -v now="$(date +%s)" -v hide="$hide" -v cur="$(tmux display -p '#S')" -v cache="$cache" '
+  sort -t $'\t' -k2,2 |
+  awk -F'\t' -v now="$(date +%s)" -v hide="$hide" -v cur="$(tmux display -p '#S')" -v cache="$cache" -v pins="$DIR/pins.sh list" '
   BEGIN {
     RESET = "\033[0m"; BOLD = "\033[1m";
     TX     = "\033[38;2;206;205;195m";
+    MUTED  = "\033[38;2;135;133;128m";
     CYAN   = "\033[38;2;58;169;159m";
     FAINT  = "\033[38;2;87;86;83m";
     ORANGE = "\033[38;2;218;112;44m";
@@ -36,6 +41,11 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
       split(line, f, "\t");
       br[f[1]] = f[2];
       g = f[3]; sub(/ /, "", g); gs[f[1]] = g;
+    }
+    while ((pins | getline line) > 0) {
+      split(line, f, "\t");
+      pin[f[1]] = f[2]; pinpath[f[1]] = f[3]; slot[f[2]] = f[1];
+      if (f[1] > maxs) maxs = f[1];
     }
   }
   function width(s,   t, c) {
@@ -53,20 +63,30 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
     if (d < 2592000) return int(d / 86400 / 7) "w";
     return int(d / 86400 / 30) "mo";
   }
+  function add(name, p) {
+    shown[++m] = name; at[name] = p;
+    if (width(name) > maxn) maxn = width(name);
+    if (width(br[p]) > maxb) maxb = width(br[p]);
+    if (width(gs[p]) > maxg) maxg = width(gs[p]);
+  }
   {
     if (hide && substr($2, 1, 1) == "_") next;
-    m++; act[m] = $1; name[m] = $2; path[m] = $3; win[m] = $4;
-    if (width($2) > maxn) maxn = width($2);
-    if (width(br[$3]) > maxb) maxb = width(br[$3]);
-    if (width(gs[$3]) > maxg) maxg = width(gs[$3]);
+    run[$2] = 1; act[$2] = $1; win[$2] = $4; spath[$2] = $3;
+    if (!($2 in slot)) rest[++r] = $2;
   }
   END {
+    for (n = 1; n <= maxs; n++) if (n in pin) add(pin[n], pin[n] in run ? spath[pin[n]] : pinpath[n]);
+    for (i = 1; i <= r; i++) add(rest[i], spath[rest[i]]);
     for (i = 1; i <= m; i++) {
-      p = path[i];
-      row = (name[i] == cur ? ORANGE "•" RESET : " ") "\t" TX BOLD name[i] RESET "\t" pad(maxn - width(name[i]));
+      name = shown[i]; p = at[name];
+      num = (name in slot) ? MUTED slot[name] RESET : " ";
+      dot = (name == cur) ? ORANGE "●" RESET : " ";
+      look = (name in run) ? TX BOLD : FAINT;
+      row = num " " dot "\t" look name RESET "\t" pad(maxn - width(name));
       if (maxb) row = row "  " CYAN br[p] RESET pad(maxb - width(br[p]));
       if (maxg) row = row "  " gs[p] RESET pad(maxg - width(gs[p]));
-      printf "%s  %s%2d   %3s%s\n", row, FAINT, win[i], rel(act[i]), RESET;
+      if (name in run) row = row sprintf("  %s%2d   %3s%s", FAINT, win[name], rel(act[name]), RESET);
+      print row;
     }
   }
 '
