@@ -8,6 +8,16 @@
   `Gemfile`. Use the package manager (`bun add`, `uv add`, `cargo add`,
   `go get`) and let it write the manifest and lockfile. Other fields
   (`scripts`, config) are fine to edit by hand.
+- When I send a new request while you're mid-task, don't drop what you're
+  doing: hand it to a background subagent with full context (the request,
+  relevant paths, project rules, what not to touch) and keep working in
+  parallel. Keep your work and its work on separate files, and review
+  what it changed before committing. Split independent requests and small
+  bug fixes across as many parallel subagents as possible; only queue work
+  on an existing subagent when it touches the files that subagent owns.
+- If I tell you you're the master or orchestrator, don't implement anything
+  yourself: split every request across subagents, give each full context,
+  then review, commit and report back. You're there for me to command.
 
 ## Where My Stuff Lives
 - Dotfiles: `~/.dotfiles`. `~/.claude/CLAUDE.md` symlinks to
@@ -115,6 +125,16 @@
 
 ## Code Principles
 - Prefer the simplest thing that works. Keep it DRY.
+
+## Dev Ports
+- Each project gets its own block of local ports: a free, memorable base
+  (like `4747`), then count up from it. App on the base, api +1, postgres +2,
+  email +3, and so on; a new service takes the next free one.
+- Keep them in one plain `Port` object that code imports, and list them in the
+  project's `AGENTS.md`. `not-manu/crushed` is the reference.
+- Taken: belle 1234, vactu 2200, twobirds 2222, claude/reddit 3737,
+  crushed 4747, 6969, claude/browser 7777, tomo 8666. Never reuse one. Check this list and
+  `lsof -iTCP -sTCP:LISTEN` before picking a new base, then add it here.
 
 ## Comments
 - **Never write comments.** Not what, not why, no banners, no docstrings, no
