@@ -27,7 +27,7 @@ case "${1:-}" in
     ;;
 esac
 
-tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#{session_windows}' |
+tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#{session_windows}\t#{@nap_asleep}' |
   sort -t $'\t' -k2,2 |
   awk -F'\t' -v now="$(date +%s)" -v hide="$hide" -v cur="$(tmux display -p '#S')" -v cache="$cache" -v pins="$DIR/pins.sh list" '
   BEGIN {
@@ -72,6 +72,7 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
   {
     if (hide && substr($2, 1, 1) == "_") next;
     run[$2] = 1; act[$2] = $1; win[$2] = $4; spath[$2] = $3;
+    if ($5 != "") zz[$2] = 1;
     if (!($2 in slot)) rest[++r] = $2;
   }
   END {
@@ -80,8 +81,8 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
     for (i = 1; i <= m; i++) {
       name = shown[i]; p = at[name];
       num = (name in slot) ? MUTED slot[name] RESET : " ";
-      dot = (name == cur) ? ORANGE "●" RESET : " ";
-      look = (name in run) ? TX BOLD : FAINT;
+      dot = (name == cur) ? ORANGE "●" RESET : (name in zz) ? FAINT "z" RESET : " ";
+      look = (name in run && !(name in zz)) ? TX BOLD : FAINT;
       row = num " " dot "\t" look name RESET "\t" pad(maxn - width(name));
       if (maxb) row = row "  " CYAN br[p] RESET pad(maxb - width(br[p]));
       if (maxg) row = row "  " gs[p] RESET pad(maxg - width(gs[p]));

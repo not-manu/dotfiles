@@ -29,6 +29,7 @@ result=$(ESCDELAY=0 fzf \
   --highlight-line \
   "${slots[@]}" \
   --bind "alt-0:execute-silent($DIR/pins.sh unset {2})+reload($DIR/sessions.sh)" \
+  --bind "alt-z:execute-silent(nap sleep \$(echo {2}))+reload($DIR/sessions.sh)" \
   --bind "load:reload-sync(taskpolicy -b $DIR/sessions.sh --refresh)+unbind(load)" \
   --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
   --color=fg:#878580,bg:#100F0F,hl:#DA702C \
@@ -53,6 +54,7 @@ case "$result" in
   :reload)       tmux source-file "$HOME/.config/tmux/tmux.conf" \; display "Config reloaded" ;;
   :new-window)   tmux new-window -c "#{pane_current_path}" ;;
   :close-window) tmux confirm-before -p "kill window '#W'? (y/n)" kill-window ;;
+  :nap-others)   tmux run-shell -b 'tmux display -d 4000 "$(nap sleep | tail -n 1)"' ;;
   [1-9])         if name=$("$DIR/pins.sh" name "$result"); then open "$name"; else tmux display "slot $result is empty"; fi ;;
   *)             open "$result" ;;
 esac
