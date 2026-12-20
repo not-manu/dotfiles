@@ -35,7 +35,7 @@ result=$(ESCDELAY=0 fzf \
   --color=fg+:#CECDC3,bg+:#282726,hl+:#DA702C \
   --color=gutter:#100F0F,ghost:#575653 \
   --color=input-bg:#1C1B1A,input-border:#1C1B1A,query:#CECDC3:regular \
-  --color=prompt:#D14D41:regular,info:#575653,scrollbar:#575653 \
+  --color=prompt:#D14D41:regular,info:#575653,spinner:#DA702C,scrollbar:#575653 \
   < <("$DIR/sessions.sh")
 ) || exit 0
 
