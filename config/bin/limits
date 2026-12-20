@@ -5,7 +5,7 @@ import subprocess
 import sys
 import threading
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -14,6 +14,7 @@ from tui import GREEN, ORANGE, RED, TX, TX2, TX3, YELLOW, big, hbar, header, pai
 DB = Path.home() / ".local/share/opencode/opencode.db"
 WINDOWS = {"5h": 5 * 3600, "week": 7 * 86400}
 LABELS = {"session": "5h", "weekly_all": "week"}
+RESETS = {"daily": "day", "weekly": "week", "monthly": "month"}
 WIDTH = 56
 
 
@@ -55,7 +56,42 @@ def claude():
                      if lim.get("resets_at") else None})
     split = [f"{r['display_name'].lower()} {r['percent']}%"
              for r in (data.get("seven_day_breakdown") or {}).get("rows") or [] if r.get("percent")]
-    return rows, " · ".join(split)
+    for r in rows:
+        if r["label"] == "week":
+            r["note"] = " · ".join(split)
+    return rows
+
+
+def utc_window(reset):
+    day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    if reset == "daily":
+        return day, day + timedelta(days=1)
+    if reset == "weekly":
+        start = day - timedelta(days=day.weekday())
+        return start, start + timedelta(days=7)
+    start = day.replace(day=1)
+    return start, (start + timedelta(days=32)).replace(day=1)
+
+
+def openrouter():
+    key = subprocess.run(["security", "find-generic-password", "-s", "openrouter-management", "-w"],
+                         capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout.strip()
+    if not key:
+        raise RuntimeError("no management key in keychain")
+    auth = {"Authorization": f"Bearer {key}"}
+    credits = get("https://openrouter.ai/api/v1/credits", auth)["data"]
+    balance = credits["total_credits"] - credits["total_usage"]
+    rows = []
+    for k in get("https://openrouter.ai/api/v1/keys", auth)["data"]:
+        if k.get("disabled") or not k.get("limit") or k.get("limit_reset") not in RESETS:
+            continue
+        start, end = utc_window(k["limit_reset"])
+        used = k["limit"] - (k.get("limit_remaining") or 0)
+        rows.append({"label": RESETS[k["limit_reset"]], "pct": 100 * used / k["limit"],
+                     "window": (end - start).total_seconds(), "reset": end.timestamp(),
+                     "note": f"{k['name'].lower()} · ${used:,.2f} of ${k['limit']:,g}"
+                             f" · ${balance:,.2f} credits left"})
+    return rows
 
 
 def codex():
@@ -81,7 +117,7 @@ def codex():
             rows.append({"label": label, "pct": float(w["used_percent"]),
                          "window": w.get("limit_window_seconds") or WINDOWS[label],
                          "reset": time.time() + left if left is not None else None})
-    return rows, ""
+    return rows
 
 
 def pace(r, now):
@@ -116,14 +152,14 @@ def when(r):
 
 
 def main():
-    providers = [("claude", claude), ("codex", codex)]
+    providers = [("claude", claude), ("openrouter", openrouter), ("codex", codex)]
     found = {}
 
     def load(name, fn):
         try:
-            found[name] = (*fn(), "")
+            found[name] = (fn(), "")
         except Exception as e:
-            found[name] = ([], "", str(e) or type(e).__name__)
+            found[name] = ([], str(e) or type(e).__name__)
 
     threads = [threading.Thread(target=load, args=p) for p in providers]
     for t in threads:
@@ -140,8 +176,7 @@ def main():
         pct, name, top = max(ranked, key=lambda x: x[0])
         steady = pace(top, now)
         whole, dec = f"{pct:.1f}".split(".")
-        out += header("ai limits", f"{name} {top['label']}", stamp,
-                      WIDTH)
+        out += header("ai limits", f"{name} {top['label']}", stamp, WIDTH)
         lines, bigw = big(whole, "", f" .{dec}%", tone(pct, steady), TX2)
         stats = [("pace", f"{steady:.0f}%" if steady is not None else "–"),
                  ("left", left(top, now) or "–"), ("resets", when(top) or "–")]
@@ -151,7 +186,7 @@ def main():
 
     bar_w = WIDTH - 24
     for name, _ in providers:
-        rows, note, error = found[name]
+        rows, error = found[name]
         if not rows:
             out += [f"  {paint(name.ljust(9), TX, True)}{paint(error or 'no limits', TX3)}", ""]
             continue
@@ -163,10 +198,8 @@ def main():
             used = f"{r['pct']:.0f}%".rjust(6)
             out.append(f"  {paint(r['label'].ljust(9), TX2)}{hbar(r['pct'] / 100, bar_w, color, mark)}"
                        f"{paint(used, color, True)}  {paint(left(r, now).rjust(7), TX2)}")
-            if note and r["label"] == "week":
-                out.append(" " * 11 + paint(note, TX3))
-        if error:
-            out.append(f"  {paint('!', YELLOW, True)} {paint(error, TX3)}")
+            if r.get("note"):
+                out.append(" " * 11 + paint(r["note"], TX3))
         out.append("")
 
     out.append("  " + paint("┃", TX) + paint(" steady pace", TX3))
