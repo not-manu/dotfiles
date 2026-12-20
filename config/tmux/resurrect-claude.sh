@@ -1,22 +1,11 @@
 #!/usr/bin/env bash
-# resurrect-claude.sh — save & restore `claude` (Claude Code) panes around
-# tmux-resurrect, since claude renames its process to its version string
-# (e.g. "2.1.143") and resurrect's normal process matcher can't catch it.
-#
-# Usage (wired from tmux.conf):
-#   @resurrect-hook-pre-save-all   -> resurrect-claude.sh save
-#   @resurrect-hook-post-restore-all -> resurrect-claude.sh restore
-
 set -euo pipefail
 
 SIDECAR="$HOME/.local/share/tmux/resurrect/claude-panes.txt"
 mkdir -p "$(dirname "$SIDECAR")"
 
-# A pane is "running claude" if its current command looks like a semver
-# (X.Y.Z) — claude sets its process title to its version. Cheap heuristic,
-# but nothing else on this machine names a process that way.
 is_claude_cmd() {
-  [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+  [[ "$1" == claude || "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 }
 
 session_for_pane() {
@@ -33,38 +22,37 @@ session_for_pane() {
 
 save() {
   : > "$SIDECAR"
-  local pane command target cwd cmd session
-  while IFS=$'\t' read -r pane target cmd cwd; do
-    if is_claude_cmd "$cmd"; then
+  local pane command target cwd cmd wake session
+  while IFS=$'\t' read -r pane target cmd cwd wake; do
+    if [[ -n "$wake" ]]; then
+      command=$wake
+    elif is_claude_cmd "$cmd"; then
       if session=$(session_for_pane "$pane"); then
         command="claude --resume $session"
       else
         command="claude --continue"
       fi
-      printf '%s\t%s\t%s\n' "$target" "$cwd" "$command" >> "$SIDECAR"
+    else
+      continue
     fi
-  done < <(tmux list-panes -a -F '#{pane_id}	#{session_name}:#{window_index}.#{pane_index}	#{pane_current_command}	#{pane_current_path}')
+    printf '%s\t%s\t%s\n' "$target" "$cwd" "$command" >> "$SIDECAR"
+  done < <(tmux list-panes -a -F '#{pane_id}	#{session_name}:#{window_index}.#{pane_index}	#{pane_current_command}	#{pane_current_path}	#{@nap_wake}')
 }
 
 restore() {
   [[ -f "$SIDECAR" ]] || exit 0
-  # Give resurrect a moment to finish spawning shells before we send keys.
   sleep 1
+  local target cwd command current
   while IFS=$'\t' read -r target cwd command; do
-    [[ -z "$target" ]] && continue
-    # Only act if the pane exists and is currently a shell (not already
-    # running something). If the cwd differs, cd first so claude picks the
-    # right per-project session.
-    tmux list-panes -t "$target" >/dev/null 2>&1 || continue
-    current=$(tmux display -p -t "$target" '#{pane_current_command}' 2>/dev/null || echo "")
-    [[ "$current" =~ ^-?(zsh|bash|sh)$ ]] || continue
-    current_cwd=$(tmux display -p -t "$target" '#{pane_current_path}' 2>/dev/null || echo "")
-    if [[ "$current_cwd" != "$cwd" ]]; then
-      tmux send-keys -t "$target" "cd $(printf %q "$cwd")" Enter
-    fi
-    tmux send-keys -t "$target" -l "${command:-claude --continue}"
-    tmux send-keys -t "$target" Enter
+    [[ -n "$target" ]] || continue
+    current=$(tmux display -p -t "$target" '#{pane_current_command}	#{pane_current_path}' 2>/dev/null) || continue
+    [[ "${current%%	*}" =~ ^-?(zsh|bash|sh)$ ]] || continue
+    [[ "${current#*	}" == "$cwd" ]] || command="cd $(printf %q "$cwd") && $command"
+    tmux set -p -t "$target" @nap_wake "$command" \; set -t "=${target%%:*}:" @nap_asleep 1
   done < "$SIDECAR"
+  tmux list-clients -F '#{client_session}' | sort -u | while IFS= read -r session; do
+    nap wake "$session"
+  done
 }
 
 case "${1:-}" in
