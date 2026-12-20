@@ -139,8 +139,14 @@
                         ]
                     },
                     {
-                        "description": "MCSR: ` toggles thin (F13)",
+                        "description": "MCSR: ` and back side button toggle thin (F13)",
                         "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": { "pointing_button": "button4", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f13" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
                             {
                                 "type": "basic",
                                 "from": { "key_code": "grave_accent_and_tilde", "modifiers": { "optional": ["any"] } },
