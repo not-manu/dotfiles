@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+import json
+import os
+import re
+import shutil
+import sqlite3
+import subprocess
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from tui import (BLUE, CYAN, GREEN, MAGENTA, ORANGE, ORANGE2, PURPLE, RED, RULE, TX, TX2, TX3,
+                 YELLOW, big, hbar, header, paint, panel)
+
+HOME = Path.home()
+DB = HOME / ".local/share/opencode/opencode.db"
+ANALYTICS = "https://openrouter.ai/api/v1/analytics/query"
+KEYCHAIN = "openrouter-management"
+USAGE = ("usage: spend [today | yesterday | week | last month | 2mo ago | 3 weeks ago | "
+         "friday | march | dec 2025 | 2025 | 2026-11-03 | all]")
+
+ACCENT = {"claude code": ORANGE, "openai": GREEN, "openrouter": PURPLE, "anthropic": YELLOW,
+          "copilot": BLUE, "zen": CYAN}
+SPARE = [MAGENTA, CYAN, BLUE, RED]
+NAMES = {"claude": "claude code", "github-copilot": "copilot", "opencode": "zen"}
+
+UNITS = {"d": "day", "day": "day", "days": "day",
+         "w": "week", "wk": "week", "wks": "week", "week": "week", "weeks": "week",
+         "m": "month", "mo": "month", "mos": "month", "month": "month", "months": "month",
+         "y": "year", "yr": "year", "yrs": "year", "year": "year", "years": "year"}
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
+          "september", "october", "november", "december"]
+WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+LAST = ("last", "prev", "previous")
+
+SQL = """
+with cred as materialized (
+  select id, integration_id provider, time_created t,
+         iif(json_extract(value, '$.type') = 'key' and length(json_extract(value, '$.key')) > 1, 1, 0) billed
+  from credential
+), msg as (
+  select time_created t, json_extract(data, '$.model.providerID') provider,
+         json_extract(data, '$.cost') cost, json_extract(data, '$.credentialID') credential
+  from session_message where type = 'assistant'
+  union all
+  select time_created, json_extract(data, '$.providerID'), json_extract(data, '$.cost'), null
+  from message m where json_extract(data, '$.role') = 'assistant'
+    and not exists (select 1 from session_message s where s.id = m.id)
+)
+select date(t / 1000, 'unixepoch', 'localtime'), provider, sum(cost), coalesce(
+         (select billed from cred c where c.id = msg.credential),
+         (select billed from cred c where c.provider = msg.provider and c.t <= msg.t order by c.t desc limit 1),
+         (select billed from cred c where c.provider = msg.provider order by c.t limit 1), 0)
+from msg group by 1, 2, 4
+"""
+
+
+def money(v):
+    return f"${v:,.2f}"
+
+
+def money_short(v):
+    return f"${v / 1000:.1f}k" if v >= 1000 else f"${v:.0f}"
+
+
+def claude_code():
+    bunx = shutil.which("bunx") or str(HOME / ".bun/bin/bunx")
+    out = subprocess.run([bunx, "ccusage", "claude", "daily", "--json"], capture_output=True,
+                         text=True, timeout=60, stdin=subprocess.DEVNULL).stdout
+    return [(d["date"], "claude code", d["totalCost"], False) for d in json.loads(out)["daily"]]
+
+
+def opencode():
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=5)
+    try:
+        return [(d, NAMES.get(p, p), cost or 0, bool(paid)) for d, p, cost, paid in con.execute(SQL)
+                if p != "claude-agent"]
+    finally:
+        con.close()
+
+
+def credits_usage(key, start, end):
+    body = {"metrics": ["credits_usage"], "granularity": "day", "limit": 1000,
+            "time_range": {"start": f"{start}T00:00:00Z", "end": f"{end}T00:00:00Z"}}
+    out = subprocess.run(["curl", "-sS", "--fail-with-body", "--max-time", "20", "-H", "@-",
+                          "-H", "Content-Type: application/json", "--data", json.dumps(body),
+                          ANALYTICS], input=f"Authorization: Bearer {key}\n",
+                         capture_output=True, text=True, check=True).stdout
+    return {str(next(v for k, v in r.items() if k.endswith("__day")))[:10]:
+            float(r.get("credits_usage") or 0) for r in json.loads(out)["data"]["data"]}
+
+
+def openrouter():
+    key = os.environ.get("OPENROUTER_MANAGEMENT_KEY") or subprocess.run(
+        ["security", "find-generic-password", "-s", KEYCHAIN, "-w"], capture_output=True,
+        text=True, stdin=subprocess.DEVNULL).stdout.strip()
+    if not key:
+        return None
+    end, cuts = date.today() + timedelta(days=1), [date(2023, 1, 1)]
+    while cuts[-1] < end:
+        cuts.append(min(cuts[-1] + timedelta(days=365), end))
+    with ThreadPoolExecutor() as pool:
+        chunks = pool.map(lambda w: credits_usage(key, *w), zip(cuts, cuts[1:]))
+        spent = {d: v for chunk in chunks for d, v in chunk.items()}
+    return [(d, "openrouter", v, True) for d, v in spent.items()]
+
+
+def shift(unit, d, n):
+    if unit == "day":
+        return d - timedelta(days=n)
+    if unit == "week":
+        return d - timedelta(days=d.weekday() + 7 * n)
+    if unit == "month":
+        y, m = divmod(d.year * 12 + d.month - 1 - n, 12)
+        return date(y, m + 1, 1)
+    return date(d.year - n, 1, 1)
+
+
+def periods_ago(unit, start, today):
+    if unit == "day":
+        return (today - start).days
+    if unit == "week":
+        return (shift("week", today, 0) - start).days // 7
+    if unit == "month":
+        return (today.year - start.year) * 12 + today.month - start.month
+    return today.year - start.year
+
+
+def title(unit, n):
+    if n == 0:
+        return "today" if unit == "day" else f"this {unit}"
+    if n == 1:
+        return "yesterday" if unit == "day" else f"last {unit}"
+    return f"{n} {unit}s ago" if n > 1 else f"{-n} {unit}s ahead"
+
+
+def named(word, names):
+    return next((i for i, n in enumerate(names) if len(word) >= 3 and n.startswith(word)), None)
+
+
+def recent(month, day, today, last=False):
+    year = today.year if (month, day) <= (today.month, today.day) else today.year - 1
+    return date(year - (last and month == today.month), month, day)
+
+
+def parse(text, today):
+    s = re.sub(r"\s*ago$", "", " ".join(text.lower().split()))
+    if s in ("", "now"):
+        return "week", today
+    if s in ("a", "all", "all time", "ever", "total"):
+        return "all", today
+    if s in ("t", "today"):
+        return "day", today
+    if s in ("yesterday", "yday", "yest"):
+        return "day", today - timedelta(days=1)
+    if m := re.fullmatch(r"(\d{4})-(\d{1,2})(?:-(\d{1,2}))?", s):
+        y, mo, d = int(m[1]), int(m[2]), int(m[3] or 1)
+        return ("day" if m[3] else "month"), date(y, mo, d)
+    if re.fullmatch(r"\d{4}", s):
+        return "year", date(int(s), 1, 1)
+    if m := re.fullmatch(r"(?:(this|last|prev|previous)\s+)?(\d+)?\s*([a-z]+)", s):
+        qual, n, word = m.groups()
+        if word in UNITS and not (qual and n):
+            return UNITS[word], shift(UNITS[word], today, int(n) if n else qual in LAST)
+        if n is None and (i := named(word, WEEKDAYS)) is not None:
+            back = (today.weekday() - i) % 7
+            return "day", today - timedelta(days=back or 7 * (qual in LAST))
+        if n is None and (i := named(word, MONTHS)) is not None:
+            if qual == "this":
+                return "month", date(today.year, i + 1, 1)
+            return "month", recent(i + 1, 1, today.replace(day=1), qual in LAST)
+    if m := re.fullmatch(r"([a-z]+)\s+(\d+)", s):
+        i, n = named(m[1], MONTHS), int(m[2])
+        if i is not None:
+            return ("month", date(n, i + 1, 1)) if n >= 1000 else ("day", recent(i + 1, n, today))
+    return None
+
+
+def days(start, end):
+    return [start + timedelta(days=i) for i in range((end - start).days)]
+
+
+def month_starts(a, b):
+    d, out = a.replace(day=1), []
+    while d < b:
+        out.append(d)
+        d = shift("month", d, -1)
+    return out
+
+
+def buckets(unit, start, end):
+    if unit == "day":
+        return [(d.isoformat(), str(d.day)) for d in days(start - timedelta(days=13), end)], 3, 2
+    if unit == "week":
+        return [(d.isoformat(), f"{d:%a}") for d in days(start, end)], 5, 3
+    if unit == "month":
+        return [(d.isoformat(), str(d.day) if d.day == 1 or d.day % 5 == 0 else "")
+                for d in days(start, end)], 2, 1
+    if unit == "year":
+        return [(m.isoformat()[:7], f"{m:%b}") for m in month_starts(start, end)], 4, 3
+    return [(m.isoformat()[:7], f"{m:%b}"[0]) for m in month_starts(start, end)], 3, 2
+
+
+def chart(cols, values, cw, bw, focus, now, unit, height=5):
+    top = max((values.get(key, 0) for key, _ in cols), default=0)
+    out = []
+    for row in range(height, 0, -1):
+        label = money_short(top) if row == height else ""
+        cells = []
+        for key, _ in cols:
+            v = values.get(key, 0)
+            level = max(1, round(v / top * height * 8)) if v > 0 else 0
+            fill = min(8, max(0, level - (row - 1) * 8))
+            bar = ("█" if fill == 8 else " ▁▂▃▄▅▆▇"[fill]) * bw
+            cells.append(paint(bar, ORANGE if key == focus else TX2) + " " * (cw - bw))
+        out.append(paint(f"{label:>6} ", TX3) + paint("┤" if label else "│", RULE)
+                   + " " + "".join(cells))
+    out.append(" " * 7 + paint("└" + "─" * (1 + cw * len(cols)), RULE))
+    out.append(" " * 9 + "".join(
+        paint(lbl.ljust(cw), ORANGE if key == focus else TX3 if key > now else TX2, key == focus)
+        for key, lbl in cols))
+    if unit == "all":
+        out.append(" " * 9 + "".join(
+            paint(f"'{key[2:4]}".ljust(cw), TX3) if i == 0 or key.endswith("-01") else " " * cw
+            for i, (key, _) in enumerate(cols)))
+    return ["  " + line for line in out]
+
+
+def main():
+    today = date.today()
+    try:
+        unit, start = parse(" ".join(sys.argv[1:]), today) or (None, None)
+    except ValueError:
+        unit = None
+    if unit is None:
+        sys.exit(USAGE)
+
+    found, errors = {}, []
+
+    def load(name, fn):
+        try:
+            found[name] = fn()
+        except Exception:
+            errors.append(name)
+
+    workers = [threading.Thread(target=load, args=a)
+               for a in (("claude code", claude_code), ("openrouter", openrouter))]
+    for w in workers:
+        w.start()
+    load("opencode", opencode)
+    for w in workers:
+        w.join()
+
+    rows = found.get("claude code", []) + found.get("opencode", [])
+    if api := found.get("openrouter"):
+        cutoff = min(r[0] for r in api)
+        rows = [r for r in rows if r[1] != "openrouter" or r[0] < cutoff] + api
+    rows = [r for r in rows if r[2] > 0]
+    first = min((date.fromisoformat(r[0]) for r in rows), default=today)
+    if unit == "all":
+        start, end, prev, heading = first, today + timedelta(days=1), None, "all time"
+    else:
+        start = shift(unit, start, 0)
+        end, prev = shift(unit, start, -1), shift(unit, start, 1)
+        ago = periods_ago(unit, start, today)
+        heading = title(unit, ago)
+
+    cols, cw, bw = buckets(unit, start, end)
+    keylen = 10 if unit in ("day", "week", "month") else 7
+    now = today.isoformat()[:keylen]
+    focus = start.isoformat() if unit == "day" else now
+    s, e, p = start.isoformat(), end.isoformat(), prev.isoformat() if prev else None
+
+    per_src, per_bucket, prev_total = {}, {}, 0.0
+    for d, src, cost, paid in rows:
+        per_bucket[d[:keylen]] = per_bucket.get(d[:keylen], 0) + cost
+        if s <= d < e:
+            per_src[src, paid] = per_src.get((src, paid), 0) + cost
+        elif p and p <= d < s:
+            prev_total += cost
+    per_src = {k: v for k, v in per_src.items() if v >= 0.005}
+    total = sum(per_src.values())
+
+    paid = sum(v for (_, api), v in per_src.items() if api)
+    elapsed = (min(today + timedelta(days=1), end) - start).days
+    stats = [("billed", money(paid)), ("on plans", money(total - paid)),
+             (title(unit, ago + 1), money(prev_total)) if prev
+             else ("per day", money(total / max(1, elapsed)))]
+
+    yr = " %Y" if start.year != today.year else ""
+    span = {"day": f"{start:%a %b %-d{yr}}",
+            "week": f"{start:%b %-d} – {end - timedelta(days=1):%b %-d{yr}}",
+            "month": f"{start:%B %Y}", "year": f"{start:%Y}",
+            "all": f"{first:%b %Y} – {today:%b %Y}"}[unit]
+    width = max(56, 9 + cw * len(cols))
+    whole, cents = f"{total:,.2f}".split(".")
+    lines, bigw = big(whole, "$ ", f" .{cents}", ORANGE, ORANGE2)
+    out = header("ai spend", heading, span, width) + panel(lines, width, stats, bigw) + [""]
+
+    bar_w = width - 36
+    spare, colors = iter(SPARE), {}
+    for (src, api), v in sorted(per_src.items(), key=lambda kv: -kv[1]):
+        color = colors[src] = colors.get(src) or ACCENT.get(src) or next(spare, TX2)
+        share = f"{v / total:.0%}".rjust(4)
+        tag = "api" if api else "plan"
+        out.append(f"  {paint('●', color)} {paint(src.ljust(12), TX)} {hbar(v / total, bar_w, color)}"
+                   f"{paint(money(v).rjust(10), TX, True)} {paint(share, TX3)}"
+                   f"  {paint(tag, TX2 if api else TX3)}")
+    if not per_src:
+        out.append("  " + paint("nothing spent", TX3))
+    out.append("")
+
+    out += chart(cols, per_bucket, cw, bw, focus, now, unit)
+    if errors:
+        out += [""] + [f"  {paint('!', YELLOW, True)} {paint(n + ' unavailable', TX3)}"
+                       for n in errors]
+    print("\n".join(out + [""]))
+
+
+if __name__ == "__main__":
+    main()
