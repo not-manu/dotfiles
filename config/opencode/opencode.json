@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6.3-astra#xhigh",
+  "model": "claude-agent/opus#high",
   "agents": {
     "neo": {
       "description": "Neo — same base system prompt and permissions as Build, plus neo-prompt.md",
@@ -15,6 +15,13 @@
     { "action": "external_directory", "resource": "*", "effect": "allow" }
   ],
   "providers": {
+    "claude-agent": {
+      "models": {
+        "opus": {
+          "settings": { "effort": "high" }
+        }
+      }
+    },
     "openai": {
       "models": {
         "gpt-6.3-astra": {
