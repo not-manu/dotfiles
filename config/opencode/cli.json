@@ -7,7 +7,10 @@
     "wrap": "word"
   },
   "keybinds": {
-    "session.verbosity.cycle": "<leader>v"
+    "session.verbosity.cycle": "<leader>v",
+    "session.interrupt": "none",
+    "opencode-vim.interrupt": "<leader>i",
+    "prompt.images.view": "none"
   },
   "session": {
     "sidebar": "hide",
