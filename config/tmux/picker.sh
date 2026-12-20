@@ -5,9 +5,15 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
+slots=()
+for n in 1 2 3 4 5 6 7 8 9; do
+  slots+=(--bind "$n:transform:[[ -z {q} ]] && echo 'become(echo $n)' || echo 'put($n)'")
+  slots+=(--bind "alt-$n:execute-silent($DIR/pins.sh set $n {2})+reload($DIR/sessions.sh)")
+done
+
 result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --prompt=$' \xef\x80\x82  ' \
-  --ghost='sessions (: for commands)' \
+  --ghost='1-9 jump · alt+1-9 pin · alt+0 unpin · : cmds' \
   --pointer=' ' \
   --layout=reverse \
   --ansi \
@@ -22,6 +28,8 @@ result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --input-border=block \
   --gutter=' ' \
   --highlight-line \
+  "${slots[@]}" \
+  --bind "alt-0:execute-silent($DIR/pins.sh unset {2})+reload($DIR/sessions.sh)" \
   --bind "load:reload-sync($DIR/sessions.sh --refresh)+unbind(load)" \
   --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
   --color=fg:#878580,bg:#100F0F,hl:#DA702C \
@@ -31,6 +39,14 @@ result=$("$DIR/sessions.sh" | ESCDELAY=0 fzf \
   --color=prompt:#D14D41:regular,info:#575653,scrollbar:#575653
 ) || exit 0
 
+open() {
+  if ! tmux has-session -t "=$1" 2>/dev/null; then
+    path=$("$DIR/pins.sh" path "$1") || return 0
+    tmux new-session -d -s "$1" -c "$path"
+  fi
+  tmux switch-client -t "=$1"
+}
+
 case "$result" in
   :new)          tmux command-prompt -p "new session:" "new-session -d -s '%%' ; switch-client -t '%%'" ;;
   :rename)       tmux command-prompt -I "#S" -p "rename to:" "rename-session '%%'" ;;
@@ -39,5 +55,6 @@ case "$result" in
   :reload)       tmux source-file "$HOME/.config/tmux/tmux.conf" \; display "Config reloaded" ;;
   :new-window)   tmux new-window -c "#{pane_current_path}" ;;
   :close-window) tmux confirm-before -p "kill window '#W'? (y/n)" kill-window ;;
-  *)             tmux switch-client -t "=$result" ;;
+  [1-9])         if name=$("$DIR/pins.sh" name "$result"); then open "$name"; else tmux display "slot $result is empty"; fi ;;
+  *)             open "$result" ;;
 esac
