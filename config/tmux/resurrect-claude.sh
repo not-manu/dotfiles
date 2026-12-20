@@ -33,16 +33,8 @@ session_for_pane() {
 
 save() {
   : > "$SIDECAR"
-  local napped=" " pane command target cwd cmd session
-  if command -v nap >/dev/null; then
-    while IFS=$'\t' read -r pane command; do
-      IFS=$'\t' read -r target cwd < <(tmux display -p -t "$pane" '#{session_name}:#{window_index}.#{pane_index}	#{pane_current_path}') || continue
-      printf '%s\t%s\t%s\n' "$target" "$cwd" "$command" >> "$SIDECAR"
-      napped+="$pane "
-    done < <(nap _relaunch)
-  fi
+  local pane command target cwd cmd session
   while IFS=$'\t' read -r pane target cmd cwd; do
-    [[ "$napped" == *" $pane "* ]] && continue
     if is_claude_cmd "$cmd"; then
       if session=$(session_for_pane "$pane"); then
         command="claude --resume $session"
