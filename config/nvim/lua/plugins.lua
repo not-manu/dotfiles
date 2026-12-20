@@ -113,11 +113,15 @@ clue.setup {
 vim.treesitter.language.register("markdown", "mdx")
 
 local tried = {}
+local mid_line_keys = { ":", "<:>", "0#", "/", "<>>", "<<>", "{", "}", ";", ")" }
+local keep_keys = { python = "<:>", c = "0#" }
 
 local function highlight(buf, lang)
   vim.treesitter.start(buf, lang)
   if vim.treesitter.query.get(lang, "indents") then
     vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    local drop = vim.tbl_filter(function(k) return k ~= keep_keys[lang] end, mid_line_keys)
+    vim.api.nvim_buf_call(buf, function() vim.opt_local.indentkeys:remove(drop) end)
   end
 end
 
