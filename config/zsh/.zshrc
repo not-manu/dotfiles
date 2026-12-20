@@ -181,8 +181,6 @@ alias 'lg'='lazygit'
 alias 'lgup'='go -C ~/Documents/Projects/not-manu/Forks/lazygit install'
 
 # neovim
-(( $+commands[nap] )) || nap() { command "$@" }
-nvim() { nap nvim "$@" }
 alias 'n'='nvim'
 
 alias 'h'='hx'
@@ -274,7 +272,7 @@ CLAUDE_MODEL="claude-opus-5-5[1m]"
 # claude code
 claude() {
   mkdir -p "$PWD/.tmp"
-  CLAUDE_CODE_TMPDIR="$PWD/.tmp" nap claude "$@"
+  CLAUDE_CODE_TMPDIR="$PWD/.tmp" command claude "$@"
 }
 alias 'cc'='IS_DEMO=1 CLAUDE_LAUNCHER=cc claude --chrome --model "$CLAUDE_MODEL" --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
 alias 'ccd'='claude-trust; IS_DEMO=1 CLAUDE_LAUNCHER=ccd claude --chrome --model "$CLAUDE_MODEL" --dangerously-skip-permissions --system-prompt-file "$CLAUDE_SYSTEM_PROMPT_FILE"'
