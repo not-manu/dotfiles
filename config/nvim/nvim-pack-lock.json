@@ -5,8 +5,9 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "fff": {
-      "rev": "00999514be020a3b5236131849c85206681cbf72",
-      "src": "https://github.com/dmtrKovalenko/fff"
+      "rev": "094036e87fb5ce40004c386cdc9206d1033e459e",
+      "src": "https://github.com/not-manu/fff",
+      "version": "'manu'"
     },
     "mini.clue": {
       "rev": "7e27c1661b3d562e780ab06c996a3934034f5859",
