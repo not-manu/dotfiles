@@ -14,7 +14,9 @@ vim.api.nvim_create_autocmd("PackChanged", {
       vim.cmd.packadd(name)
     end
     if name == "fff" then
-      require("fff.download").download_or_build_binary()
+      require("fff.download").build_binary(function(ok, err)
+        vim.schedule(function() vim.notify(ok and "fff: built" or err, ok and vim.log.levels.INFO or vim.log.levels.ERROR) end)
+      end)
     elseif name == "nvim-treesitter" then
       require("nvim-treesitter").install(parsers)
       if kind == "update" then
@@ -29,6 +31,7 @@ vim.g.fff = {
   prompt_vim_mode = true,
   keymaps = {
     cycle_grep_modes = "<Tab>",
+    toggle_ignored = "<S-Tab>",
     toggle_select = {},
     select_split = {},
     select_vsplit = {},
@@ -78,7 +81,7 @@ vim.pack.add({
   "https://github.com/nvim-mini/mini.clue",
   "https://github.com/nvim-mini/mini.diff",
   "https://github.com/nvim-tree/nvim-tree.lua",
-  "https://github.com/dmtrKovalenko/fff",
+  { src = "https://github.com/not-manu/fff", version = "manu" },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/stevearc/conform.nvim",
