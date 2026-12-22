@@ -125,6 +125,7 @@ ZLE_RPROMPT_INDENT=0  # remove padding from the right
 
 export PATH="$HOME/.opencode/bin:$PATH"
 alias 'ocd'='opencode --yolo'
+alias 'opencode-native'='OPENCODE_CLI_CONFIG_CONTENT='\''{"plugins":[{"package":"/Users/manu/Documents/Projects/not-manu/Forks/opencode-vim/native","options":{"modeIndicator":"compact"}}]}'\'' opencode-native'
 alias 'ocn'='opencode-native'
 
 # `oc` wraps opencode so `oc patch` runs the smile-logo rebuild script
