@@ -16,7 +16,8 @@
     "sidebar": "hide",
     "scrollbar": false,
     "thinking": "hide",
-    "verbosity": "low"
+    "verbosity": "low",
+    "footer_cost": true
   },
   "animations": true,
   "tabs": {
