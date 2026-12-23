@@ -59,7 +59,7 @@ local by_ext = {
   tex = "latex", sty = "latex", cls = "latex",
   glsl = "glsl", vert = "glsl", frag = "glsl",
   json = "data", jsonc = "data", toml = "data", yaml = "data", yml = "data",
-  md = "markdown", mdx = "markdown", txt = "text",
+  md = "markdown", mdx = "markdown", mdenc = "markdown", txt = "text",
   lock = "dim",
   sql = "sql",
   png = "image", jpg = "image", jpeg = "image", gif = "image", webp = "image", avif = "image",
@@ -127,7 +127,22 @@ end
 define()
 api.nvim_create_autocmd("ColorScheme", { callback = define })
 
-local skip = { ["+"] = true, ["-"] = true, ["│"] = true, ["┃"] = true, ["├"] = true, ["└"] = true }
+local function tree_name(line, node)
+  if not node or node.nodes then
+    return
+  end
+  local s = line:find(node.name, 1, true)
+  return s and s - 1, node.name
+end
+
+local function list_name(line)
+  if line:find "^%s" then
+    return
+  end
+  local s, name = line:gsub("%s+$", ""):match "()([^/]+)$"
+  return s and s - 1, name
+end
+
 local ns = api.nvim_create_namespace "file_ext"
 local tree_nodes
 
@@ -149,23 +164,23 @@ api.nvim_set_decoration_provider(ns, {
       return
     end
     local line = api.nvim_buf_get_lines(buf, row, row + 1, false)[1] or ""
-    for s, token in line:gmatch "()(%S+)" do
-      if not skip[token] then
-        local name = token:match "[^/]+$"
-        if name then
-          local start, hl = M.span(name)
-          if start then
-            local col = s - 1 + #token - #name + start
-            api.nvim_buf_set_extmark(buf, ns, row, col, {
-              end_col = s - 1 + #token,
-              hl_group = ignored and hl:gsub("^FileExt_", "FileExtDim_") or hl,
-              priority = 300,
-              ephemeral = true,
-            })
-          end
-        end
-        return
-      end
+    local col, name
+    if tree_nodes then
+      col, name = tree_name(line, node)
+    else
+      col, name = list_name(line)
+    end
+    if not col then
+      return
+    end
+    local start, hl = M.span(name)
+    if start then
+      api.nvim_buf_set_extmark(buf, ns, row, col + start, {
+        end_col = col + #name,
+        hl_group = ignored and hl:gsub("^FileExt_", "FileExtDim_") or hl,
+        priority = 300,
+        ephemeral = true,
+      })
     end
   end,
 })
