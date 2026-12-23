@@ -124,6 +124,7 @@ extensions:
   "lua": {filename: {foreground: "#6F6FE0", is_bold: false, is_underline: false}}
   "m4a": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
   "md": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
+  "mdenc": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
   "mdx": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
   "mjs": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
   "mkv": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
