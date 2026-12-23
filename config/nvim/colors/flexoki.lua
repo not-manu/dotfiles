@@ -216,7 +216,7 @@ local groups = {
   NvimTreeFolderIcon = { fg = p.blue },
   NvimTreeFolderName = { fg = p.blue },
   NvimTreeOpenedFolderName = { fg = p.blue },
-  NvimTreeEmptyFolderName = { fg = p.tx2 },
+  NvimTreeEmptyFolderName = { fg = p.tx4 },
   NvimTreeFolderArrowOpen = { fg = p.blue },
   NvimTreeFolderArrowClosed = { fg = p.tx3 },
   NvimTreeRootFolder = { fg = p.tx, bold = true },

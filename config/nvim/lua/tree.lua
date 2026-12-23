@@ -69,6 +69,15 @@ function M.api()
       end
       return markers(depth, idx, count, node, ...)
     end
+    local directory = require "nvim-tree.node.directory"
+    local highlighted_name = directory.highlighted_name
+    directory.highlighted_name = function(node)
+      local out = highlighted_name(node)
+      if #node.nodes == 0 and not node.has_children then
+        out.hl = { "NvimTreeEmptyFolderName" }
+      end
+      return out
+    end
   end
   return require "nvim-tree.api"
 end
