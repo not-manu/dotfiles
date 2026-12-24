@@ -24,7 +24,7 @@ local names = {
   ["\u{e65b}"] = { "CODEOWNERS" },
   ["\u{e650}"] = { "Dockerfile", "docker-compose.yml", "docker-compose.yaml", ".dockerignore" },
   ["\u{e60a}"] = { "LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING" },
-  ["\u{e69d}"] = { "tsconfig.json" },
+  ["\u{e69d}"] = { "tsconfig.json", "tsconfig.base.json", "tsconfig.build.json", "tsconfig.app.json", "tsconfig.node.json" },
   ["\u{e615}"] = { ".env", ".env.local", ".env.example", ".envrc" },
 }
 
@@ -150,10 +150,10 @@ local M = {
   folder_open = "\u{e5fe}",
 }
 
-local function prefixed(name)
-  for prefix, glyph in pairs(by_prefix) do
+local function prefixed(map, name)
+  for prefix, value in pairs(map) do
     if vim.startswith(name, prefix) then
-      return glyph
+      return value
     end
   end
 end
@@ -161,9 +161,9 @@ end
 function M.get(name)
   local lower = name:lower()
   local suffix = lower:match "%.([^.]+)$" or ""
-  local key = ext.by_name[name] or ext.by_ext[suffix]
+  local key = ext.by_name[name] or prefixed(ext.by_prefix, lower) or ext.by_ext[suffix]
   key = ext.colors[key] and key or "text"
-  return by_name[lower] or prefixed(lower) or by_ext[suffix] or default, "FileIcon_" .. key, ext.colors[key]
+  return by_name[lower] or prefixed(by_prefix, lower) or by_ext[suffix] or default, "FileIcon_" .. key, ext.colors[key]
 end
 
 function M.statusline(path, hl)
