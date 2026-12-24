@@ -16,6 +16,7 @@ end
 function M.api()
   if not ready then
     ready = true
+    local icons = require "icons"
     require("nvim-tree").setup {
       on_attach = on_attach,
       select_prompts = true,
@@ -34,8 +35,16 @@ function M.api()
         icons = {
           git_placement = "after",
           padding = " ",
-          show = { file = false, folder = false, folder_arrow = false, git = true },
+          show = { file = true, folder = true, folder_arrow = false, git = true },
           glyphs = {
+            folder = {
+              default = icons.folder,
+              open = icons.folder_open,
+              empty = icons.folder,
+              empty_open = icons.folder_open,
+              symlink = icons.folder,
+              symlink_open = icons.folder_open,
+            },
             git = {
               unstaged = "~",
               staged = "✓",
@@ -70,15 +79,34 @@ function M.api()
       end
       return markers(depth, idx, count, node, ...)
     end
-    local directory = require "nvim-tree.node.directory"
+    local directory, file = require "nvim-tree.node.directory", require "nvim-tree.node.file"
+    local function empty(node)
+      return node.nodes and #node.nodes == 0 and not node.has_children
+    end
     local highlighted_name = directory.highlighted_name
     directory.highlighted_name = function(node)
       local out = highlighted_name(node)
-      if #node.nodes == 0 and not node.has_children then
+      if empty(node) then
         out.hl = { "NvimTreeEmptyFolderName" }
       end
       return out
     end
+    for class, ignored in pairs {
+      [directory] = "NvimTreeGitFolderIgnoredHL",
+      [file] = "NvimTreeGitFileIgnoredHL",
+    } do
+      local highlighted_icon = class.highlighted_icon
+      class.highlighted_icon = function(node)
+        local out = highlighted_icon(node)
+        if node:is_git_ignored() then
+          out.hl = { ignored }
+        elseif empty(node) then
+          out.hl = { "NvimTreeEmptyFolderName" }
+        end
+        return out
+      end
+    end
+    require("nvim-tree.node.file-link").highlighted_icon = file.highlighted_icon
   end
   return require "nvim-tree.api"
 end

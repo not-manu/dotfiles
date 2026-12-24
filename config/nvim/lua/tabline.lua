@@ -1,5 +1,5 @@
 local api = vim.api
-local ext = require "ext"
+local icons = require "icons"
 
 local function listed()
   return vim.tbl_filter(function(buf)
@@ -34,9 +34,10 @@ end
 local function item(buf, name, current)
   local group = current and "TbBufOn" or "TbBuf"
   local hl = "%#" .. group .. "#"
+  local label = current and icons.statusline(name, group) or icons.get(vim.fs.basename(name)) .. " " .. name:gsub("%%", "%%%%")
   local tail = vim.bo[buf].modified and "%#TbMod#+" or " "
-  local width = vim.fn.strdisplaywidth(name) + 6
-  return table.concat { hl, " ", current and ext.statusline(name, group) or name:gsub("%%", "%%%%"), " ", tail, hl, "   " }, width
+  local width = vim.fn.strdisplaywidth(name) + 8
+  return table.concat { hl, " ", label, " ", tail, hl, "   " }, width
 end
 
 return function()
