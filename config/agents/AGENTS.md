@@ -73,6 +73,9 @@
 - Restart Tailscale with `tailscale up --accept-routes`. Plain `tailscale up` fails.
 - After testing network changes, put everything back and run `wifi` to confirm.
 
+## Browser
+- Use OpenCode's `browse` tools instead of Claude in Chrome.
+
 ## Tasks & Reminders (Google Tasks)
 - Reminders, to-dos, and deadlines go in Google Tasks — the checkbox items
   that show up on Google Calendar (circle when open, strikethrough when done).
