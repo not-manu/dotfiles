@@ -18,6 +18,7 @@ function M.api()
     ready = true
     require("nvim-tree").setup {
       on_attach = on_attach,
+      select_prompts = true,
       hijack_cursor = true,
       hijack_directories = { enable = false },
       sync_root_with_cwd = true,

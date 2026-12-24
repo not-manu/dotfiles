@@ -247,6 +247,10 @@ local groups = {
   FffScrollTrack = { fg = p.ui, bg = p.bg },
   FffScrollThumb = { fg = p.tx3, bg = p.bg },
 
+  PopupTitle = { fg = p.tx, bg = p.bg2, bold = true },
+  PopupHint = { fg = p.tx2, bg = p.bg2 },
+  PopupKey = { fg = p.orange },
+
   MiniClueBorder = { bg = p.bg1 },
   MiniClueTitle = { fg = p.bg1, bg = p.bg1 },
   MiniClueNextKey = { fg = p.cyan },
