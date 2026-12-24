@@ -26,6 +26,7 @@ local p = {
   green_bg = "#252D09",
   yellow_bg = "#3A2D04",
   blue_bg = "#12253B",
+  orange_bg = "#59290D",
 }
 
 local groups = {
@@ -45,6 +46,7 @@ local groups = {
   FoldColumn = { fg = p.tx3 },
   Folded = { fg = p.tx2, bg = p.bg2 },
   Visual = { bg = p.ui2 },
+  Yank = { bg = p.orange_bg },
   Search = { fg = p.bg, bg = p.yellow },
   IncSearch = { fg = p.bg, bg = p.orange },
   CurSearch = { link = "IncSearch" },

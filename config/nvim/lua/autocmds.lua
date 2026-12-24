@@ -142,7 +142,7 @@ au("BufWritePre", {
 au("TextYankPost", {
   group = group,
   callback = function()
-    vim.hl.on_yank { timeout = 150 }
+    require "yank"()
   end,
 })
 
