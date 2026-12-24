@@ -45,15 +45,11 @@ function M.restore()
   if #files == 0 then
     return false
   end
-  local empty = vim.api.nvim_get_current_buf()
   for _, file in ipairs(files) do
     vim.cmd.badd(vim.fn.fnameescape(file))
   end
   local current = vim.fn.filereadable(data.current or "") == 1 and data.current or files[1]
   vim.cmd.edit(vim.fn.fnameescape(current))
-  if vim.api.nvim_buf_get_name(empty) == "" and not vim.bo[empty].modified then
-    vim.api.nvim_buf_delete(empty, { force = true })
-  end
   return true
 end
 

@@ -125,6 +125,24 @@ au("InsertEnter", {
   end,
 })
 
+local function is_blank(buf)
+  local api = vim.api
+  return api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
+    and api.nvim_buf_get_name(buf) == "" and not vim.bo[buf].modified
+    and api.nvim_buf_line_count(buf) == 1 and api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
+end
+
+au("BufHidden", {
+  group = group,
+  callback = function(ev)
+    vim.schedule(function()
+      if is_blank(ev.buf) and #vim.fn.win_findbuf(ev.buf) == 0 then
+        vim.api.nvim_buf_delete(ev.buf, {})
+      end
+    end)
+  end,
+})
+
 au({ "BufAdd", "BufDelete", "BufWipeout" }, {
   group = group,
   callback = function()
