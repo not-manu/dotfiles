@@ -1,6 +1,6 @@
 local dir = debug.getinfo(1, "S").source:sub(2):match "(.*/)"
 package.path = dir .. "../nvim/lua/?.lua;" .. package.path
-local ext = require "ext"
+local icons = require "icons"
 
 local tx, tx2, tx3, ui2 = "#CECDC3", "#878580", "#575653", "#343331"
 local blue, cyan, green, yellow, red, orange = "#4385BE", "#3AA99F", "#879A39", "#D0A215", "#D14D41", "#DA702C"
@@ -9,13 +9,11 @@ local function fg(color)
   return ("{foreground: %q, is_bold: false, is_underline: false}"):format(color)
 end
 
-local function entries(map)
+local function entries(keys, prefix)
   local out = {}
-  for key, group in pairs(map) do
-    local color = ext.colors[group]
-    if color then
-      out[#out + 1] = ("  %q: {filename: %s}"):format(key, fg(color))
-    end
+  for _, key in ipairs(keys) do
+    local glyph, _, color = icons.get(prefix .. key)
+    out[#out + 1] = ("  %q: {icon: {glyph: %q, style: %s}}"):format(key, glyph, fg(color))
   end
   table.sort(out)
   return table.concat(out, "\n")
@@ -63,8 +61,8 @@ local theme = {
   "header: " .. fg(tx3),
   "octal: " .. fg(tx3),
   "broken_symlink: " .. fg(red),
-  "filenames:\n" .. entries(ext.by_name),
-  "extensions:\n" .. entries(ext.by_ext),
+  "filenames:\n" .. entries(icons.names, ""),
+  "extensions:\n" .. entries(icons.extensions, "file."),
 }
 
 local file = assert(io.open(dir .. "theme.yml", "w"))

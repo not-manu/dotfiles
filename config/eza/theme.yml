@@ -77,100 +77,256 @@ header: {foreground: "#575653", is_bold: false, is_underline: false}
 octal: {foreground: "#575653", is_bold: false, is_underline: false}
 broken_symlink: {foreground: "#D14D41", is_bold: false, is_underline: false}
 filenames:
-  "Dockerfile": {filename: {foreground: "#6172FF", is_bold: false, is_underline: false}}
-  "worker-configuration.d.ts": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
-  "wrangler.json": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
-  "wrangler.jsonc": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
-  "wrangler.toml": {filename: {foreground: "#FF5F08", is_bold: false, is_underline: false}}
+  ".bash_profile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".bashrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".dockerignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".editorconfig": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".env": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".env.example": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".env.local": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".envrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".eslintignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".eslintrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".git-blame-ignore-revs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".gitattributes": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".gitignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".gitkeep": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".gitlab-ci.yml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  ".gitmodules": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".npmignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".npmrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".prettierignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".prettierrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".profile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".vimrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".zprofile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".zshenv": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".zshrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "CMakeLists.txt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "CODEOWNERS": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "COPYING": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Dockerfile": {icon: {glyph: "", style: {foreground: "#6172FF", is_bold: false, is_underline: false}}}
+  "GNUmakefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Gemfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Jenkinsfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Justfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "LICENCE": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "LICENSE": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "LICENSE.md": {icon: {glyph: "", style: {foreground: "#A699D0", is_bold: false, is_underline: false}}}
+  "LICENSE.txt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Makefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "Rakefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "docker-compose.yaml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "docker-compose.yml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "favicon.ico": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "go.mod": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "go.sum": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "justfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "makefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "package-lock.json": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "package.json": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "tsconfig.json": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "worker-configuration.d.ts": {icon: {glyph: "", style: {foreground: "#FF5F08", is_bold: false, is_underline: false}}}
+  "wrangler.json": {icon: {glyph: "", style: {foreground: "#FF5F08", is_bold: false, is_underline: false}}}
+  "wrangler.jsonc": {icon: {glyph: "", style: {foreground: "#FF5F08", is_bold: false, is_underline: false}}}
+  "wrangler.toml": {icon: {glyph: "", style: {foreground: "#FF5F08", is_bold: false, is_underline: false}}}
+  "yarn.lock": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
 extensions:
-  "7z": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "ase": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "aseprite": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "astro": {filename: {foreground: "#F041FF", is_bold: false, is_underline: false}}
-  "avif": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "bash": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
-  "blend": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "bmp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "cc": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
-  "cjs": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
-  "cls": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
-  "cpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
-  "css": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
-  "csv": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "cts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
-  "dmg": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "docx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
-  "epub": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
-  "fig": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "flac": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "frag": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
-  "gif": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "glsl": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
-  "go": {filename: {foreground: "#00ACD7", is_bold: false, is_underline: false}}
-  "gz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "heic": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "hpp": {filename: {foreground: "#659AD2", is_bold: false, is_underline: false}}
-  "html": {filename: {foreground: "#CB6120", is_bold: false, is_underline: false}}
-  "ico": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "jpeg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "jpg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "js": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
-  "json": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "jsonc": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "jsx": {filename: {foreground: "#58C4DC", is_bold: false, is_underline: false}}
-  "kt": {filename: {foreground: "#7F52FF", is_bold: false, is_underline: false}}
-  "kts": {filename: {foreground: "#7F52FF", is_bold: false, is_underline: false}}
-  "lock": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "lua": {filename: {foreground: "#6F6FE0", is_bold: false, is_underline: false}}
-  "m4a": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "md": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
-  "mdenc": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
-  "mdx": {filename: {foreground: "#A699D0", is_bold: false, is_underline: false}}
-  "mjs": {filename: {foreground: "#EC8B49", is_bold: false, is_underline: false}}
-  "mkv": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "mov": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "mp3": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "mp4": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "mts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
-  "nix": {filename: {foreground: "#7EBAE4", is_bold: false, is_underline: false}}
-  "ogg": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "otf": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
-  "pdf": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
-  "png": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "pptx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
-  "psd": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "py": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
-  "pyi": {filename: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}
-  "rb": {filename: {foreground: "#A02F6F", is_bold: false, is_underline: false}}
-  "rs": {filename: {foreground: "#BC5215", is_bold: false, is_underline: false}}
-  "scss": {filename: {foreground: "#9966CC", is_bold: false, is_underline: false}}
-  "sh": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
-  "sql": {filename: {foreground: "#3AA99F", is_bold: false, is_underline: false}}
-  "sty": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
-  "svelte": {filename: {foreground: "#B74583", is_bold: false, is_underline: false}}
-  "svg": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "swift": {filename: {foreground: "#E47DA8", is_bold: false, is_underline: false}}
-  "tar": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "tex": {filename: {foreground: "#008080", is_bold: false, is_underline: false}}
-  "tgz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "tiff": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "toml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "ts": {filename: {foreground: "#3178C6", is_bold: false, is_underline: false}}
-  "tsv": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "tsx": {filename: {foreground: "#58C4DC", is_bold: false, is_underline: false}}
-  "ttf": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
-  "txt": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
-  "vert": {filename: {foreground: "#5586A4", is_bold: false, is_underline: false}}
-  "vue": {filename: {foreground: "#24837B", is_bold: false, is_underline: false}}
-  "wav": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "webm": {filename: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}
-  "webp": {filename: {foreground: "#DA702C", is_bold: false, is_underline: false}}
-  "woff": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
-  "woff2": {filename: {foreground: "#878580", is_bold: false, is_underline: false}}
-  "xlsx": {filename: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}
-  "xz": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "yaml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "yml": {filename: {foreground: "#CE5D97", is_bold: false, is_underline: false}}
-  "zig": {filename: {foreground: "#F9AE77", is_bold: false, is_underline: false}}
-  "zip": {filename: {foreground: "#575653", is_bold: false, is_underline: false}}
-  "zsh": {filename: {foreground: "#2F968D", is_bold: false, is_underline: false}}
+  "7z": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "aac": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ai": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ase": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "aseprite": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "asm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "astro": {icon: {glyph: "", style: {foreground: "#F041FF", is_bold: false, is_underline: false}}}
+  "avi": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "avif": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "bash": {icon: {glyph: "", style: {foreground: "#2F968D", is_bold: false, is_underline: false}}}
+  "bat": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "bib": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "blend": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "bmp": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "bz2": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "c": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cc": {icon: {glyph: "", style: {foreground: "#659AD2", is_bold: false, is_underline: false}}}
+  "cer": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cfg": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cjs": {icon: {glyph: "", style: {foreground: "#EC8B49", is_bold: false, is_underline: false}}}
+  "clj": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cljc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cljs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cls": {icon: {glyph: "", style: {foreground: "#008080", is_bold: false, is_underline: false}}}
+  "cmd": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "conf": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cpp": {icon: {glyph: "", style: {foreground: "#659AD2", is_bold: false, is_underline: false}}}
+  "cr": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "crt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "cs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "css": {icon: {glyph: "", style: {foreground: "#9966CC", is_bold: false, is_underline: false}}}
+  "csv": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "cts": {icon: {glyph: "", style: {foreground: "#3178C6", is_bold: false, is_underline: false}}}
+  "cxx": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "d": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "dart": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "db": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "diff": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "dmg": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "doc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "docx": {icon: {glyph: "", style: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}}
+  "edn": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "el": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "elm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "env": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "epub": {icon: {glyph: "", style: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}}
+  "erb": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "erl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ex": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "exs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "fig": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "fish": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "flac": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "frag": {icon: {glyph: "", style: {foreground: "#5586A4", is_bold: false, is_underline: false}}}
+  "fs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "fsx": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "gemspec": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "gif": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "glsl": {icon: {glyph: "", style: {foreground: "#5586A4", is_bold: false, is_underline: false}}}
+  "go": {icon: {glyph: "", style: {foreground: "#00ACD7", is_bold: false, is_underline: false}}}
+  "gql": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "gradle": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "graphql": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "groovy": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "gz": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "h": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "hcl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "heex": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "heic": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "hh": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "hlsl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "hpp": {icon: {glyph: "", style: {foreground: "#659AD2", is_bold: false, is_underline: false}}}
+  "hrl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "hs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "htm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "html": {icon: {glyph: "", style: {foreground: "#CB6120", is_bold: false, is_underline: false}}}
+  "ico": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "ini": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ipynb": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "jar": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "java": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "jl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "jpeg": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "jpg": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "js": {icon: {glyph: "", style: {foreground: "#EC8B49", is_bold: false, is_underline: false}}}
+  "json": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "json5": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "jsonc": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "jsx": {icon: {glyph: "", style: {foreground: "#58C4DC", is_bold: false, is_underline: false}}}
+  "key": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ksh": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "kt": {icon: {glyph: "", style: {foreground: "#7F52FF", is_bold: false, is_underline: false}}}
+  "kts": {icon: {glyph: "", style: {foreground: "#7F52FF", is_bold: false, is_underline: false}}}
+  "less": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "lisp": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "lock": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "log": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "lua": {icon: {glyph: "", style: {foreground: "#6F6FE0", is_bold: false, is_underline: false}}}
+  "m": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "m4a": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "markdown": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "md": {icon: {glyph: "", style: {foreground: "#A699D0", is_bold: false, is_underline: false}}}
+  "mdenc": {icon: {glyph: "", style: {foreground: "#A699D0", is_bold: false, is_underline: false}}}
+  "mdx": {icon: {glyph: "", style: {foreground: "#A699D0", is_bold: false, is_underline: false}}}
+  "metal": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "mjs": {icon: {glyph: "", style: {foreground: "#EC8B49", is_bold: false, is_underline: false}}}
+  "mkv": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "ml": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "mli": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "mm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "mov": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "mp3": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "mp4": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "mts": {icon: {glyph: "", style: {foreground: "#3178C6", is_bold: false, is_underline: false}}}
+  "nim": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "nix": {icon: {glyph: "", style: {foreground: "#7EBAE4", is_bold: false, is_underline: false}}}
+  "ogg": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "org": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "otf": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "patch": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "pdf": {icon: {glyph: "", style: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}}
+  "pem": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "php": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "pl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "plist": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "pm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "png": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "ppt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "pptx": {icon: {glyph: "", style: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}}
+  "prisma": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "properties": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "ps1": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "psd": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "psm1": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "pub": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "py": {icon: {glyph: "", style: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}}
+  "pyi": {icon: {glyph: "", style: {foreground: "#5A9FD4", is_bold: false, is_underline: false}}}
+  "r": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "rake": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "rar": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "rb": {icon: {glyph: "", style: {foreground: "#A02F6F", is_bold: false, is_underline: false}}}
+  "rkt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "rmd": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "rs": {icon: {glyph: "", style: {foreground: "#BC5215", is_bold: false, is_underline: false}}}
+  "rst": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "s": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "sass": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "sbt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "sc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "scala": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "scm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "scss": {icon: {glyph: "", style: {foreground: "#9966CC", is_bold: false, is_underline: false}}}
+  "sh": {icon: {glyph: "", style: {foreground: "#2F968D", is_bold: false, is_underline: false}}}
+  "sql": {icon: {glyph: "", style: {foreground: "#3AA99F", is_bold: false, is_underline: false}}}
+  "sqlite": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "sqlite3": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "sty": {icon: {glyph: "", style: {foreground: "#008080", is_bold: false, is_underline: false}}}
+  "styl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "svelte": {icon: {glyph: "", style: {foreground: "#B74583", is_bold: false, is_underline: false}}}
+  "svg": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "swift": {icon: {glyph: "", style: {foreground: "#E47DA8", is_bold: false, is_underline: false}}}
+  "tar": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "tex": {icon: {glyph: "", style: {foreground: "#008080", is_bold: false, is_underline: false}}}
+  "text": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "tf": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "tfvars": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "tgz": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "tiff": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "toml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "ts": {icon: {glyph: "", style: {foreground: "#3178C6", is_bold: false, is_underline: false}}}
+  "tsv": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "tsx": {icon: {glyph: "", style: {foreground: "#58C4DC", is_bold: false, is_underline: false}}}
+  "ttf": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "txt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "v": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "vert": {icon: {glyph: "", style: {foreground: "#5586A4", is_bold: false, is_underline: false}}}
+  "vim": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "vue": {icon: {glyph: "", style: {foreground: "#24837B", is_bold: false, is_underline: false}}}
+  "wasm": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "wat": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "wav": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "webm": {icon: {glyph: "", style: {foreground: "#5ABDAC", is_bold: false, is_underline: false}}}
+  "webp": {icon: {glyph: "", style: {foreground: "#DA702C", is_bold: false, is_underline: false}}}
+  "wgsl": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "woff": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "woff2": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "xls": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "xlsx": {icon: {glyph: "", style: {foreground: "#8B7EC8", is_bold: false, is_underline: false}}}
+  "xml": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "xsd": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "xz": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "yaml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "yml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
+  "zig": {icon: {glyph: "", style: {foreground: "#F9AE77", is_bold: false, is_underline: false}}}
+  "zip": {icon: {glyph: "", style: {foreground: "#575653", is_bold: false, is_underline: false}}}
+  "zon": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "zsh": {icon: {glyph: "", style: {foreground: "#2F968D", is_bold: false, is_underline: false}}}
+  "zst": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
