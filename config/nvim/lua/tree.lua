@@ -83,9 +83,17 @@ function M.api()
   return require "nvim-tree.api"
 end
 
+local function center()
+  local win = M.api().tree.winid()
+  if win then
+    vim.api.nvim_win_call(win, function() vim.cmd "normal! zz" end)
+  end
+end
+
 function M.start(focus)
   if vim.o.columns >= 100 then
     M.api().tree.toggle { focus = focus }
+    center()
   end
 end
 
@@ -113,10 +121,12 @@ end
 
 function M.toggle()
   M.api().tree.toggle()
+  center()
 end
 
 function M.focus()
   M.api().tree.focus()
+  center()
 end
 
 return M
