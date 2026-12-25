@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+target="$HOME/Documents/Projects/not-manu/resume/apps/tui/target"
+bin="$target/release/apps"
+[[ "$target/debug/apps" -nt "$bin" ]] && bin="$target/debug/apps"
+exec "$bin" "$@"
