@@ -77,6 +77,7 @@ header: {foreground: "#575653", is_bold: false, is_underline: false}
 octal: {foreground: "#575653", is_bold: false, is_underline: false}
 broken_symlink: {foreground: "#D14D41", is_bold: false, is_underline: false}
 filenames:
+  ".DS_Store": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   ".bash_profile": {icon: {glyph: "", style: {foreground: "#4EAA25", is_bold: false, is_underline: false}}}
   ".bashrc": {icon: {glyph: "", style: {foreground: "#4EAA25", is_bold: false, is_underline: false}}}
   ".dockerignore": {icon: {glyph: "", style: {foreground: "#6172FF", is_bold: false, is_underline: false}}}
@@ -87,12 +88,12 @@ filenames:
   ".envrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   ".eslintignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   ".eslintrc": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  ".git-blame-ignore-revs": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  ".gitattributes": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  ".gitignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  ".gitkeep": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".git-blame-ignore-revs": {icon: {glyph: "", style: {foreground: "#F03C2E", is_bold: false, is_underline: false}}}
+  ".gitattributes": {icon: {glyph: "", style: {foreground: "#F03C2E", is_bold: false, is_underline: false}}}
+  ".gitignore": {icon: {glyph: "", style: {foreground: "#F03C2E", is_bold: false, is_underline: false}}}
+  ".gitkeep": {icon: {glyph: "", style: {foreground: "#F03C2E", is_bold: false, is_underline: false}}}
   ".gitlab-ci.yml": {icon: {glyph: "", style: {foreground: "#CE5D97", is_bold: false, is_underline: false}}}
-  ".gitmodules": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  ".gitmodules": {icon: {glyph: "", style: {foreground: "#F03C2E", is_bold: false, is_underline: false}}}
   ".npmignore": {icon: {glyph: "", style: {foreground: "#CB3837", is_bold: false, is_underline: false}}}
   ".npmrc": {icon: {glyph: "", style: {foreground: "#CB3837", is_bold: false, is_underline: false}}}
   ".prettierignore": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
@@ -104,16 +105,16 @@ filenames:
   ".zshrc": {icon: {glyph: "", style: {foreground: "#4EAA25", is_bold: false, is_underline: false}}}
   "CMakeLists.txt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   "CODEOWNERS": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  "COPYING": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "COPYING": {icon: {glyph: "", style: {foreground: "#D0A215", is_bold: false, is_underline: false}}}
   "Dockerfile": {icon: {glyph: "", style: {foreground: "#6172FF", is_bold: false, is_underline: false}}}
   "GNUmakefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   "Gemfile": {icon: {glyph: "", style: {foreground: "#CC342D", is_bold: false, is_underline: false}}}
   "Jenkinsfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   "Justfile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  "LICENCE": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  "LICENSE": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
-  "LICENSE.md": {icon: {glyph: "", style: {foreground: "#A699D0", is_bold: false, is_underline: false}}}
-  "LICENSE.txt": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
+  "LICENCE": {icon: {glyph: "", style: {foreground: "#D0A215", is_bold: false, is_underline: false}}}
+  "LICENSE": {icon: {glyph: "", style: {foreground: "#D0A215", is_bold: false, is_underline: false}}}
+  "LICENSE.md": {icon: {glyph: "", style: {foreground: "#D0A215", is_bold: false, is_underline: false}}}
+  "LICENSE.txt": {icon: {glyph: "", style: {foreground: "#D0A215", is_bold: false, is_underline: false}}}
   "Makefile": {icon: {glyph: "", style: {foreground: "#878580", is_bold: false, is_underline: false}}}
   "Rakefile": {icon: {glyph: "", style: {foreground: "#CC342D", is_bold: false, is_underline: false}}}
   "docker-compose.yaml": {icon: {glyph: "", style: {foreground: "#6172FF", is_bold: false, is_underline: false}}}

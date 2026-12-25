@@ -15,7 +15,7 @@ The same tables drive the tabline, statusline, nvim-tree, the fff picker list, a
 ### Choosing a color
 
 1. Use the language or tool's current official brand color, looked up from the brand's own site or logo, not from memory. Examples: Rust, TypeScript blue, React cyan, Cloudflare orange for `wrangler.*` and `worker-configuration.d.ts`.
-2. With no clear brand, pick from Flexoki (`colors/flexoki.lua`): `json` yellow, other data formats (`yaml`, `toml`, `csv`) magenta, `sql` cyan, `md` purple, images orange, documents purple, media cyan.
+2. With no clear brand, pick from Flexoki (`colors/flexoki.lua`): `json` and licenses yellow, other data formats (`yaml`, `toml`, `csv`) magenta, `sql` cyan, `md` purple, images orange, documents purple, media cyan.
 3. Group by kind rather than inventing a color per extension. Plain text and dotfiles are `#878580` (Flexoki tx2), which stays readable on dark backgrounds.
 
 ## Style rules

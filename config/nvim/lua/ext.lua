@@ -4,6 +4,8 @@ local colors = {
   react = "#58C4DC",
   typescript = "#3178C6",
   npm = "#CB3837",
+  git = "#F03C2E",
+  license = "#D0A215",
   javascript = "#F7DF1E",
   python = "#5A9FD4",
   go = "#00ACD7",
@@ -85,12 +87,16 @@ local by_name = {
   [".zshrc"] = "bash", [".zshenv"] = "bash", [".zprofile"] = "bash",
   [".bashrc"] = "bash", [".bash_profile"] = "bash", [".profile"] = "bash",
   [".dockerignore"] = "docker",
+  [".gitignore"] = "git", [".gitattributes"] = "git", [".gitmodules"] = "git", [".gitkeep"] = "git", [".git-blame-ignore-revs"] = "git",
+  ["COPYING"] = "license",
 }
 
 local by_prefix = {
   ["dockerfile"] = "docker",
   ["docker-compose."] = "docker",
   ["tsconfig."] = "typescript",
+  ["license"] = "license",
+  ["licence"] = "license",
 }
 
 return { colors = colors, by_ext = by_ext, by_name = by_name, by_prefix = by_prefix }

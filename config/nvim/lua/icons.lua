@@ -15,6 +15,7 @@ local names = {
   ["\u{e623}"] = { "favicon.ico" },
   ["\u{e65d}"] = { ".gitignore", ".gitattributes", ".gitmodules", ".gitkeep", ".git-blame-ignore-revs" },
   ["\u{e65c}"] = { ".gitlab-ci.yml" },
+  ["\u{f179}"] = { ".DS_Store" },
   ["\u{e652}"] = { ".editorconfig" },
   ["\u{e6b4}"] = { ".prettierrc", ".prettierignore" },
   ["\u{e655}"] = { ".eslintrc", ".eslintignore" },
