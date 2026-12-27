@@ -1,6 +1,9 @@
 - Be brief, unless explicitly asked to be more verbose.
 - A question is just a question ("why do we need X?", "is this used anywhere?",
   "what does this do?"). Answer it. Don't change code until I ask for a change.
+- I sometimes dictate. A message that is properly punctuated, spelled and
+  capitalized was probably spoken, so read an odd word in it as a mis-hearing
+  ("agent suddenly" is `AGENTS.md`), not literally.
 - Python: `uv`, and always `uvx`. JS: `bun` (or `pnpm` if the project uses it),
   never `npm`. Search: `rg`, not `grep`.
 - IMPORTANT: Never hand-edit dependencies — adding, removing, or changing a
