@@ -3,15 +3,21 @@ set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
+prompt=$' \xef\x80\x82  '
+ghost='1-9 jump · alt+a key · alt+0 unkey · : cmds'
+keying='[[ $FZF_INPUT_STATE == disabled ]]'
+ask="disable-search+clear-query+change-ghost(1-9 or u1 · enter save · esc cancel)+change-prompt( key  )"
+leave="enable-search+clear-query+change-ghost($ghost)+change-prompt($prompt)"
+
 slots=()
 for n in 1 2 3 4 5 6 7 8 9; do
-  slots+=(--bind "$n:transform:[[ -z {q} ]] && echo 'become(echo $n)' || echo 'put($n)'")
+  slots+=(--bind "$n:transform:[[ -z {q} && \$FZF_INPUT_STATE == enabled ]] && echo 'become(echo :$n)' || echo 'put($n)'")
   slots+=(--bind "alt-$n:execute-silent($DIR/pins.sh set $n {2})+reload($DIR/sessions.sh)")
 done
 
 result=$(ESCDELAY=0 fzf \
-  --prompt=$' \xef\x80\x82  ' \
-  --ghost='1-9 jump · alt+1-9 pin · alt+0 unpin · : cmds' \
+  --prompt="$prompt" \
+  --ghost="$ghost" \
   --pointer=' ' \
   --layout=reverse \
   --ansi \
@@ -31,7 +37,10 @@ result=$(ESCDELAY=0 fzf \
   --bind "alt-0:execute-silent($DIR/pins.sh unset {2})+reload($DIR/sessions.sh)" \
   --bind "alt-z:execute-silent(nap sleep \$(echo {2}))+reload($DIR/sessions.sh)" \
   --bind "load:reload-sync(taskpolicy -b $DIR/sessions.sh --refresh)+unbind(load)" \
-  --bind "change:transform:if [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
+  --bind "alt-a:$ask" \
+  --bind "enter:transform:if ! $keying; then echo accept; elif $DIR/pins.sh set {q} {2}; then echo 'reload($DIR/sessions.sh)+$leave'; else echo bell; fi" \
+  --bind "esc:transform:if $keying; then echo '$leave'; else echo abort; fi" \
+  --bind "change:transform:q={q}; if $keying; then :; elif [[ \$q =~ ^[a-z][0-9]\$ ]] && $DIR/pins.sh name \$q >/dev/null; then echo \"become(echo :\$q)\"; elif [[ {q} =~ ^: ]]; then echo 'reload:$DIR/commands.sh'; elif [[ {q} =~ ^_ ]]; then echo 'reload:$DIR/sessions.sh --all'; else echo 'reload:$DIR/sessions.sh'; fi" \
   --color=fg:#878580,bg:#100F0F,hl:#DA702C \
   --color=fg+:#CECDC3,bg+:#282726,hl+:#DA702C \
   --color=gutter:#100F0F,ghost:#575653 \
@@ -55,6 +64,6 @@ case "$result" in
   :new-window)   tmux new-window -c "#{pane_current_path}" ;;
   :close-window) tmux confirm-before -p "kill window '#W'? (y/n)" kill-window ;;
   :nap-others)   tmux run-shell -b 'tmux display -d 4000 "$(nap sleep | tail -n 1)"' ;;
-  [1-9])         if name=$("$DIR/pins.sh" name "$result"); then open "$name"; else tmux display "slot $result is empty"; fi ;;
+  :[1-9]|:[a-z][0-9]) if name=$("$DIR/pins.sh" name "${result#:}"); then open "$name"; else tmux display "key ${result#:} is empty"; fi ;;
   *)             open "$result" ;;
 esac

@@ -42,10 +42,11 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
       br[f[1]] = f[2];
       g = f[3]; sub(/ /, "", g); gs[f[1]] = g;
     }
+    maxk = 1;
     while ((pins | getline line) > 0) {
       split(line, f, "\t");
-      pin[f[1]] = f[2]; pinpath[f[1]] = f[3]; slot[f[2]] = f[1];
-      if (f[1] > maxs) maxs = f[1];
+      pin[++k] = f[2]; pinpath[k] = f[3]; slot[f[2]] = f[1];
+      if (length(f[1]) > maxk) maxk = length(f[1]);
     }
   }
   function width(s,   t, c) {
@@ -76,11 +77,11 @@ tmux list-sessions -F $'#{session_activity}\t#{session_name}\t#{session_path}\t#
     if (!($2 in slot)) rest[++r] = $2;
   }
   END {
-    for (n = 1; n <= maxs; n++) if (n in pin) add(pin[n], pin[n] in run ? spath[pin[n]] : pinpath[n]);
+    for (n = 1; n <= k; n++) add(pin[n], pin[n] in run ? spath[pin[n]] : pinpath[n]);
     for (i = 1; i <= r; i++) add(rest[i], spath[rest[i]]);
     for (i = 1; i <= m; i++) {
       name = shown[i]; p = at[name];
-      num = (name in slot) ? MUTED slot[name] RESET : " ";
+      num = MUTED slot[name] RESET pad(maxk - length(slot[name]));
       dot = (name == cur) ? ORANGE "●" RESET : (name in zz) ? FAINT "z" RESET : " ";
       look = (name in run && !(name in zz)) ? TX BOLD : FAINT;
       row = num " " dot "\t" look name RESET "\t" pad(maxn - width(name));
