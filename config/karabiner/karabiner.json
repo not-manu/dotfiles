@@ -86,7 +86,8 @@
                             {
                                 "type": "basic",
                                 "from": { "pointing_button": "button5", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f3" }],
+                                "to": [{ "set_variable": { "name": "mcsr_f3_held", "value": 1 } }, { "key_code": "f3" }],
+                                "to_after_key_up": [{ "set_variable": { "name": "mcsr_f3_held", "value": 0 } }],
                                 "conditions": [
                                     { "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] },
                                     { "type": "variable_if", "name": "mcsr_plain_f3", "value": 1 }
@@ -95,17 +96,26 @@
                             {
                                 "type": "basic",
                                 "from": { "pointing_button": "button5", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "to": [{ "set_variable": { "name": "mcsr_f3_held", "value": 1 } }, { "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "to_after_key_up": [{ "set_variable": { "name": "mcsr_f3_held", "value": 0 } }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             },
                             {
                                 "type": "basic",
                                 "from": { "key_code": "f3", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "to": [{ "set_variable": { "name": "mcsr_f3_held", "value": 1 } }, { "key_code": "f3" }],
+                                "to_after_key_up": [{ "set_variable": { "name": "mcsr_f3_held", "value": 0 } }],
                                 "conditions": [
                                     { "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] },
-                                    { "type": "variable_unless", "name": "mcsr_plain_f3", "value": 1 }
+                                    { "type": "variable_if", "name": "mcsr_plain_f3", "value": 1 }
                                 ]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "f3", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "set_variable": { "name": "mcsr_f3_held", "value": 1 } }, { "key_code": "f3", "modifiers": ["right_shift"] }],
+                                "to_after_key_up": [{ "set_variable": { "name": "mcsr_f3_held", "value": 0 } }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             }
                         ]
                     },
@@ -139,7 +149,7 @@
                         ]
                     },
                     {
-                        "description": "MCSR: ` and back side button toggle thin (F13)",
+                        "description": "MCSR: B and back side button toggle thin (F13), B still types b",
                         "manipulators": [
                             {
                                 "type": "basic",
@@ -149,8 +159,28 @@
                             },
                             {
                                 "type": "basic",
+                                "from": { "key_code": "b", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "f13", "repeat": false }, { "key_code": "b" }],
+                                "conditions": [
+                                    { "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] },
+                                    { "type": "variable_unless", "name": "mcsr_f3_held", "value": 1 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "MCSR: swap ` and 0",
+                        "manipulators": [
+                            {
+                                "type": "basic",
                                 "from": { "key_code": "grave_accent_and_tilde", "modifiers": { "optional": ["any"] } },
-                                "to": [{ "key_code": "f13" }],
+                                "to": [{ "key_code": "0" }],
+                                "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
+                            },
+                            {
+                                "type": "basic",
+                                "from": { "key_code": "0", "modifiers": { "optional": ["any"] } },
+                                "to": [{ "key_code": "grave_accent_and_tilde" }],
                                 "conditions": [{ "type": "frontmost_application_if", "file_paths": ["/PrismLauncher/java/"] }]
                             }
                         ]
