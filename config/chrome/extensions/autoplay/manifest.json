@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Autoplay",
+  "version": "1.0.0",
+  "description": "Autoplays native browser videos, muted and looped, while they're on screen.",
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ]
+}
