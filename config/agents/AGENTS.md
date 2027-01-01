@@ -138,8 +138,8 @@
   email +3, and so on; a new service takes the next free one.
 - Keep them in one plain `Port` object that code imports, and list them in the
   project's `AGENTS.md`. `not-manu/crushed` is the reference.
-- Taken: vactu 2200, twobirds 2222,
-  crushed 4747, 6969, tomo 8666. Never reuse one. Check this list and
+- Taken: vactu 2200, twobirds 2222, yoink 3535,
+  chat 3737, crushed 4747, 6969, tomo 8666. Never reuse one. Check this list and
   `lsof -iTCP -sTCP:LISTEN` before picking a new base, then add it here.
 
 ## Comments
