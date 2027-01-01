@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Ad Block (vaft)",
+  "version": "68.5.144",
+  "description": "Blocks Twitch ads. Script from github.com/ryanbr/TwitchAdSolutions.",
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["vaft.user.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
