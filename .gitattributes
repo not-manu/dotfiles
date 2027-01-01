@@ -1,2 +1,5 @@
 *.ts linguist-language=HolyC
 *.tsx linguist-language=HolyC
+*.js linguist-language=HolyC
+config/bin/claude-trust linguist-language=HolyC
+config/bin/pdfpreview linguist-language=HolyC
